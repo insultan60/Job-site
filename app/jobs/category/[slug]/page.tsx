@@ -6,6 +6,8 @@ import { categoryFacets, jobsInCategory, jobsInState, titleFromSlug } from "@/li
 import { LandingJobList, FacetLinks } from "@/components/jobs/LandingJobList";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo";
 import { jobStates } from "@/lib/jobStates";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 
 /* One indexable page per engineering discipline.
  *
@@ -88,7 +90,10 @@ export default async function CategoryJobsPage({
   const facet = { name: matching[0]?.category ?? titleFromSlug(slug), count: matching.length };
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-14">
+    <>
+      <Navbar />
+      <main className="flex-1 bg-white">
+        <div className="mx-auto max-w-4xl px-6 py-14">
       <nav className="text-xs font-semibold text-muted" aria-label="Breadcrumb">
         <Link href="/jobs" className="hover:text-primary">All jobs</Link>
         <span className="mx-1.5 opacity-50">/</span>
@@ -146,6 +151,9 @@ export default async function CategoryJobsPage({
           }),
         }}
       />
-    </main>
+        </div>
+      </main>
+      <Footer />
+    </>
   );
 }

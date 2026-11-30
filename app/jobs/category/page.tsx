@@ -3,6 +3,8 @@ import { listOpenJobs } from "@/lib/server/repo";
 import { categoryFacets, stateFacets } from "@/lib/jobTaxonomy";
 import { FacetLinks } from "@/components/jobs/LandingJobList";
 import { SITE_NAME, absoluteUrl } from "@/lib/seo";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 
 /* Hub page. Its real job is crawlability: it gives every discipline page a
    link from a stable URL, so none of them depends on the sitemap alone to
@@ -24,7 +26,10 @@ export default async function CategoryHubPage() {
   const jobs = await listOpenJobs();
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-14">
+    <>
+      <Navbar />
+      <main className="flex-1 bg-white">
+        <div className="mx-auto max-w-4xl px-6 py-14">
       <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
         Engineering Jobs by Discipline
       </h1>
@@ -35,6 +40,9 @@ export default async function CategoryHubPage() {
 
       <FacetLinks title="Disciplines" basePath="/jobs/category" facets={categoryFacets(jobs)} />
       <FacetLinks title="Browse by state" basePath="/jobs/state" facets={stateFacets(jobs)} />
-    </main>
+        </div>
+      </main>
+      <Footer />
+    </>
   );
 }

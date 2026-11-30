@@ -304,6 +304,36 @@ export default function JobsPage() {
             </div>
           </div>
         </Container>
+
+        <section
+          aria-labelledby="explore-jobs-heading"
+          className="border-t border-line bg-white"
+        >
+          <Container className="py-10 sm:py-14">
+            <div className="rounded-3xl border border-blue-brand-light bg-blue-brand-soft p-8 text-center">
+              <h2 id="explore-jobs-heading" className="text-lg font-bold text-ink">
+                Find engineering jobs by specialty or location
+              </h2>
+              <nav
+                aria-label="Browse jobs by category or location"
+                className="mt-6 flex flex-wrap items-center justify-center gap-3"
+              >
+                <Link
+                  href="/jobs/category"
+                  className="inline-flex items-center justify-center rounded-pill bg-blue-brand px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-brand-dark"
+                >
+                  Browse by discipline
+                </Link>
+                <Link
+                  href="/jobs/state"
+                  className="inline-flex items-center justify-center rounded-pill border border-gray-200 bg-white px-7 py-3 text-sm font-semibold text-ink transition-colors hover:border-blue-brand hover:text-blue-brand"
+                >
+                  Browse by state
+                </Link>
+              </nav>
+            </div>
+          </Container>
+        </section>
       </main>
       <Footer />
     </>
