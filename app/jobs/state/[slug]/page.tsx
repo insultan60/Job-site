@@ -64,6 +64,11 @@ export default async function StateJobsPage({
   const name = state?.name || (matching[0] && stateOf(matching[0].location)) || titleFromSlug(slug);
   const guide = getStateGuide(slug);
   const isMarketInformationPage = ["alaska", "delaware", "georgia", "oregon", "south-carolina", "washington"].includes(slug) && matching.length === 0 && Boolean(guide);
+  /* New York is already gaining relevant search visibility. Its researched
+     market guide gives visitors useful local context alongside the current
+     roles, without claiming that an unavailable role is open. Other guides
+     remain reserved for pages with no live roles. */
+  const showMarketGuide = Boolean(guide) && (matching.length === 0 || slug === "new-york");
   const categories = categoryFacets(matching);
   const stateFacets = jobStates.map((item) => ({
     name: item.name,
@@ -173,7 +178,7 @@ export default async function StateJobsPage({
           </Container>
         </section>
 
-        {matching.length === 0 && guide && (
+        {showMarketGuide && guide && (
           <section className="border-b border-line bg-slate-50/70 py-12 sm:py-16">
             <Container>
               <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-[0_20px_45px_-38px_rgba(23,19,15,0.45)] sm:p-9">
