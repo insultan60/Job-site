@@ -8,6 +8,7 @@ import { LandingJobList, FacetLinks } from "@/components/jobs/LandingJobList";
 import { SITE_NAME, absoluteUrl } from "@/lib/seo";
 import { getJobState, jobStates } from "@/lib/jobStates";
 import { getStateGuide } from "@/lib/stateGuides";
+import { jobMarkets } from "@/lib/jobMarkets";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Container } from "@/components/ui";
@@ -33,13 +34,28 @@ export async function generateMetadata({
   const state = getJobState(slug);
   const name = state?.name || (matching[0] && stateOf(matching[0].location)) || titleFromSlug(slug);
   const isMarketInformationPage = ["alaska", "delaware", "georgia", "oregon", "south-carolina", "washington"].includes(slug) && matching.length === 0;
+  const isNewYorkWithRoles = slug === "new-york" && matching.length > 0;
+  /* Use the current job records rather than a fixed city list, so this stays
+     truthful when roles are added, filled, or moved. */
+  const newYorkCities = isNewYorkWithRoles
+    ? [...new Set(matching.map((job) => job.location.split(",")[0]?.trim()).filter(Boolean))]
+        .map((city) => city === "New York" ? "New York City" : city)
+    : [];
+  const newYorkRoleTitles = isNewYorkWithRoles
+    ? matching.slice(0, 2).map((job) => job.title)
+    : [];
+  const newYorkTitleCities = newYorkCities.map((city) => city === "New York City" ? "NYC" : city);
   const title = isMarketInformationPage
     ? `Engineering Market and Infrastructure in ${name}`
+    : isNewYorkWithRoles
+    ? `Engineering Jobs in New York | ${newYorkTitleCities.slice(0, 3).join(", ")}`
     : matching.length > 0
     ? `Engineering Jobs in ${name} - ${matching.length} Open Role${matching.length === 1 ? "" : "s"}`
     : `Engineering Jobs and Infrastructure Resources in ${name}`;
   const description = isMarketInformationPage
     ? `An overview of ${name}'s transportation systems, infrastructure programs and engineering work on ${SITE_NAME}.`
+    : isNewYorkWithRoles
+    ? `Browse ${matching.length} open engineering jobs in ${newYorkCities.slice(0, 3).join(", ")}. Current opportunities include ${newYorkRoleTitles.join(" and ")}.`
     : matching.length > 0
     ? `${matching.length} open engineering, DOT and infrastructure role${matching.length === 1 ? "" : "s"} in ${name} on ${SITE_NAME}.`
     : `Engineering job listings and official infrastructure resources for ${name} on ${SITE_NAME}.`;
@@ -70,6 +86,20 @@ export default async function StateJobsPage({
      remain reserved for pages with no live roles. */
   const showMarketGuide = Boolean(guide) && (matching.length === 0 || slug === "new-york");
   const categories = categoryFacets(matching);
+  const newYorkLocations = slug === "new-york"
+    ? [...matching.reduce((counts, job) => {
+        const city = job.location.split(",")[0]?.trim();
+        if (city) counts.set(city, (counts.get(city) ?? 0) + 1);
+        return counts;
+      }, new Map<string, number>())]
+        .map(([city, count]) => ({
+          city,
+          label: city === "New York" ? "New York City" : city,
+          count,
+          market: jobMarkets.find((market) => market.stateSlug === slug && market.city === city),
+        }))
+        .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
+    : [];
   const stateFacets = jobStates.map((item) => ({
     name: item.name,
     slug: item.slug,
@@ -178,45 +208,7 @@ export default async function StateJobsPage({
           </Container>
         </section>
 
-        {showMarketGuide && guide && (
-          <section className="border-b border-line bg-slate-50/70 py-12 sm:py-16">
-            <Container>
-              <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-[0_20px_45px_-38px_rgba(23,19,15,0.45)] sm:p-9">
-                <div aria-hidden className="absolute right-0 top-0 h-44 w-44 -translate-y-1/2 translate-x-1/2 rounded-full bg-primary/5 blur-2xl" />
-                <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start">
-                  <div className="max-w-3xl">
-                    <p className="text-xs font-bold uppercase tracking-wider text-primary">Local market</p>
-                    <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-                      Engineering work in <span className="text-primary">{name}</span>
-                    </h2>
-                    <p className="mt-4 text-base leading-relaxed text-muted">{guide.summary}</p>
-                    <div className="mt-7 divide-y divide-line border-y border-line">
-                    {guide.sections.map((section) => (
-                      <article key={section.title} className="grid gap-2 py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
-                        <h3 className="border-l-2 border-primary pl-3 text-sm font-bold text-ink">{section.title}</h3>
-                        <p className="text-sm leading-relaxed text-muted">{section.body}</p>
-                      </article>
-                    ))}
-                    </div>
-                  </div>
-                  <aside className="relative overflow-hidden rounded-2xl bg-blue-brand-dark p-6 text-white">
-                    <div aria-hidden className="absolute -right-10 -top-10 h-28 w-28 rounded-full border border-white/10" />
-                    <p className="relative text-xs font-bold uppercase tracking-wider text-blue-100">Find your next role</p>
-                    <p className="relative mt-3 text-lg font-bold leading-snug">Browse current engineering opportunities across the United States.</p>
-                    <Link
-                      href="/jobs"
-                      className="relative mt-6 inline-flex rounded-pill bg-amber-400 px-4 py-2.5 text-sm font-bold text-blue-brand-dark transition-colors hover:bg-amber-300"
-                    >
-                      Browse all jobs
-                    </Link>
-                  </aside>
-                </div>
-              </div>
-            </Container>
-          </section>
-        )}
-
-        <section className="bg-slate-50/60 py-10 sm:py-14">
+        <section className="bg-white py-10 sm:py-14">
           <Container>
             {!isMarketInformationPage && (
               <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)]">
@@ -282,12 +274,73 @@ export default async function StateJobsPage({
               </div>
             )}
 
-            <FacetLinks
-              title="Explore other states"
-              basePath="/jobs/state"
-              facets={stateFacets}
-              activeSlug={slug}
-            />
+          </Container>
+        </section>
+
+        {slug === "new-york" && matching.length > 0 && (
+          <section className="border-b border-line bg-white py-12 sm:py-16">
+            <Container>
+              <div className="max-w-4xl">
+                <p className="text-xs font-bold uppercase tracking-wider text-primary">Current role focus</p>
+                <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+                  New York engineering opportunities by discipline
+                </h2>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+                  The areas below are calculated from the current live New York roles and update as jobs are added or filled.
+                </p>
+                <div className="mt-7 grid border-y border-line sm:grid-cols-2 lg:grid-cols-4">
+                  {categories.map((category) => (
+                    <Link key={category.slug} href={`/jobs/category/${category.slug}`} className="border-b border-line px-4 py-5 transition-colors hover:bg-slate-50 hover:text-primary sm:border-r lg:last:border-r-0">
+                      <p className="text-2xl font-extrabold tracking-tight text-primary">{category.count}</p>
+                      <p className="mt-1 text-sm font-bold text-ink">{category.name}</p>
+                      <p className="mt-1 text-xs text-muted">open {category.count === 1 ? "role" : "roles"}</p>
+                    </Link>
+                  ))}
+                </div>
+                {newYorkLocations.length > 0 && (
+                  <div className="mt-8">
+                    <h3 className="text-sm font-bold text-ink">Current New York locations</h3>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {newYorkLocations.map((location) => location.market ? (
+                        <Link key={location.city} href={`/jobs/city/${location.market.slug}`} className="rounded-pill border border-line bg-white px-3.5 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary">
+                          {location.label}<span className="ml-1.5 text-xs font-medium text-muted">{location.count}</span>
+                        </Link>
+                      ) : (
+                        <span key={location.city} className="rounded-pill border border-line bg-white px-3.5 py-1.5 text-sm font-semibold text-ink">
+                          {location.label}<span className="ml-1.5 text-xs font-medium text-muted">{location.count}</span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </Container>
+          </section>
+        )}
+
+        {showMarketGuide && guide && (
+          <section className="border-b border-line bg-white py-12 sm:py-16">
+            <Container>
+              <div className="max-w-4xl">
+                <p className="text-xs font-bold uppercase tracking-wider text-primary">Local market</p>
+                <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Engineering work in <span className="text-primary">{name}</span></h2>
+                <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">{guide.summary}</p>
+                <div className="mt-7 divide-y divide-line border-y border-line">
+                  {guide.sections.map((section) => (
+                    <article key={section.title} className="grid gap-2 py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+                      <h3 className="border-l-2 border-primary pl-3 text-sm font-bold text-ink">{section.title}</h3>
+                      <p className="text-sm leading-relaxed text-muted">{section.body}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </Container>
+          </section>
+        )}
+
+        <section className="bg-white py-10 sm:py-14">
+          <Container>
+            <FacetLinks title="Explore other states" basePath="/jobs/state" facets={stateFacets} activeSlug={slug} className="mt-0 pt-0" />
           </Container>
         </section>
       </main>

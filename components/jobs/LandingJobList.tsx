@@ -68,17 +68,19 @@ export function FacetLinks({
   basePath,
   facets,
   activeSlug,
+  className,
 }: {
   title: string;
   basePath: string;
   facets: Facet[];
   activeSlug?: string;
+  className?: string;
 }) {
   const others = facets.filter((f) => f.slug !== activeSlug);
   if (others.length === 0) return null;
 
   return (
-    <section className="mt-12 border-t border-line pt-8">
+    <section className={className ?? "mt-12 pt-8"}>
       <h2 className="text-sm font-bold uppercase tracking-wide text-muted">{title}</h2>
       <div className="mt-4 flex flex-wrap gap-2">
         {others.map((f) => (
