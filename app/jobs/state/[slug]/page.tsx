@@ -33,7 +33,8 @@ export async function generateMetadata({
   const matching = jobsInState(jobs, slug);
   const state = getJobState(slug);
   const name = state?.name || (matching[0] && stateOf(matching[0].location)) || titleFromSlug(slug);
-  const isMarketInformationPage = ["alaska", "delaware", "georgia", "oregon", "south-carolina", "washington"].includes(slug) && matching.length === 0;
+  const guide = getStateGuide(slug);
+  const isMarketInformationPage = Boolean(guide) && matching.length === 0;
   const isNewYorkWithRoles = slug === "new-york" && matching.length > 0;
   /* Use the current job records rather than a fixed city list, so this stays
      truthful when roles are added, filled, or moved. */
@@ -79,7 +80,7 @@ export default async function StateJobsPage({
   const state = getJobState(slug);
   const name = state?.name || (matching[0] && stateOf(matching[0].location)) || titleFromSlug(slug);
   const guide = getStateGuide(slug);
-  const isMarketInformationPage = ["alaska", "delaware", "georgia", "oregon", "south-carolina", "washington"].includes(slug) && matching.length === 0 && Boolean(guide);
+  const isMarketInformationPage = Boolean(guide) && matching.length === 0;
   /* New York is already gaining relevant search visibility. Its researched
      market guide gives visitors useful local context alongside the current
      roles, without claiming that an unavailable role is open. Other guides
