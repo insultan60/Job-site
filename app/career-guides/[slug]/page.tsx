@@ -93,7 +93,7 @@ export default async function CareerGuidePage({ params }: { params: Promise<{ sl
 
               <div>
                 {guide.sections.map((section) => (
-                  <article key={section.heading} id={slugify(section.heading)} className="scroll-mt-24 border-b border-line py-8 first:pt-0 last:border-b-0 last:pb-0">
+                  <article key={section.heading} id={slugify(section.heading)} className="scroll-mt-24 border-b border-gray-100 py-8 first:pt-0 last:border-b-0 last:pb-0">
                     <h2 className="text-xl font-bold text-ink sm:text-2xl">{section.heading}</h2>
                     {section.body.map((paragraph) => <p key={paragraph.slice(0, 40)} className="mt-4 leading-relaxed text-muted">{paragraph}</p>)}
                     {section.bullets && (
@@ -119,7 +119,7 @@ export default async function CareerGuidePage({ params }: { params: Promise<{ sl
           <Container>
             <div className="mx-auto max-w-4xl">
             <h2 className="text-sm font-bold uppercase tracking-wider text-blue-brand">Related career guides</h2>
-            <div className="mt-5 divide-y border-y border-line">
+            <div className="mt-5 divide-y divide-gray-100 border-y border-gray-100">
               {others.map((item) => (
                 <Link key={item.slug} href={`/career-guides/${item.slug}`} className="group flex items-center justify-between gap-4 py-5">
                   <div>

@@ -56,7 +56,7 @@ export default function CareerGuidesPage() {
                 <p className="text-xs font-bold uppercase tracking-wider text-blue-brand">Choose a guide</p>
                 <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Start with the work you want to do</h2>
               </div>
-              <div className="mt-10 divide-y border-y border-line">
+              <div className="mt-10 divide-y divide-gray-100 border-y border-gray-100">
               {careerGuides.map((guide) => (
                 <Link
                   key={guide.slug}

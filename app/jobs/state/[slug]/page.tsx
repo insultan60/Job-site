@@ -349,7 +349,7 @@ export default async function StateJobsPage({
                 <p className="text-xs font-bold uppercase tracking-wider text-primary">Career resources</p>
                 <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Explore New York engineering careers</h2>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">Practical career guides for the engineering work and project settings represented across New York.</p>
-                <div className="mt-7 divide-y border-y border-line">
+                <div className="mt-7 divide-y divide-gray-100 border-y border-gray-100">
                   {careerGuides.map((careerGuide) => (
                     <Link key={careerGuide.slug} href={`/career-guides/${careerGuide.slug}`} className="group flex items-center justify-between gap-4 py-5">
                       <div>
