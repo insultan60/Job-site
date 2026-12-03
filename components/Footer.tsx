@@ -26,6 +26,7 @@ const columns = [
   {
     heading: "Resources",
     links: [
+      { label: "Career guides", href: "/career-guides" },
       { label: "Hiring guides", href: "/hiring-guides" },
       { label: "Recruiter FAQ", href: "/recruiter-faq" },
       { label: "Search playbooks", href: "/case-studies" },

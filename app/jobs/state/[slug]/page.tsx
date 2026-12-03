@@ -9,6 +9,7 @@ import { SITE_NAME, absoluteUrl } from "@/lib/seo";
 import { getJobState, jobStates } from "@/lib/jobStates";
 import { getStateGuide } from "@/lib/stateGuides";
 import { jobMarkets } from "@/lib/jobMarkets";
+import { careerGuides } from "@/lib/careerGuides";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Container } from "@/components/ui";
@@ -339,7 +340,30 @@ export default async function StateJobsPage({
           </section>
         )}
 
-        <section className="bg-white py-10 sm:py-14">
+        {slug === "new-york" && (
+          <section className="bg-white pt-12 pb-5 sm:pt-16 sm:pb-7">
+            <Container>
+              <div className="max-w-4xl">
+                <p className="text-xs font-bold uppercase tracking-wider text-primary">Career resources</p>
+                <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Explore New York engineering careers</h2>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">Practical career guides for the engineering work and project settings represented across New York.</p>
+                <div className="mt-7 divide-y border-y border-line">
+                  {careerGuides.map((careerGuide) => (
+                    <Link key={careerGuide.slug} href={`/career-guides/${careerGuide.slug}`} className="group flex items-center justify-between gap-4 py-5">
+                      <div>
+                        <h3 className="text-base font-bold text-ink transition-colors group-hover:text-primary">{careerGuide.title}</h3>
+                        <p className="mt-1 text-sm text-muted">{careerGuide.summary}</p>
+                      </div>
+                      <span className="shrink-0 text-sm font-bold text-primary">{careerGuide.readingTime}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </Container>
+          </section>
+        )}
+
+        <section className={slug === "new-york" ? "bg-white pb-10 pt-5 sm:pb-14 sm:pt-7" : "bg-white py-10 sm:py-14"}>
           <Container>
             <FacetLinks title="Explore other states" basePath="/jobs/state" facets={stateFacets} activeSlug={slug} className="mt-0 pt-0" />
           </Container>

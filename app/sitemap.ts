@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 import { howSteps } from "@/lib/howItWorks";
 import { guides } from "@/lib/hiringGuides";
+import { careerGuides } from "@/lib/careerGuides";
 import { jobMarkets } from "@/lib/jobMarkets";
 import { listOpenJobs } from "@/lib/server/repo";
 import { categoryFacets } from "@/lib/jobTaxonomy";
@@ -20,6 +21,7 @@ const staticRoutes: { path: string; priority: number; freq: Entry["changeFrequen
   { path: "/how-it-works", priority: 0.8, freq: "monthly" },
   { path: "/recruiters", priority: 0.8, freq: "monthly" },
   { path: "/hiring-guides", priority: 0.7, freq: "monthly" },
+  { path: "/career-guides", priority: 0.7, freq: "monthly" },
   { path: "/case-studies", priority: 0.7, freq: "monthly" },
   { path: "/recruiter-faq", priority: 0.7, freq: "monthly" },
   { path: "/contact", priority: 0.6, freq: "yearly" },
@@ -52,6 +54,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const guide of guides) {
     entries.push({
       url: `${SITE_URL}/hiring-guides/${guide.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
+  }
+
+  for (const guide of careerGuides) {
+    entries.push({
+      url: `${SITE_URL}/career-guides/${guide.slug}`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.7,
