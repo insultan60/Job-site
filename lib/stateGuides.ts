@@ -74,15 +74,15 @@ export const stateGuides: Record<string, StateGuide> = {
   },
   florida: {
     summary:
-      "Florida's transportation system spans roadway, air, rail, sea, spaceports, transit, bicycle and pedestrian facilities.",
+      "Florida infrastructure engineering spans highways, bridges, aviation, rail, seaports, transit, spaceports, and bicycle and pedestrian facilities.",
     sections: [
       {
-        title: "Transportation delivery",
+        title: "Infrastructure delivery",
         body: "Florida's transportation department uses consulting engineers for design engineering, construction engineering and inspection services on transportation projects.",
       },
       {
-        title: "Professional development",
-        body: "The department's Professional Engineer Training Program gives graduate engineers practical transportation experience toward professional licensure.",
+        title: "FDOT career context",
+        body: "FDOT's Professional Engineer Training Program gives graduate engineers practical transportation experience toward professional licensure. FDOT and consulting roles have separate application processes, so a JobFolder role should be evaluated on its own employer and project details.",
       },
     ],
   },
@@ -129,10 +129,11 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   kansas: {
-    summary: "Kansas transportation programs cover highways, bridges, aviation, rail, public transit, safety and local infrastructure initiatives.",
+    summary: "Kansas infrastructure work spans highways, bridges, public transit, aviation, short-line rail, active transportation and local safety initiatives.",
     sections: [
-      { title: "Infrastructure programs", body: "Kansas transportation programs include bridge improvement, rail service, aviation, active transportation and statewide safety initiatives." },
-      { title: "Long-term investment", body: "The Eisenhower Legacy Transportation Program is a 10-year state investment program for transportation infrastructure." },
+      { title: "Statewide infrastructure delivery", body: "The Eisenhower Legacy Transportation Program supports practical transportation improvements across highways, bridges, public transit, aviation, short-line rail and bicycle and pedestrian facilities." },
+      { title: "Engineering work", body: "Kansas transportation engineering includes planning, design, structures and geotechnical work, construction, safety, maintenance and project delivery. The specific responsibilities depend on the owner, consultant and infrastructure system involved." },
+      { title: "Career context", body: "State transportation roles and consulting roles have separate application processes. This page provides market context; any current JobFolder openings are shown above when they are available." },
     ],
   },
   kentucky: {

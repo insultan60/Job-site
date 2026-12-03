@@ -84,11 +84,13 @@ export default async function StateJobsPage({
   const isMarketInformationPage = Boolean(guide) && matching.length === 0;
   /* New York is already gaining relevant search visibility. Its researched
      market guide gives visitors useful local context alongside the current
-     roles, without claiming that an unavailable role is open. Other guides
-     remain reserved for pages with no live roles. */
-  const showMarketGuide = Boolean(guide) && (matching.length === 0 || slug === "new-york");
+     roles, without claiming that an unavailable role is open. Florida's guide
+     is also shown because its Search Console queries are about infrastructure
+     and FDOT context, while its roles remain the primary page content. */
+  const showMarketGuide = Boolean(guide) && (matching.length === 0 || ["new-york", "florida"].includes(slug));
   const categories = categoryFacets(matching);
-  const newYorkLocations = slug === "new-york"
+  const showRoleFocus = ["new-york", "florida"].includes(slug) && matching.length > 0;
+  const stateLocations = showRoleFocus
     ? [...matching.reduce((counts, job) => {
         const city = job.location.split(",")[0]?.trim();
         if (city) counts.set(city, (counts.get(city) ?? 0) + 1);
@@ -279,16 +281,16 @@ export default async function StateJobsPage({
           </Container>
         </section>
 
-        {slug === "new-york" && matching.length > 0 && (
-          <section className="border-b border-line bg-white py-12 sm:py-16">
+        {showRoleFocus && (
+        <section className="border-b border-line bg-white py-12 sm:py-16">
             <Container>
               <div className="max-w-4xl">
                 <p className="text-xs font-bold uppercase tracking-wider text-primary">Current role focus</p>
                 <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-                  New York engineering opportunities by discipline
+                  {name} engineering opportunities by discipline
                 </h2>
                 <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
-                  The areas below are calculated from the current live New York roles and update as jobs are added or filled.
+                  The areas below are calculated from the current live {name} roles and update as jobs are added or filled.
                 </p>
                 <div className="mt-7 grid border-y border-line sm:grid-cols-2 lg:grid-cols-4">
                   {categories.map((category) => (
@@ -299,11 +301,11 @@ export default async function StateJobsPage({
                     </Link>
                   ))}
                 </div>
-                {newYorkLocations.length > 0 && (
+                {stateLocations.length > 0 && (
                   <div className="mt-8">
-                    <h3 className="text-sm font-bold text-ink">Current New York locations</h3>
+                    <h3 className="text-sm font-bold text-ink">Current {name} locations</h3>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      {newYorkLocations.map((location) => location.market ? (
+                      {stateLocations.map((location) => location.market ? (
                         <Link key={location.city} href={`/jobs/city/${location.market.slug}`} className="rounded-pill border border-line bg-white px-3.5 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary">
                           {location.label}<span className="ml-1.5 text-xs font-medium text-muted">{location.count}</span>
                         </Link>
