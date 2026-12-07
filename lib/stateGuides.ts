@@ -227,11 +227,19 @@ export const stateGuides: Record<string, StateGuide> = {
       { title: "Engineering practice", body: "State training covers access management, bridge scour, construction inspection, CADD, traffic control and roadway-safety subjects." },
     ],
   },
+  /* Search Console (Sep–Dec 2026): "infrastructure jobs", "railroad oklahoma
+     jobs", "oklahoma railroad jobs", "oklahoma dept of transportation jobs".
+     Sources: oklahoma.gov/odot rail programs, careers and Engineer Workforce
+     Development pages; ODOT state rail maps. */
   oklahoma: {
-    summary: "Oklahoma transportation work includes highway systems, rail, public transit, waterways, freight and local road programs.",
+    summary: "Oklahoma infrastructure work spans the state highway system, freight and passenger rail, public transit, inland waterways and county road-and-bridge programs, much of it planned and delivered through the Oklahoma Department of Transportation (ODOT).",
     sections: [
-      { title: "Transportation delivery", body: "Oklahoma's transportation agency plans, designs, constructs, operates and maintains the interstate, U.S. and state highway systems." },
-      { title: "Multimodal programs", body: "State programs include freight rail, passenger rail, public transit, inland waterways, active transportation and county road-and-bridge improvements." },
+      { title: "Transportation delivery", body: "ODOT plans, designs, constructs, operates and maintains the interstate, U.S. and state highway systems, and supports county road-and-bridge improvements across the state." },
+      { title: "Railroads in Oklahoma", body: "Freight rail in Oklahoma is carried by Class I railroads, including BNSF and Union Pacific, together with short-line railroads. Passenger service is provided by Amtrak's Heartland Flyer between Oklahoma City and Fort Worth, which is funded by the Oklahoma and Texas transportation departments and runs on BNSF track." },
+      { title: "State-owned rail lines", body: "ODOT's rail programs manage state-owned rail properties, lines the state acquired and leases to short-line operators for freight service. The department also plans freight and passenger rail and works on rail safety, including highway-rail crossings." },
+      { title: "Working at ODOT", body: "ODOT posts its openings through the state's online application system. New engineers can join the Engineer Development Program, a rotation of about a year through design divisions and field locations that is structured toward professional licensure. Students can apply for summer internships, posted as Engineer Apprentice roles, and ODOT engineering manager postings have required registration as a Professional Engineer in Oklahoma." },
+      { title: "Multimodal programs", body: "State programs also include public transit, inland waterways and active transportation." },
+      { title: "Career context", body: "Railroad jobs are hired by the railroads themselves, and ODOT positions are filled through the state's own application process; both are separate from JobFolder. This page provides market context, and any JobFolder openings in Oklahoma appear on this page when they are available." },
     ],
   },
   oregon: {
