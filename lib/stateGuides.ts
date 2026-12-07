@@ -44,11 +44,18 @@ export const stateGuides: Record<string, StateGuide> = {
       },
     ],
   },
+  /* Search Console (Sep–Dec 2026): "infrastructure jobs", "bridge
+     infrastructure job opportunities", "bridge infrastructure jobs for union
+     labor". Sources: codot.gov Bridge and Tunnel Enterprise, Staff Bridge and
+     Civil Rights payroll-compliance pages. */
   colorado: {
-    summary: "Colorado transportation programs include highway, bridge, transit, rail, aviation and innovative-mobility work across the state.",
+    summary: "Colorado bridge and infrastructure work is planned and funded largely through the Colorado Department of Transportation (CDOT): highway and bridge programs, the Statewide Bridge and Tunnel Enterprise, transit and rail grants, and aviation.",
     sections: [
-      { title: "Bridge infrastructure", body: "Colorado's Bridge Enterprise finances repair, reconstruction and replacement of structurally deficient bridges." },
-      { title: "Statewide programs", body: "State transportation planning includes transit and rail grants, aeronautics, environmental programs, express lanes and active transportation." },
+      { title: "Bridge and tunnel funding", body: "The Statewide Bridge and Tunnel Enterprise is a government-owned business within CDOT that finances the repair, reconstruction and replacement of bridges in poor condition. It began as the Colorado Bridge Enterprise under the 2009 FASTER legislation, and Senate Bill 21-260 expanded it to cover tunnels. The Colorado Transportation Commission serves as its board." },
+      { title: "Bridge engineering work", body: "CDOT's Staff Bridge program covers bridge and structure design, load ratings and overloads, construction support and fabrication inspection, bridge and structure inspection, and asset management. Inspections are carried out by state employees and consultant personnel, and CDOT contracts consultants to inspect off-system bridges, those not on the state highway system, region by region." },
+      { title: "Union and craft labor", body: "Bridge construction crews are hired by the contractors who win each project. Davis-Bacon prevailing wages apply to federal-aid highway contracts, with the wage determination attached to the contract, and Colorado's Senate Bill 19-196 extended certified payroll reporting so CDOT applies it to its construction contracts regardless of funding source. Union craft positions are filled through the contractors and trade unions themselves." },
+      { title: "Statewide programs", body: "State transportation planning also includes transit and rail grants, aeronautics, environmental programs, express lanes and active transportation." },
+      { title: "Career context", body: "JobFolder lists professional roles such as engineering, inspection and project management rather than craft positions. Any current Colorado openings appear on this page when they are available." },
     ],
   },
   connecticut: {
