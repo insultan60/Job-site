@@ -104,10 +104,11 @@ const STATE_ABBREVIATIONS: Record<string, string> = {
   virginia: "va", washington: "wa", "west-virginia": "wv", wisconsin: "wi", wyoming: "wy",
 };
 
-/** Reverses slugify well enough for a fallback heading — used only on a page
-    whose roles have all closed, which is noindexed anyway. Won't restore
-    punctuation ("transportation-dot" comes back as "Transportation Dot"),
-    and doesn't need to. */
+/** Reverses slugify well enough for a fallback heading, when no live role
+    supplies the real name (e.g. a category whose roles have all closed).
+    Won't restore punctuation ("transportation-dot" comes back as
+    "Transportation Dot"). State pages don't rely on it: their names come
+    from lib/jobStates.ts. */
 export function titleFromSlug(slug: string): string {
   return slug
     .split("-")

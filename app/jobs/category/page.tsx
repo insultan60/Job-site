@@ -17,7 +17,7 @@ import { Footer } from "@/components/Footer";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Engineering Jobs by Discipline | JobFolder",
+  title: { absolute: "Engineering Jobs by Discipline | JobFolder" },
   description: `Browse open engineering, DOT and infrastructure roles by discipline on ${SITE_NAME} — civil, structural, MEP, transportation, CEI inspection and more.`,
   alternates: { canonical: absoluteUrl("/jobs/category") },
 };

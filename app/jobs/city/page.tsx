@@ -7,7 +7,7 @@ import { jobMarkets } from "@/lib/jobMarkets";
 import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Engineering Jobs by City | JobFolder",
+  title: { absolute: "Engineering Jobs by City | JobFolder" },
   description: "Browse engineering, infrastructure and DOT job markets in 51 major U.S. cities.",
   alternates: { canonical: absoluteUrl("/jobs/city") },
 };

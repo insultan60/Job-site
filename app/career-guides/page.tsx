@@ -10,7 +10,7 @@ import { careerGuides } from "@/lib/careerGuides";
 import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Engineering Career Guides | JobFolder",
+  title: { absolute: "Engineering Career Guides | JobFolder" },
   description: "Career guides for engineers exploring project engineering, engineering management, and infrastructure work in New York.",
   alternates: { canonical: "/career-guides" },
   openGraph: {

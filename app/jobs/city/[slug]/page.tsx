@@ -8,7 +8,7 @@ import { Navbar } from "@/components/Navbar";
 import { LandingJobList } from "@/components/jobs/LandingJobList";
 import { JsonLd } from "@/components/JsonLd";
 import { getJobMarket, jobMarkets } from "@/lib/jobMarkets";
-import { stateOf } from "@/lib/jobTaxonomy";
+import { jobsInState } from "@/lib/jobTaxonomy";
 import { listOpenJobs } from "@/lib/server/repo";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo";
 import { getJobState } from "@/lib/jobStates";
@@ -44,10 +44,9 @@ export default async function CityJobsPage({ params }: { params: Promise<{ slug:
 
   const jobs = await loadJobs();
   const cityName = market.city.toLowerCase();
-  const matching = jobs.filter((job) =>
-    job.location.toLowerCase().includes(cityName) && stateOf(job.location) === market.state,
-  );
-  const stateJobs = jobs.filter((job) => stateOf(job.location) === market.state);
+  /* jobsInState accepts both "Texas" and "TX", which the feed mixes. */
+  const stateJobs = jobsInState(jobs, market.stateSlug);
+  const matching = stateJobs.filter((job) => job.location.toLowerCase().includes(cityName));
   const statePage = getJobState(market.stateSlug);
   const path = `/jobs/city/${market.slug}`;
   const related = jobMarkets.filter((item) => item.state === market.state && item.slug !== market.slug).slice(0, 5);

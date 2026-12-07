@@ -65,7 +65,9 @@ export async function generateMetadata({
   const description = `${matching.length} open ${name.toLowerCase()} role${matching.length === 1 ? "" : "s"} on ${SITE_NAME}. Every posting shows the recruiter fee it pays on a confirmed hire, before you submit anyone.`;
 
   return {
-    title,
+    /* Absolute: the title already carries the brand, so skip the layout's
+       "— JobFolder" template. */
+    title: { absolute: title },
     description,
     alternates: { canonical: absoluteUrl(`/jobs/category/${slug}`) },
     openGraph: { title, description, url: absoluteUrl(`/jobs/category/${slug}`) },

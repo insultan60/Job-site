@@ -3,7 +3,7 @@ import { InfoPage, InfoSection } from "@/components/InfoPage";
 import { CONTACT_EMAIL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — JobFolder",
+  title: { absolute: "Terms of Service — JobFolder" },
   description: "The terms that govern your use of the JobFolder marketplace.",
 };
 

@@ -15,7 +15,7 @@ import { photo } from "@/components/images";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Engineering Jobs by State | JobFolder",
+  title: { absolute: "Engineering Jobs by State | JobFolder" },
   description: `Browse open engineering, DOT and infrastructure roles by state on ${SITE_NAME}.`,
   alternates: { canonical: absoluteUrl("/jobs/state") },
 };

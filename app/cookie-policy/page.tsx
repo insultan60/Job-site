@@ -3,7 +3,7 @@ import { InfoPage, InfoSection } from "@/components/InfoPage";
 import { CONTACT_EMAIL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy — JobFolder",
+  title: { absolute: "Cookie Policy — JobFolder" },
   description: "How JobFolder uses cookies and similar technologies.",
 };
 
