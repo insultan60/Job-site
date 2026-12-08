@@ -30,17 +30,29 @@ export const stateGuides: Record<string, StateGuide> = {
       },
     ],
   },
+  /* Search Console (Sep–Dec 2026): "engineering jobs california",
+     "engineering recruitment in california", "engineering jobs in
+     california", "ca engineering jobs". Sources: dot.ca.gov and
+     build.ca.gov (SB 1), bpelsg.ca.gov civil licensure pages. */
   california: {
     summary:
-      "Caltrans manages California highway and freeway lanes, supports intercity rail, and works with local agencies across the state.",
+      "California engineering work is shaped by Caltrans, which manages more than 50,000 miles of highway and freeway lanes through 12 districts, by the transportation funding of Senate Bill 1, and by city, county, water and transit agencies across the state.",
     sections: [
       {
         title: "Transportation systems",
-        body: "Caltrans manages more than 50,000 miles of highway and freeway lanes, supports intercity rail and works with local agencies across California.",
+        body: "Caltrans manages more than 50,000 miles of highway and freeway lanes, supports intercity rail and works with local agencies. Its work is organized into 12 districts, so design, construction and inspection programs are delivered regionally, from the North Coast to San Diego.",
+      },
+      {
+        title: "SB 1 funding",
+        body: "The Road Repair and Accountability Act of 2017, Senate Bill 1, adds roughly $5 billion a year for transportation, shared between the state highway system and local streets and roads. It funds road and bridge repair, culverts, traffic systems, transit and active transportation, and keeps a steady pipeline of public-agency and consultant engineering work.",
       },
       {
         title: "Professional engineering licensure",
-        body: "California's engineering board identifies Civil, Electrical and Mechanical Engineering as practice-act branches of PE licensure.",
+        body: "California's engineering board identifies Civil, Electrical and Mechanical Engineering as practice-act branches of PE licensure. Civil engineering applicants, including engineers already licensed in another state, must also pass two California-specific exams, Civil Seismic Principles and Civil Engineering Surveying, in addition to the NCEES exams.",
+      },
+      {
+        title: "Engineering recruitment in California",
+        body: "JobFolder recruits for engineering firms hiring in California, with a focus on civil, transportation and infrastructure roles. A network of specialist recruiters works each search, and every candidate is screened before a shortlist reaches the client. Current California openings, such as civil project engineers and traffic engineers, are listed at the top of this page.",
       },
     ],
   },
@@ -155,6 +167,22 @@ export const stateGuides: Record<string, StateGuide> = {
     sections: [
       { title: "Project delivery", body: "Louisiana's transportation improvement program schedules highways, bridges, bicycle and pedestrian facilities, safety and congestion-mitigation projects." },
       { title: "Public transportation", body: "State transit programs support rural transportation and mobility services for seniors and people with disabilities." },
+    ],
+  },
+  /* Search Console (Sep–Dec 2026): "engineer maine jobs", "engineering jobs
+     in maine", "engineering jobs maine", "maine engineering jobs". Sources:
+     maine.gov/dot 2026–2028 Work Plan release and ports program, Maine
+     Turnpike Authority O&M reports, maine.gov/professionalengineers FY24
+     annual report. */
+  maine: {
+    summary: "Engineering work in Maine centers on the Maine Department of Transportation (MaineDOT), which is responsible for about 8,800 miles of state highway and 2,800 bridges, alongside the Maine Turnpike, three cargo ports, island ferry service and passenger rail.",
+    sections: [
+      { title: "MaineDOT Work Plan", body: "MaineDOT publishes a rolling three-year Work Plan of the projects it intends to deliver. The 2026–2028 plan lists 2,599 work items valued at about $3.94 billion, including 302 bridge projects estimated at $706 million and 271 miles of highway construction and rehabilitation." },
+      { title: "Maine Turnpike", body: "The Maine Turnpike Authority operates the 109-mile toll section of I-95 between Kittery and Augusta, running through York, Cumberland, Androscoggin and Kennebec counties, with its own capital and maintenance program." },
+      { title: "Ports and ferries", body: "MaineDOT's ports program supports cargo port development at Portland, Searsport and Eastport, and Portland is the state's only deep-draft container facility. MaineDOT also operates the Maine State Ferry Service to island communities including Vinalhaven, North Haven and Islesboro." },
+      { title: "Passenger rail", body: "The Amtrak Downeaster connects Brunswick, Portland and other Maine stops with Boston, and is managed by the Northern New England Passenger Rail Authority." },
+      { title: "Professional engineering licensure", body: "Practicing engineering in Maine requires a license from the State Board of Licensure for Professional Engineers. New applicants qualify by examination, which includes the NCEES FE and PE exams, while engineers already licensed in another state can apply by comity, the route most new Maine licensees take each year." },
+      { title: "Career context", body: "MaineDOT and Maine Turnpike Authority positions are filled through their own application processes, separately from JobFolder. Current JobFolder openings in Maine, such as consulting civil engineering roles, are listed at the top of this page." },
     ],
   },
   michigan: {

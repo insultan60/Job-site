@@ -20,6 +20,27 @@ export const dynamicParams = false;
 
 const loadJobs = cache(() => listOpenJobs());
 
+/* States whose Search Console queries are "engineering jobs in <state>": their
+   titles name the live cities, and their market guide is shown alongside the
+   roles rather than only when the state has none. */
+const JOBS_QUERY_STATES = ["new-york", "maine", "california"];
+
+/* States whose guide is shown alongside live roles. Florida is here because
+   its queries are about infrastructure and FDOT context. */
+const GUIDE_WITH_ROLES_STATES = [...JOBS_QUERY_STATES, "florida"];
+
+/* "Engineering Jobs in <state> | <city>, <city>, <city>", dropping cities from
+   the end until it fits the ~60 characters Google shows. The first city is
+   always kept. */
+function cityTitle(state: string, cities: string[]): string {
+  const base = `Engineering Jobs in ${state}`;
+  for (let count = Math.min(3, cities.length); count > 1; count--) {
+    const title = `${base} | ${cities.slice(0, count).join(", ")}`;
+    if (title.length <= 60) return title;
+  }
+  return cities.length > 0 ? `${base} | ${cities[0]}` : base;
+}
+
 export function generateStaticParams() {
   return jobStates.map((state) => ({ slug: state.slug }));
 }
@@ -36,28 +57,39 @@ export async function generateMetadata({
   const name = state?.name || (matching[0] && stateOf(matching[0].location)) || titleFromSlug(slug);
   const guide = getStateGuide(slug);
   const isMarketInformationPage = Boolean(guide) && matching.length === 0;
-  const isNewYorkWithRoles = slug === "new-york" && matching.length > 0;
+  const isJobsQueryState = JOBS_QUERY_STATES.includes(slug);
+  const isCityTitleWithRoles = isJobsQueryState && matching.length > 0;
   /* Use the current job records rather than a fixed city list, so this stays
      truthful when roles are added, filled, or moved. */
-  const newYorkCities = isNewYorkWithRoles
-    ? [...new Set(matching.map((job) => job.location.split(",")[0]?.trim()).filter(Boolean))]
-        .map((city) => city === "New York" ? "New York City" : city)
+  const roleCities = isCityTitleWithRoles
+    ? [...matching.reduce((counts, job) => {
+        const city = job.location.split(",")[0]?.trim();
+        if (city) counts.set(city, (counts.get(city) ?? 0) + 1);
+        return counts;
+      }, new Map<string, number>())]
+        /* Busiest cities first, so the title leads with where most roles are. */
+        .sort((a, b) => b[1] - a[1])
+        .map(([city]) => city === "New York" ? "New York City" : city)
     : [];
-  const newYorkRoleTitles = isNewYorkWithRoles
+  const roleTitles = isCityTitleWithRoles
     ? matching.slice(0, 2).map((job) => job.title)
     : [];
-  const newYorkTitleCities = newYorkCities.map((city) => city === "New York City" ? "NYC" : city);
+  const titleCities = roleCities.map((city) => city === "New York City" ? "NYC" : city);
   const title = isMarketInformationPage
-    ? `Engineering Market and Infrastructure in ${name}`
-    : isNewYorkWithRoles
-    ? `Engineering Jobs in New York | ${newYorkTitleCities.slice(0, 3).join(", ")}`
+    ? isJobsQueryState
+      /* Searchers on these states use "jobs" queries, so keep the term in the
+         title even while no role is open. */
+      ? `Engineering Jobs in ${name}: Market and Infrastructure Guide`
+      : `Engineering Market and Infrastructure in ${name}`
+    : isCityTitleWithRoles
+    ? cityTitle(name, titleCities)
     : matching.length > 0
     ? `Engineering Jobs in ${name} - ${matching.length} Open Role${matching.length === 1 ? "" : "s"}`
     : `Engineering Jobs and Infrastructure Resources in ${name}`;
   const description = isMarketInformationPage
     ? `An overview of ${name}'s transportation systems, infrastructure programs and engineering work on ${SITE_NAME}.`
-    : isNewYorkWithRoles
-    ? `Browse ${matching.length} open engineering jobs in ${newYorkCities.slice(0, 3).join(", ")}. Current opportunities include ${newYorkRoleTitles.join(" and ")}.`
+    : isCityTitleWithRoles
+    ? `Browse ${matching.length} open engineering job${matching.length === 1 ? "" : "s"} in ${roleCities.slice(0, 3).join(", ")}${slug === "new-york" ? "" : `, ${name}`}. Current opportunities include ${roleTitles.join(" and ")}.`
     : matching.length > 0
     ? `${matching.length} open engineering, DOT and infrastructure role${matching.length === 1 ? "" : "s"} in ${name} on ${SITE_NAME}.`
     : `Engineering job listings and official infrastructure resources for ${name} on ${SITE_NAME}.`;
@@ -87,9 +119,9 @@ export default async function StateJobsPage({
      roles, without claiming that an unavailable role is open. Florida's guide
      is also shown because its Search Console queries are about infrastructure
      and FDOT context, while its roles remain the primary page content. */
-  const showMarketGuide = Boolean(guide) && (matching.length === 0 || ["new-york", "florida"].includes(slug));
+  const showMarketGuide = Boolean(guide) && (matching.length === 0 || GUIDE_WITH_ROLES_STATES.includes(slug));
   const categories = categoryFacets(matching);
-  const showRoleFocus = ["new-york", "florida"].includes(slug) && matching.length > 0;
+  const showRoleFocus = GUIDE_WITH_ROLES_STATES.includes(slug) && matching.length > 0;
   const stateLocations = showRoleFocus
     ? [...matching.reduce((counts, job) => {
         const city = job.location.split(",")[0]?.trim();
