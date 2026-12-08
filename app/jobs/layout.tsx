@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Engineering & DOT Jobs — Browse Open Roles",
@@ -37,14 +36,12 @@ export const metadata: Metadata = {
  * cover. */
 export const dynamic = "force-dynamic";
 
-/* The board reads ?q= via useSearchParams, which Next requires to sit inside a
-   Suspense boundary so the rest of the tree can still be prerendered. */
+/* No Suspense boundary here: the board's one lives in app/jobs/page.tsx, so it
+   doesn't force every /jobs/* route to stream (and lose its 404 status). */
 export default function JobsLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <Suspense>{children}</Suspense>
-  );
+  return children;
 }

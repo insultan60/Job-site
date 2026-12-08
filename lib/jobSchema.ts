@@ -1,12 +1,12 @@
 import type { Job } from "./jobs";
-import { SITE_NAME, absoluteUrl } from "./seo";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "./seo";
 
 /* schema.org JobPosting for a single role — the markup Google Jobs reads.
 
-   Caveat worth knowing: /jobs/[id] loads its data client-side, so this JSON-LD
-   is injected after hydration. Google renders JS and generally picks it up, but
-   Google Jobs applies stricter freshness rules than ordinary search. For
-   guaranteed eligibility the route needs to fetch during SSR. See SEO.md. */
+   /jobs/[id] renders this server-side. There is deliberately no validThrough:
+   jobs carry no expiry date, Google asks for it to be omitted rather than
+   guessed, and a closed role's page returns 404, which is how it leaves Google
+   Jobs. */
 
 /** Google needs one of these tokens, not our display labels. */
 const EMPLOYMENT_TYPE_MAP: Record<string, string> = {
@@ -46,15 +46,44 @@ function toAddress(location: string) {
   };
 }
 
-/** Combine the free-text fields into the description Google indexes. */
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+/** Plain text → <p> per blank-line-separated block, <br> for single breaks. */
+function toParagraphs(text: string): string {
+  return text
+    .trim()
+    .split(/\r?\n\s*\r?\n/)
+    .map((block) => block.trim())
+    .filter(Boolean)
+    .map((block) => `<p>${escapeHtml(block).replace(/\r?\n/g, "<br>")}</p>`)
+    .join("");
+}
+
+/* Combine the free-text fields into the description Google indexes. Google
+   Jobs expects HTML here; plain text loses every line break and shows as one
+   block. The fields are admin-entered plain text, so they're escaped first. */
 function toDescription(job: Job): string {
   return [
-    job.description,
-    job.responsibilities && `Responsibilities: ${job.responsibilities}`,
-    job.requirements && `Requirements: ${job.requirements}`,
+    job.description && toParagraphs(job.description),
+    job.responsibilities?.trim() &&
+      `<h3>Responsibilities</h3>${toParagraphs(job.responsibilities)}`,
+    job.requirements?.trim() &&
+      `<h3>Requirements</h3>${toParagraphs(job.requirements)}`,
   ]
     .filter(Boolean)
-    .join("\n\n");
+    .join("");
+}
+
+/* Imported roles carry "Confidential Client" (scripts/topechelon-scrape.mjs).
+   Google wants a real organization in hiringOrganization, and the agency is
+   the accepted choice when the employer can't be named. */
+function isConfidential(company: string): boolean {
+  return !company.trim() || /^confidential/i.test(company.trim());
 }
 
 export function jobPostingSchema(job: Job) {
@@ -101,10 +130,14 @@ export function jobPostingSchema(job: Job) {
     url: absoluteUrl(`/jobs/${job.id}`),
     ...(datePosted ? { datePosted } : {}),
     employmentType: EMPLOYMENT_TYPE_MAP[job.employmentType] ?? "OTHER",
-    hiringOrganization: {
-      "@type": "Organization",
-      name: job.company || SITE_NAME,
-    },
+    hiringOrganization: isConfidential(job.company)
+      ? {
+          "@type": "Organization",
+          name: SITE_NAME,
+          sameAs: SITE_URL,
+          logo: absoluteUrl("/jobfolder-logo.png"),
+        }
+      : { "@type": "Organization", name: job.company },
     /* JobFolder is the agency posting on the client's behalf. Declaring that
        explicitly is what Google asks of staffing firms. */
     directApply: false,

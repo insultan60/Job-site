@@ -34,7 +34,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const job = await loadJob(id);
-  if (!job) return { title: "Role not available" };
+  /* notFound() here, not a placeholder title: metadata resolves before the
+     response starts, so this is what turns a closed or unknown role into a
+     real 404. Left to the page body, the 200 status had already been sent,
+     and Google saw a soft 404 that kept filled roles in Google Jobs. */
+  if (!job) notFound();
 
   const url = `/jobs/${job.id}`;
   const description = metaDescription(
