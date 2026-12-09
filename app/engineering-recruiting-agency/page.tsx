@@ -20,9 +20,11 @@ const TITLE = "Engineering Recruiting Agency for Civil, DOT and Infrastructure H
 const DESCRIPTION = `${SITE_NAME} is an engineering recruiting agency for civil, transportation and DOT hiring. Specialist recruiters work each role, and every candidate is screened before a shortlist reaches you.`;
 const PATH = "/engineering-recruiting-agency";
 
+/* Parked for now: kept out of search and the sitemap until it's wanted. */
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+  robots: { index: false, follow: false },
   alternates: { canonical: PATH },
   openGraph: { title: TITLE, description: DESCRIPTION, url: PATH },
 };
