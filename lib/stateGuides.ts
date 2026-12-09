@@ -70,13 +70,30 @@ export const stateGuides: Record<string, StateGuide> = {
       { title: "Career context", body: "JobFolder lists professional roles such as engineering, inspection and project management rather than craft positions. Any current Colorado openings appear on this page when they are available." },
     ],
   },
+  /* Search Console (Sep–Dec 2026): "infrastructure jobs" (10 impressions),
+     "engineering jobs connecticut", "connecticut engineering jobs". Sources:
+     CTDOT press releases "CTDOT Unveils Capital Plan" (2026) and "CTDOT
+     Publishes $16 Billion Five Year Capital Plan" (2025), CTDOT Transportation
+     Infrastructure Capital Plan pages, and CTDOT's engineering career brochure. */
   connecticut: {
     summary:
-      "Connecticut carries a concentrated mix of rail, bridge and coastal infrastructure across a compact statewide market.",
+      "Connecticut infrastructure work is set out in the Connecticut Department of Transportation's (CTDOT) five-year capital plan, which covers bridges, highways, rail and coastal resilience across the state.",
     sections: [
+      {
+        title: "Five-year capital plan",
+        body: "CTDOT publishes a five-year Transportation Infrastructure Capital Plan. Its 2025 edition was about $16 billion, and the 2026 plan covers federal fiscal years 2026 to 2030. The plan lists projects statewide and is updated regularly.",
+      },
       {
         title: "Infrastructure work",
         body: "Much of the work centers on bridge rehabilitation and replacement, interchange reconstruction, coastal movable bridges, drainage and shoreline resilience.",
+      },
+      {
+        title: "Entry-level engineering roles",
+        body: "CTDOT's main entry-level route is the Transportation Engineer Trainee position, which requires a college degree, with engineering or construction management degrees the focus. Transportation Engineer 1 and 2 and supervising engineer roles are also posted. CTDOT's careers brochure lists deferred compensation, internal career mobility and tuition reimbursement.",
+      },
+      {
+        title: "Finding Connecticut infrastructure roles",
+        body: "CTDOT positions are posted and applied for through the State of Connecticut's online employment system. JobFolder lists professional engineering and infrastructure roles open in Connecticut; they appear at the top of this page when available.",
       },
       {
         title: "Professional engineering licensure",
@@ -105,11 +122,17 @@ export const stateGuides: Record<string, StateGuide> = {
       },
     ],
   },
+  /* Search Console (Sep–Dec 2026): "dc department of transportation jobs",
+     "infrastructure jobs", "transportation engineering jobs", "transportation
+     engineer jobs", "urban mobility jobs". Sources: ddot.dc.gov (moveDC,
+     Vision Zero, bus priority pages) and dchr.dc.gov. */
   "washington-dc": {
-    summary: "Washington, DC transportation work includes public transit, bus-priority improvements and a dense urban transportation network.",
+    summary: "The DC Department of Transportation (DDOT) plans and runs transportation across the District, guided by the moveDC 2021 long-range plan and a Vision Zero program to end traffic deaths and serious injuries.",
     sections: [
-      { title: "Transit systems", body: "The District transportation department supports transit services and coordinates with the regional transit authority on Metrobus and Metrorail service in the District." },
-      { title: "Mobility programs", body: "District transportation programs include bus-priority projects, bus-shelter improvements and transportation services for residents, workers and visitors." },
+      { title: "Long-range planning", body: "moveDC 2021 is the District's long-range transportation plan. It sets the goals, policies and metrics DDOT uses to invest in transportation facilities and programs. DDOT's homepage also links a 2026–2030 Vision Zero safety plan." },
+      { title: "Vision Zero", body: "DDOT's Vision Zero program aims to reach zero traffic fatalities and serious injuries on the District's transportation system, through data, education, enforcement and engineering." },
+      { title: "Urban mobility and bus priority", body: "DDOT is working to improve bus travel speeds and reliability across the District through bus priority projects. The Clear Lanes Program is a joint initiative between Metro and DDOT to improve bus travel times and bus stop safety." },
+      { title: "Finding DC transportation roles", body: "DDOT's homepage does not link to a careers page. DC government hiring is handled through the District's Department of Human Resources (dchr.dc.gov). JobFolder lists professional engineering and transportation roles open in Washington, DC; they appear at the top of this page when available." },
     ],
   },
   georgia: {
@@ -206,11 +229,18 @@ export const stateGuides: Record<string, StateGuide> = {
       { title: "Engineering pathways", body: "State transportation education programs introduce students to transportation and civil-engineering problems through practical STEM activities." },
     ],
   },
+  /* Search Console (Sep–Dec 2026): "infrastructure jobs" (7 impressions),
+     "jobs in infrastructure", "infrastructure careers". Sources: modot.org
+     (Statewide Transportation Improvement Program, Missouri's Road and Bridge
+     Program, engineering and careers pages). */
   missouri: {
-    summary: "Missouri transportation work spans highways, bridges, aviation, freight, rail, transit and waterways across a large statewide system.",
+    summary: "Missouri infrastructure work is planned through the Missouri Department of Transportation (MoDOT), which publishes a five-year Statewide Transportation Improvement Program covering highways, bridges, transit, rail, aviation and waterways.",
     sections: [
       { title: "Engineering disciplines", body: "Missouri transportation engineering includes bridge, design, construction, materials, traffic, planning, maintenance and research work." },
+      { title: "Five-year improvement program", body: "MoDOT's Statewide Transportation Improvement Program is prepared each year and sets out the construction projects planned over the next five years. It covers highways and bridges, transit, aviation, rail, waterways, bicycle and pedestrian projects, and operations and maintenance." },
+      { title: "Bridge program", body: "Missouri's Road and Bridge Program gives bridges a major focus. Focus on Bridges is a program to repair or replace some of the state's worst bridges." },
       { title: "Multimodal systems", body: "State programs provide airport funding, rail administration, public-transit assistance, freight development and waterway support." },
+      { title: "Finding Missouri infrastructure roles", body: "MoDOT posts open positions on its careers pages, with separate search pages for each district. Engineers who advance into management are expected to be registered professional engineers. JobFolder lists professional engineering and infrastructure roles open in Missouri; they appear at the top of this page when available." },
     ],
   },
   montana: {
@@ -298,11 +328,19 @@ export const stateGuides: Record<string, StateGuide> = {
       { title: "Multimodal programs", body: "State programs administer assistance for rail-line rehabilitation, airport improvements and public transportation, alongside highway investment." },
     ],
   },
+  /* Search Console (Sep–Dec 2026): "infrastructure jobs" (12 impressions),
+     "infrastructure careers". Sources: TDOT published planning documents
+     (Updated 10-Year Project Plan; FY 25–27 Bridge Program; Transportation
+     Engineering Specialist series and Region Transportation Engineer postings),
+     tn.gov/tdot. */
   tennessee: {
-    summary: "Tennessee transportation work spans roads, aviation, public transit, waterways, railroads, cycling and walking infrastructure.",
+    summary: "Tennessee infrastructure work is planned through the Tennessee Department of Transportation (TDOT), which publishes multi-year project and bridge plans and hires transportation engineers across the state.",
     sections: [
       { title: "Engineering delivery", body: "Tennessee's transportation engineering teams plan, design, construct and preserve the state's transportation system while supporting project delivery statewide." },
       { title: "Multimodal investment", body: "The state's comprehensive program includes preliminary engineering, functional design, bridge replacement and rehabilitation, safety, traffic operations and roadway preservation." },
+      { title: "Multi-year planning", body: "TDOT publishes an updated 10-year project plan, and its bridge program is set out in multi-year schedules such as the FY 2025–2027 Bridge Program. These plans show the infrastructure work scheduled ahead." },
+      { title: "Transportation engineering roles", body: "TDOT's posted job descriptions cover several engineering classifications, including Region Transportation Engineer, Statewide Bridge Design Transportation Engineer and the Transportation Engineering Specialist series. Professional engineering licensure and project experience are common requirements for the senior classifications." },
+      { title: "Finding Tennessee infrastructure roles", body: "TDOT openings are posted through the state's own careers system. JobFolder lists professional engineering and infrastructure roles open in Tennessee; they appear at the top of this page when available." },
     ],
   },
   utah: {

@@ -176,11 +176,17 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           <p className="mt-1 text-[11px] leading-5 text-white/60">
             Questions about a referral or your fee? We&apos;re here.
           </p>
+          {/* Opens in a new tab so the dashboard stays open behind it. */}
           <Link
             href="/contact"
-            className="mt-2.5 block rounded-pill bg-lime px-3 py-1.5 text-center text-[11px] font-bold text-blue-brand-dark hover:bg-white"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2.5 flex items-center justify-center gap-1.5 rounded-pill bg-lime px-3 py-1.5 text-[11px] font-bold text-blue-brand-dark hover:bg-white"
           >
             Contact us
+            <svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden>
+              <path d="M7 13L13 7M13 7H8M13 7v5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </Link>
         </div>
 

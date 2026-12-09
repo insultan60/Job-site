@@ -23,7 +23,7 @@ const loadJobs = cache(() => listOpenJobs());
 /* States whose Search Console queries are "engineering jobs in <state>": their
    titles name the live cities, and their market guide is shown alongside the
    roles rather than only when the state has none. */
-const JOBS_QUERY_STATES = ["new-york", "maine", "california"];
+const JOBS_QUERY_STATES = ["new-york", "maine", "california", "washington-dc"];
 
 /* States whose guide is shown alongside live roles. Florida is here because
    its queries are about infrastructure and FDOT context. */
@@ -94,11 +94,17 @@ export async function generateMetadata({
     ? `${matching.length} open engineering, DOT and infrastructure role${matching.length === 1 ? "" : "s"} in ${name} on ${SITE_NAME}.`
     : `Engineering job listings and official infrastructure resources for ${name} on ${SITE_NAME}.`;
 
+  /* A state with no open roles and no market guide has nothing useful on it.
+     Keep it out of search until it gets roles or a guide; it comes back
+     automatically, with no redeploy, once either exists. */
+  const isThinState = matching.length === 0 && !guide;
+
   return {
     title,
     description,
     alternates: { canonical: absoluteUrl(`/jobs/state/${slug}`) },
     openGraph: { title, description, url: absoluteUrl(`/jobs/state/${slug}`) },
+    ...(isThinState ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

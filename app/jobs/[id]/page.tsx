@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { JobDetailView } from "@/components/JobDetailView";
 import { jobPostingSchema } from "@/lib/jobSchema";
 import { getOpenJob } from "@/lib/server/repo";
+import { relatedLinksForJob } from "@/lib/jobLinks";
 
 /* Server component on purpose — this is the one page on the site Google Jobs
    actually cares about. Fetching during SSR (rather than the old client
@@ -86,6 +87,22 @@ export default async function JobDetailPage({
           </Link>
 
           <JobDetailView job={job} />
+
+          <nav aria-label="Related jobs" className="mt-12 border-t border-line pt-8">
+            <p className="text-xs font-bold uppercase tracking-wider text-muted">Keep looking</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {relatedLinksForJob(job).map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-flex rounded-pill border border-line px-3.5 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </Container>
       </main>
       <Footer />

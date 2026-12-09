@@ -20,6 +20,7 @@ const staticRoutes: { path: string; priority: number; freq: Entry["changeFrequen
   { path: "/jobs/city", priority: 0.8, freq: "weekly" },
   { path: "/how-it-works", priority: 0.8, freq: "monthly" },
   { path: "/recruiters", priority: 0.8, freq: "monthly" },
+  { path: "/engineering-recruiting-agency", priority: 0.8, freq: "monthly" },
   { path: "/hiring-guides", priority: 0.7, freq: "monthly" },
   { path: "/career-guides", priority: 0.7, freq: "monthly" },
   { path: "/case-studies", priority: 0.7, freq: "monthly" },
