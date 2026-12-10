@@ -15,6 +15,7 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: [
       `${SITE_URL}/sitemap.xml`,
       `${SITE_URL}/state-sitemap.xml`,
+      `${SITE_URL}/hiring-guides-sitemap.xml`,
     ],
     host: SITE_URL,
   };

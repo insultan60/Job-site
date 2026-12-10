@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 import { howSteps } from "@/lib/howItWorks";
-import { guides } from "@/lib/hiringGuides";
 import { careerGuides } from "@/lib/careerGuides";
 import { jobMarkets } from "@/lib/jobMarkets";
 import { listOpenJobs } from "@/lib/server/repo";
@@ -51,14 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  for (const guide of guides) {
-    entries.push({
-      url: `${SITE_URL}/hiring-guides/${guide.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    });
-  }
+  /* Individual hiring guides are listed in /hiring-guides-sitemap.xml instead. */
 
   for (const guide of careerGuides) {
     entries.push({
