@@ -369,6 +369,42 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    slug: "preparing-engineering-hiring-before-the-need",
+    title: "Get Ready Before Engineering Hiring Becomes Urgent",
+    summary: "The worst time to look for engineering recruiting help is when you're already overwhelmed. Here's how to get ready before the demand hits.",
+    keyword: "engineering recruiting help",
+    keywords: ["engineering recruiting help", "engineering recruitment planning", "hiring engineers quickly"],
+    readingTime: "2 min read",
+    intro: "The worst time to start looking for engineering recruiting help is when you're already overwhelmed.",
+    sections: [
+      {
+        heading: "A hiring emergency rarely appears out of nowhere",
+        body: [
+          "It starts with a role you know you'll need to fill. A new project award. A growing backlog. A senior engineer giving notice. A pipeline that isn't keeping up.",
+          "Then suddenly recruiting becomes urgent, everyone is stretched thin, and there's no time to build a better process.",
+        ],
+      },
+      {
+        heading: "Get your hiring ready before the demand hits",
+        body: ["Here's what we'd recommend instead. That might mean:"],
+        bullets: [
+          "Bringing in part-time or fractional recruiting support.",
+          "Handing more of the search to a specialist engineering recruiter.",
+          "Adding sourcing capacity for hard-to-fill roles, such as licensed engineers or certified inspectors.",
+          "Keeping your candidate pipeline organized in one place.",
+          "Finding bottlenecks, like slow interviews or offer approvals, before they slow down your next hire.",
+        ],
+      },
+      {
+        heading: "How JobFolder helps",
+        body: [
+          "At JobFolder, a network of specialist recruiters works every civil, transportation and infrastructure role. We screen every candidate ourselves, and you stay with one point of contact until the hire is made.",
+          "Don't wait for hiring to become a problem before deciding how you'll solve it.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
