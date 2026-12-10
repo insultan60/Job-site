@@ -405,6 +405,330 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    slug: "in-house-recruiter-vs-engineering-recruiting-agency",
+    title: "Thinking of Hiring an In-House Recruiter? Read This First",
+    summary: "Before adding a full-time recruiter to your engineering firm, compare what you actually need with what a specialist recruiting agency can cover.",
+    keyword: "in-house recruiter vs recruiting agency",
+    keywords: ["in-house recruiter vs recruiting agency", "hire a recruiter for engineering firm", "engineering recruiting agency"],
+    readingTime: "2 min read",
+    intro: "When an engineering firm can't keep up with hiring, the first idea is often to hire its own recruiter. Sometimes that's the right call, and sometimes it adds a fixed cost to a problem that comes and goes.",
+    sections: [
+      {
+        heading: "Hiring a recruiter is a hire too",
+        body: [
+          "An in-house recruiter is a salaried role. You still have to find the right person, train them on your disciplines and licensing needs, and keep them busy when hiring slows down.",
+          "For firms that hire steadily all year, that investment can pay off. For firms whose hiring rises and falls with project awards, it can mean paying for capacity you only need part of the time.",
+        ],
+      },
+      {
+        heading: "Questions to answer before you decide",
+        body: ["A few honest answers make the choice clearer:"],
+        bullets: [
+          "How many engineering hires do you make in a typical year, and how evenly are they spread?",
+          "Are most of your roles general, or do they need specific licenses, certifications or state experience?",
+          "Does your team have time to manage a recruiter, or would that become another job for a busy manager?",
+          "How quickly do you need to fill your next role?",
+          "Would a mix work better, such as handling simple roles internally and handing hard-to-fill ones to a specialist?",
+        ],
+      },
+      {
+        heading: "How JobFolder helps",
+        body: [
+          "JobFolder is an engineering recruiting agency for civil, transportation and DOT hiring. Instead of adding a salaried recruiter, you can bring in a network of specialist recruiters on the roles that need them. We screen every candidate ourselves, and you keep one point of contact until the hire is made.",
+          "Choose the model that fits how often you hire, not just how busy you feel today.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "why-engineering-roles-stay-open",
+    title: "Why Engineering Roles Stay Open Too Long",
+    summary: "The most common reasons engineering vacancies stall, and the practical fixes that get a search moving again.",
+    keyword: "why engineering roles are hard to fill",
+    keywords: ["why engineering roles are hard to fill", "civil engineering roles hard to fill", "engineering vacancy unfilled"],
+    readingTime: "2 min read",
+    intro: "An engineering role that stays open for months usually isn't unlucky. In most cases, something in the search itself is holding it back.",
+    sections: [
+      {
+        heading: "The search often stalls for fixable reasons",
+        body: [
+          "Long vacancies tend to come from the same few places: requirements that are stricter than the work needs, a salary that has fallen behind the local market, an interview process with too many steps, or a job description that doesn't explain why someone would want the role.",
+          "Licensing narrows things further. A role that needs a state-specific license or certification has a much smaller pool than one that doesn't, and the search should be planned around that.",
+        ],
+      },
+      {
+        heading: "What to check first",
+        body: ["If a role has been open longer than you expected, start here:"],
+        bullets: [
+          "Separate the must-have requirements from the nice-to-haves, and drop the ones the work doesn't need.",
+          "Check the salary range against similar roles in the same region.",
+          "Count the interview steps, and remove any that don't change the decision.",
+          "Rewrite the job description so it explains the projects, the team and the growth path.",
+          "Make sure the role reaches licensed or certified candidates who aren't actively applying.",
+        ],
+      },
+      {
+        heading: "How JobFolder helps",
+        body: [
+          "JobFolder is an engineering recruiting agency for civil, transportation and DOT hiring. A network of specialist recruiters works every role, including the hard-to-fill ones. We screen every candidate ourselves, and you stay with one point of contact until the hire is made.",
+          "A stalled search rarely fixes itself, so look at the process before you widen the net.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "hiring-after-a-project-award",
+    title: "Won a New Project? How to Staff It Without Scrambling",
+    summary: "A practical plan for engineering firms that need to staff a newly awarded project quickly without overloading the existing team.",
+    keyword: "staffing a new engineering project",
+    keywords: ["staffing a new engineering project", "hiring engineers for a new contract", "project staffing plan"],
+    readingTime: "2 min read",
+    intro: "Winning a project is good news, until the team realizes it needs more people than it has. The firms that handle it well start staffing the moment the award looks likely.",
+    sections: [
+      {
+        heading: "The staffing gap shows up fast",
+        body: [
+          "A new award brings deadlines that don't wait for hiring. If the search starts only after the contract is signed, existing staff absorb the extra work, and other projects can start to slip.",
+          "The roles a new project needs are usually predictable, which means much of the planning can happen before the work begins.",
+        ],
+      },
+      {
+        heading: "Steps to take as soon as the award looks likely",
+        body: ["Getting these done early keeps the project on schedule:"],
+        bullets: [
+          "List the roles the project needs, by discipline, seniority and license.",
+          "Match those roles against the people you already have, and mark the gaps.",
+          "Decide which gaps need a permanent hire and which can be covered for the project's length.",
+          "Agree budgets and approvals for each role before candidates are in the process.",
+          "Start the searches for the hardest roles first, such as licensed engineers and certified inspectors.",
+        ],
+      },
+      {
+        heading: "How JobFolder helps",
+        body: [
+          "JobFolder is an engineering recruiting agency for civil, transportation and DOT hiring. A network of specialist recruiters works every role, whether you need one hire or several for the same project. We screen every candidate ourselves, and you keep one point of contact until each hire is made.",
+          "Plan the team when you plan the bid, so the award doesn't become a staffing emergency.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "when-a-senior-engineer-resigns",
+    title: "A Senior Engineer Just Resigned. What Now?",
+    summary: "What to do in the first weeks after a senior engineer hands in notice, so projects stay on track while you find the right replacement.",
+    keyword: "replacing a senior engineer",
+    keywords: ["replacing a senior engineer", "senior engineer resignation", "hiring a replacement engineer"],
+    readingTime: "2 min read",
+    intro: "When a senior engineer resigns, the notice period is usually shorter than the time it takes to replace them. What you do in those first weeks matters.",
+    sections: [
+      {
+        heading: "The gap is bigger than one job title",
+        body: [
+          "A senior engineer often carries client relationships, project knowledge and the sign-off authority that comes with a license. When they leave, all of that leaves with them unless it's handed over.",
+          "Rushing to post the old job description can also miss the chance to rethink what the role should be now.",
+        ],
+      },
+      {
+        heading: "What to do during the notice period",
+        body: ["Use the time before they leave to protect projects and plan the replacement:"],
+        bullets: [
+          "Agree a handover plan for each active project and client.",
+          "Write down where their knowledge lives: files, contacts, approvals and ongoing issues.",
+          "Check which projects need a licensed engineer to sign off, and who can cover that.",
+          "Decide whether the replacement should be the same role or a different mix of skills.",
+          "Start the search straight away, because senior licensed engineers are rarely available at short notice.",
+        ],
+      },
+      {
+        heading: "How JobFolder helps",
+        body: [
+          "JobFolder is an engineering recruiting agency for civil, transportation and DOT hiring. A network of specialist recruiters works every role, including senior and licensed positions. We screen every candidate ourselves, and you stay with one point of contact until the hire is made.",
+          "Start the replacement search during the notice period, not after the desk is empty.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "shorten-engineering-interview-process",
+    title: "Is Your Interview Process Costing You Engineers?",
+    summary: "How to shorten an engineering interview process so strong candidates don't accept another offer while they wait for yours.",
+    keyword: "engineering interview process",
+    keywords: ["engineering interview process", "speed up hiring engineers", "engineering hiring timeline"],
+    readingTime: "2 min read",
+    intro: "Good engineering candidates are often talking to more than one firm. If your process moves slowly, the decision may be made for you.",
+    sections: [
+      {
+        heading: "Slow processes lose good candidates",
+        body: [
+          "Every extra interview round, delayed reply or rescheduled meeting gives a candidate more time to accept somewhere else. The candidates most in demand are usually the ones who leave a slow process first.",
+          "Most delays aren't deliberate. They come from busy managers, unclear decision-makers and steps that were added over time and never removed.",
+        ],
+      },
+      {
+        heading: "Ways to tighten the process",
+        body: ["A few changes can take weeks off a search:"],
+        bullets: [
+          "Decide who makes the final call before the first interview.",
+          "Combine interview rounds where the same people are asking similar questions.",
+          "Book interview slots in advance so candidates aren't waiting on calendars.",
+          "Give feedback within a few days of each interview.",
+          "Have the offer details agreed before you reach the final round.",
+        ],
+      },
+      {
+        heading: "How JobFolder helps",
+        body: [
+          "JobFolder is an engineering recruiting agency for civil, transportation and DOT hiring. A network of specialist recruiters works every role, and we screen every candidate ourselves, so your interviews are spent on people who fit. You stay with one point of contact until the hire is made.",
+          "The faster your process, the more of your shortlist is still available at the end.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "engineering-candidate-counteroffer",
+    title: "Your Engineering Candidate Got a Counteroffer. Now What?",
+    summary: "Why counteroffers happen when hiring engineers, and how to reduce the chance of losing a candidate at the last step.",
+    keyword: "candidate counteroffer",
+    keywords: ["candidate counteroffer", "engineer accepted counteroffer", "losing candidates to counteroffers"],
+    readingTime: "2 min read",
+    intro: "You found the right engineer, made the offer, and then their current employer offered them more to stay. It's one of the most frustrating ways to lose a hire.",
+    sections: [
+      {
+        heading: "Why counteroffers happen",
+        body: [
+          "When a valued engineer resigns, their employer faces the same problem you're trying to solve: replacing someone who is hard to replace. Matching or beating your offer can look easier than starting a search.",
+          "Candidates who haven't thought through why they want to leave are the most likely to accept.",
+        ],
+      },
+      {
+        heading: "How to reduce the risk",
+        body: ["Most of this work happens before the offer, not after:"],
+        bullets: [
+          "Ask early why the candidate is open to moving, and whether money alone would change their mind.",
+          "Make sure your offer addresses the reasons they gave, not just the salary.",
+          "Ask directly how they would respond to a counteroffer.",
+          "Keep the time between final interview and offer short.",
+          "Stay in touch during the notice period until their start date.",
+        ],
+      },
+      {
+        heading: "How JobFolder helps",
+        body: [
+          "JobFolder is an engineering recruiting agency for civil, transportation and DOT hiring. A network of specialist recruiters works every role, and we screen every candidate ourselves before they reach you. You stay with one point of contact from the first conversation until the hire is made.",
+          "A candidate who knows why they're moving is far less likely to stay for a raise.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "hiring-engineers-in-a-new-state",
+    title: "Expanding Into a New State? Plan Your Engineering Hires First",
+    summary: "What engineering firms need to think about when they win work or open an office in a state where they have no staff.",
+    keyword: "hiring engineers in a new state",
+    keywords: ["hiring engineers in a new state", "engineering firm expansion hiring", "PE license in another state"],
+    readingTime: "2 min read",
+    intro: "Winning work in a new state is a growth opportunity, but it often comes with a hiring problem: you need people who are qualified to work there, and you don't know the local market yet.",
+    sections: [
+      {
+        heading: "A new state brings new requirements",
+        body: [
+          "Professional engineering licenses are issued by each state. An engineer licensed in one state usually needs to apply for a license in another before they can practice there, often through a process called comity, and the requirements and timing vary by state.",
+          "Local knowledge matters too. Engineers who already know the state's transportation agency, standards and regulators can be productive sooner.",
+        ],
+      },
+      {
+        heading: "What to plan before you hire",
+        body: ["Thinking these through early avoids delays once the work starts:"],
+        bullets: [
+          "Check which roles need a license in the new state, and how long getting one takes.",
+          "Decide whether existing staff will get licensed there, or whether you'll hire locally.",
+          "Find out which agency standards and approvals the projects will involve.",
+          "Research typical salaries for the roles in that region.",
+          "Start the searches for licensed roles first, since they take longest to fill.",
+        ],
+      },
+      {
+        heading: "How JobFolder helps",
+        body: [
+          "JobFolder is an engineering recruiting agency for civil, transportation and DOT hiring. A network of specialist recruiters works every role. We screen every candidate ourselves, and you stay with one point of contact until the hire is made.",
+          "Plan your licensing and hiring at the same time as the expansion, not after it.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "contract-vs-permanent-engineering-hire",
+    title: "Contract or Permanent? Choosing the Right Engineering Hire",
+    summary: "How engineering firms can decide whether a role should be filled on a contract basis or as a permanent hire.",
+    keyword: "contract vs permanent engineering hire",
+    keywords: ["contract vs permanent engineering hire", "contract engineers", "engineering staffing options"],
+    readingTime: "2 min read",
+    intro: "Not every engineering gap needs a permanent hire. Choosing the wrong type of role can leave you overstaffed later, or short-staffed when it matters.",
+    sections: [
+      {
+        heading: "The two options solve different problems",
+        body: [
+          "A contract engineer covers a defined need for a set period, such as one project or a busy stretch. A permanent hire is a long-term commitment that builds your team's capacity and knowledge.",
+          "The right choice depends on how long the need will last, how specialized the work is, and whether you want the knowledge to stay in the firm.",
+        ],
+      },
+      {
+        heading: "Questions that point to the right choice",
+        body: ["Answer these before you open the role:"],
+        bullets: [
+          "Will the work continue after the current project ends?",
+          "Does the role build long-term client relationships or internal knowledge?",
+          "How quickly does the person need to be productive?",
+          "Would a contract role be a good way to see if a permanent position is needed?",
+          "What does your budget allow for, now and next year?",
+        ],
+      },
+      {
+        heading: "How JobFolder helps",
+        body: [
+          "JobFolder is an engineering recruiting agency for civil, transportation and DOT hiring. A network of specialist recruiters works every role, and we screen every candidate ourselves. You stay with one point of contact until the hire is made.",
+          "Decide what the role is for first, and the right type of hire usually becomes clear.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "too-many-unqualified-engineering-applicants",
+    title: "Too Many Applicants, Not Enough Engineers?",
+    summary: "Why engineering job posts attract the wrong applicants, and how to reach the qualified candidates you actually need.",
+    keyword: "unqualified applicants engineering jobs",
+    keywords: ["unqualified applicants engineering jobs", "finding qualified engineers", "engineering job posting tips"],
+    readingTime: "2 min read",
+    intro: "A job post that gets hundreds of applications can still fail to find one engineer you'd hire. Volume isn't the same as fit.",
+    sections: [
+      {
+        heading: "Why posts attract the wrong people",
+        body: [
+          "Broad job titles, vague requirements and easy one-click applications bring in many applicants who don't match the role. Sorting through them takes time your team often doesn't have.",
+          "Meanwhile, many qualified engineers, especially licensed and senior ones, aren't browsing job boards at all.",
+        ],
+      },
+      {
+        heading: "How to improve the applicants you get",
+        body: ["Small changes to the post and the process can make a big difference:"],
+        bullets: [
+          "Use the job title engineers actually search for, not an internal one.",
+          "State the required license, certification and years of experience clearly.",
+          "Describe the projects and the team, so the right people recognize themselves.",
+          "Add one or two short screening questions that filter out obvious mismatches.",
+          "Reach qualified candidates directly instead of relying only on the post.",
+        ],
+      },
+      {
+        heading: "How JobFolder helps",
+        body: [
+          "JobFolder is an engineering recruiting agency for civil, transportation and DOT hiring. A network of specialist recruiters works every role, and we screen every candidate ourselves, so you only see people who fit. You stay with one point of contact until the hire is made.",
+          "A shorter list of the right engineers is worth more than a long list of applicants.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
