@@ -1641,11 +1641,12 @@ export async function createNotification(input: {
 /** Newest first, capped — a dashboard list nobody scrolls to the bottom of
     doesn't need to fetch a thousand rows. */
 export async function listNotifications(uid: string, limit = 50): Promise<Notification[]> {
+  const cap = Math.max(1, Math.min(200, Math.floor(limit)));
   const rows = await query<NotificationRow>(
     `SELECT id, title, body, link, source, author_name, read_at, created_at
        FROM notifications WHERE recipient_uid = ?
-      ORDER BY created_at DESC LIMIT ?`,
-    [uid, limit],
+      ORDER BY created_at DESC LIMIT ${cap}`,
+    [uid],
   );
   return rows.map(toNotification);
 }
