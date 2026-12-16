@@ -299,3 +299,28 @@ export async function notifyNewSubmission(input: {
     },
   });
 }
+
+/** Admin approved/verified a recruiter → recruiter's inbox. Best-effort: the
+    caller (PATCH /api/admin/recruiters/[uid]) catches and logs failures so a
+    Brevo outage never blocks approving the account. */
+export async function notifyRecruiterApproved(input: {
+  name: string;
+  email: string;
+  jobsUrl: string;
+}): Promise<void> {
+  await send({
+    to: { email: input.email, name: input.name || input.email },
+    subject: "Your JobFolder recruiter account is approved",
+    content: {
+      preheader: "You're approved to start submitting candidates — browse our open roles.",
+      greeting: `Hi ${input.name || "there"},`,
+      paragraphs: [
+        "Great news — your JobFolder recruiter account has been reviewed and approved by our team.",
+        "You now have full access to submit candidates for our open roles. Please take a look at our newest jobs and start referring candidates whenever you have a strong match.",
+      ],
+      button: { label: "Browse open jobs", url: input.jobsUrl },
+      footerNote:
+        "You're receiving this because your recruiter account on JobFolder was approved.",
+    },
+  });
+}

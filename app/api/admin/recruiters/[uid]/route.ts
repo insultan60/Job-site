@@ -1,9 +1,11 @@
 import { handle, ok, jsonBody, BadRequest, NotFound } from "@/lib/server/respond";
 import {
   setMetroTeamMember, setRecruiterVerified, setRecruiterSuspended, setSiteBuilderEnabled,
-  getUserProfile, logAdminAction,
+  getUserProfile, logAdminAction, isEmailNotificationEnabled,
 } from "@/lib/server/repo";
 import { requireAdminIdentity } from "@/lib/server/auth";
+import { notifyRecruiterApproved } from "@/lib/server/notify";
+import { SITE_URL } from "@/lib/seo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -65,6 +67,30 @@ export function PATCH(
         actorUid: actor.uid, actorName: actor.name, actorEmail: actor.email,
         ...target,
       });
+
+      /* Send the "you're approved" welcome email only when transitioning from
+         unverified → verified, and only if the admin email-alert toggle is ON.
+         Best-effort so a Brevo outage never blocks approving a recruiter. */
+      if (
+        body.verified &&
+        !recruiter.verified &&
+        recruiter.email &&
+        (await isEmailNotificationEnabled("recruiterApproved"))
+      ) {
+        try {
+          await notifyRecruiterApproved({
+            name: recruiter.name,
+            email: recruiter.email,
+            jobsUrl: `${SITE_URL}/dashboard/jobs`,
+          });
+        } catch (mailErr) {
+          console.error(
+            "[api/admin/recruiters] notifyRecruiterApproved failed for",
+            uid,
+            mailErr,
+          );
+        }
+      }
     }
 
     if (body.suspended !== undefined) {
