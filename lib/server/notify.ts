@@ -250,3 +250,52 @@ export async function notifyRecruiterProfileComplete(input: {
     },
   });
 }
+
+/** Recruiter submitted a candidate → admin inbox. Best-effort: the caller
+    (POST /api/submissions) catches and logs failures so a Brevo outage never
+    breaks creating the submission. */
+export async function notifyNewSubmission(input: {
+  jobTitle: string;
+  company: string;
+  recruiterName: string;
+  recruiterEmail: string;
+  candidateName: string;
+  candidateEmail: string;
+  candidatePhone: string;
+  workAuthorization: string;
+  notes: string;
+  consoleUrl: string;
+}): Promise<void> {
+  const recruiter = input.recruiterName || input.recruiterEmail;
+
+  await send({
+    to: { email: process.env.CONTACT_NOTIFY_EMAIL ?? "hello@jobfolder.com" },
+    subject: `New candidate submitted: ${input.candidateName} for ${input.jobTitle}`,
+    ...(input.recruiterEmail
+      ? { replyTo: { email: input.recruiterEmail, name: recruiter } }
+      : {}),
+    content: {
+      preheader: `${recruiter} submitted ${input.candidateName} for ${input.jobTitle}.`,
+      paragraphs: [
+        `${recruiter} just submitted a candidate for ${input.jobTitle}${input.company ? ` (${input.company})` : ""}.`,
+      ],
+      fields: [
+        { label: "Role", value: input.jobTitle },
+        ...(input.company ? [{ label: "Company", value: input.company }] : []),
+        {
+          label: "Submitted by",
+          value: input.recruiterEmail
+            ? `${recruiter} (${input.recruiterEmail})`
+            : recruiter,
+        },
+        { label: "Candidate", value: input.candidateName },
+        { label: "Candidate email", value: input.candidateEmail },
+        ...(input.candidatePhone ? [{ label: "Candidate phone", value: input.candidatePhone }] : []),
+        { label: "US work authorization", value: input.workAuthorization },
+      ],
+      ...(input.notes.trim() ? { quote: input.notes.trim() } : {}),
+      button: { label: "Review submission", url: input.consoleUrl },
+      footerNote: "Reply to this email to contact the submitting recruiter directly.",
+    },
+  });
+}

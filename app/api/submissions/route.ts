@@ -6,7 +6,10 @@ import {
   cvFileIsAvailable, getCandidate, cloneFile,
 } from "@/lib/server/repo";
 import { requireUid, requireVerifiedUid, isAdmin, AuthError } from "@/lib/server/auth";
-import { isWorkAuthorization } from "@/lib/workAuthorization";
+import { isWorkAuthorization, workAuthorizationLabel } from "@/lib/workAuthorization";
+import { notifyNewSubmission } from "@/lib/server/notify";
+import { adminRoutes } from "@/lib/routes";
+import { SITE_URL } from "@/lib/seo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -125,6 +128,8 @@ export function POST(req: Request) {
       throw new BadRequest("Select the candidate's right to work in the US.");
     }
 
+    const notes = str(body.notes, "notes");
+
     const id = await createSubmission({
       jobId: job.id,
       jobTitle: job.title,
@@ -137,7 +142,7 @@ export function POST(req: Request) {
       candidateLinkedin,
       candidatePhotoUrl,
       workAuthorization,
-      notes: str(body.notes, "notes"),
+      notes,
       cvFileId,
       bounty: job.bounty,
       feeTier: job.feeTier,
@@ -154,6 +159,25 @@ export function POST(req: Request) {
       }
       throw err;
     });
+
+    /* Best-effort admin alert: the submission is already saved in MySQL, so a
+       Brevo outage must never make the recruiter think their referral failed. */
+    try {
+      await notifyNewSubmission({
+        jobTitle: job.title,
+        company: job.company,
+        recruiterName,
+        recruiterEmail: profile.email,
+        candidateName,
+        candidateEmail,
+        candidatePhone,
+        workAuthorization: workAuthorizationLabel(workAuthorization),
+        notes,
+        consoleUrl: `${SITE_URL}${adminRoutes.submissions}`,
+      });
+    } catch (mailErr) {
+      console.error("[api/submissions] notifyNewSubmission failed for", id, mailErr);
+    }
 
     return ok({ id }, { status: 201 });
   });
