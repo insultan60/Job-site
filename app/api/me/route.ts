@@ -2,8 +2,13 @@ import { handle, ok, jsonBody, str, BadRequest } from "@/lib/server/respond";
 import {
   getUserProfile, createUserProfile, ensureUserProfile, updateUserProfile,
   claimAdminInvite, touchAdminActivity, ownsVideoFile,
+  claimProfileCompletedNotification, clearProfileCompletedNotification,
 } from "@/lib/server/repo";
 import { requireUid, requireVerifiedUid, requireIdentity, isAdmin } from "@/lib/server/auth";
+import { notifyRecruiterProfileComplete } from "@/lib/server/notify";
+import { profileCompletion } from "@/lib/profileCompletion";
+import { adminRoutes } from "@/lib/routes";
+import { SITE_URL } from "@/lib/seo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -139,6 +144,36 @@ export function PUT(req: Request) {
       photoURL: str(body.photoURL, "photoURL", { max: 1024 }),
       verificationVideoId,
     });
-    return ok(await getUserProfile(uid));
+
+    const updated = await getUserProfile(uid);
+
+    /* Notify admins once when a recruiter first reaches 100% profile
+       completion. Best-effort: a Brevo outage or unmigrated column must never
+       fail the recruiter's profile save. */
+    if (updated && profileCompletion(updated).isComplete && !(await isAdmin(uid))) {
+      try {
+        const claimed = await claimProfileCompletedNotification(uid);
+        if (claimed) {
+          try {
+            await notifyRecruiterProfileComplete({
+              name: updated.name,
+              email: updated.email,
+              company: updated.company,
+              headline: updated.headline,
+              location: updated.location,
+              phone: updated.phone,
+              consoleUrl: `${SITE_URL}${adminRoutes.recruiters}`,
+            });
+          } catch (mailErr) {
+            console.error("[api/me] notifyRecruiterProfileComplete failed for", uid, mailErr);
+            await clearProfileCompletedNotification(uid).catch(() => {});
+          }
+        }
+      } catch (err) {
+        console.error("[api/me] claimProfileCompletedNotification failed for", uid, err);
+      }
+    }
+
+    return ok(updated);
   });
 }

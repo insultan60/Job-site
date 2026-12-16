@@ -933,6 +933,28 @@ export async function markProfileReminderSent(uid: string): Promise<boolean> {
   return result.affectedRows > 0;
 }
 
+/** Atomically claims the one-time "recruiter reached 100% profile" admin
+    notification for this uid. Returns true only on the first call, so
+    subsequent edits or concurrent saves can't double-send the email. */
+export async function claimProfileCompletedNotification(uid: string): Promise<boolean> {
+  const result = await execute(
+    `UPDATE users
+        SET profile_completed_notified_at = CURRENT_TIMESTAMP(3)
+      WHERE uid = ? AND profile_completed_notified_at IS NULL`,
+    [uid],
+  );
+  return result.affectedRows > 0;
+}
+
+/** Releases the claim if the Brevo send fails, so a transient mailer outage
+    doesn't permanently swallow the notification on a later save. */
+export async function clearProfileCompletedNotification(uid: string): Promise<void> {
+  await execute(
+    "UPDATE users SET profile_completed_notified_at = NULL WHERE uid = ?",
+    [uid],
+  );
+}
+
 /** Public: recruiters an admin has approved to appear on Metro Associates'
     "Meet Our Team" page. Alphabetical — there is no other natural order for a
     public roster, and it keeps the listing stable as people are added. */

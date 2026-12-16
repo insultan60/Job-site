@@ -213,3 +213,40 @@ export async function notifyAdminMessage(input: {
     },
   });
 }
+
+/** Recruiter reached 100% profile completion → admin inbox. Best-effort: the
+    caller (PUT /api/me) catches and logs failures so a Brevo outage never
+    breaks saving the recruiter's profile. */
+export async function notifyRecruiterProfileComplete(input: {
+  name: string;
+  email: string;
+  company: string;
+  headline: string;
+  location: string;
+  phone: string;
+  consoleUrl: string;
+}): Promise<void> {
+  const who = input.name || input.email;
+
+  await send({
+    to: { email: process.env.CONTACT_NOTIFY_EMAIL ?? "hello@jobfolder.com" },
+    subject: `New 100% recruiter signup: ${who}`,
+    replyTo: { email: input.email, name: who },
+    content: {
+      preheader: `${who} completed 100% of their JobFolder recruiter profile and is ready for review.`,
+      paragraphs: [
+        `${who} has completed 100% of their JobFolder recruiter profile (including their verification video) and is ready to be reviewed in the admin console.`,
+      ],
+      fields: [
+        { label: "Name", value: input.name || "(not given)" },
+        { label: "Email", value: input.email },
+        { label: "Company", value: input.company || "(not given)" },
+        { label: "Role", value: input.headline || "(not given)" },
+        { label: "Location", value: input.location || "(not given)" },
+        { label: "Phone", value: input.phone || "(not given)" },
+      ],
+      button: { label: "Review in admin console", url: input.consoleUrl },
+      footerNote: "Reply to this email to contact the recruiter directly.",
+    },
+  });
+}

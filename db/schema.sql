@@ -78,6 +78,10 @@ CREATE TABLE users (
   -- never reminded. Purely informational (shown in the console); nothing
   -- enforces a cooldown before it can be sent again.
   profile_reminder_sent_at DATETIME(3) NULL,
+  -- Stamped once when a recruiter first reaches 100% profile completion and
+  -- the admin notification email is triggered — see PUT /api/me. Prevents
+  -- duplicate admin emails on subsequent profile edits.
+  profile_completed_notified_at DATETIME(3) NULL,
   created_at  DATETIME(3)  NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   updated_at  DATETIME(3)  NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
                            ON UPDATE CURRENT_TIMESTAMP(3),
