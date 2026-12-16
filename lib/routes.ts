@@ -20,5 +20,6 @@ export const adminRoutes = {
   recruiters: `${ADMIN_BASE}/recruiters`,
   categories: `${ADMIN_BASE}/categories`,
   admins: `${ADMIN_BASE}/admins`,
+  emailAlerts: `${ADMIN_BASE}/email-alerts`,
   auditLog: `${ADMIN_BASE}/audit-log`,
 };

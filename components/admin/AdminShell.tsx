@@ -35,6 +35,7 @@ const groups = [
     label: "Access",
     items: [
       { label: "Admins", href: adminRoutes.admins, icon: "M10 10a3 3 0 100-6 3 3 0 000 6zM4 17a6 6 0 0112 0zM16 8l1.5 1.5L20 7" },
+      { label: "Email alerts", href: adminRoutes.emailAlerts, icon: "M10 3a5 5 0 00-5 5v3l-1.5 2h13L15 11V8a5 5 0 00-5-5zM8.5 16a1.5 1.5 0 003 0" },
       { label: "Audit log", href: adminRoutes.auditLog, icon: "M5 3h7l3 3v11H5zM12 3v3h3M7 10h6M7 13h6M7 16h4" },
     ],
   },

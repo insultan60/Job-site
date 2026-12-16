@@ -1,5 +1,7 @@
 import { handle, ok, jsonBody, str, TooManyRequests } from "@/lib/server/respond";
-import { createMessage, listMessages, countRecentMessagesFromIp } from "@/lib/server/repo";
+import {
+  createMessage, listMessages, countRecentMessagesFromIp, isEmailNotificationEnabled,
+} from "@/lib/server/repo";
 import { requireAdmin, getUid } from "@/lib/server/auth";
 import { verifyRecaptcha } from "@/lib/server/recaptcha";
 import { notifyNewMessage } from "@/lib/server/notify";
@@ -69,7 +71,7 @@ export function POST(req: Request) {
 
     if (verdict?.isSpam) {
       console.warn("[contact] scored as spam, not notifying:", verdict.score, verdict.reasons);
-    } else {
+    } else if (await isEmailNotificationEnabled("contactMessage")) {
       // Best-effort: the message is already saved above, so a Brevo hiccup
       // shouldn't turn into a failed submission for the sender. Awaited (not
       // fire-and-forget) since a serverless function can be frozen the moment

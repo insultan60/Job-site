@@ -3,7 +3,7 @@ import {
 } from "@/lib/server/respond";
 import {
   createSubmission, getOpenJob, listSubmissionsByRecruiter, getUserProfile,
-  cvFileIsAvailable, getCandidate, cloneFile,
+  cvFileIsAvailable, getCandidate, cloneFile, isEmailNotificationEnabled,
 } from "@/lib/server/repo";
 import { requireUid, requireVerifiedUid, isAdmin, AuthError } from "@/lib/server/auth";
 import { isWorkAuthorization, workAuthorizationLabel } from "@/lib/workAuthorization";
@@ -162,21 +162,23 @@ export function POST(req: Request) {
 
     /* Best-effort admin alert: the submission is already saved in MySQL, so a
        Brevo outage must never make the recruiter think their referral failed. */
-    try {
-      await notifyNewSubmission({
-        jobTitle: job.title,
-        company: job.company,
-        recruiterName,
-        recruiterEmail: profile.email,
-        candidateName,
-        candidateEmail,
-        candidatePhone,
-        workAuthorization: workAuthorizationLabel(workAuthorization),
-        notes,
-        consoleUrl: `${SITE_URL}${adminRoutes.submissions}`,
-      });
-    } catch (mailErr) {
-      console.error("[api/submissions] notifyNewSubmission failed for", id, mailErr);
+    if (await isEmailNotificationEnabled("candidateSubmission")) {
+      try {
+        await notifyNewSubmission({
+          jobTitle: job.title,
+          company: job.company,
+          recruiterName,
+          recruiterEmail: profile.email,
+          candidateName,
+          candidateEmail,
+          candidatePhone,
+          workAuthorization: workAuthorizationLabel(workAuthorization),
+          notes,
+          consoleUrl: `${SITE_URL}${adminRoutes.submissions}`,
+        });
+      } catch (mailErr) {
+        console.error("[api/submissions] notifyNewSubmission failed for", id, mailErr);
+      }
     }
 
     return ok({ id }, { status: 201 });

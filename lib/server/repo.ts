@@ -9,6 +9,12 @@ import type {
 } from "@/lib/users";
 import type { RecruiterSite } from "@/lib/recruiterSite";
 import { siteTemplate } from "@/lib/siteThemes";
+import {
+  DEFAULT_EMAIL_NOTIFICATION_SETTINGS,
+  EMAIL_NOTIFICATION_KEYS,
+  type EmailNotificationKey,
+  type EmailNotificationSettings,
+} from "@/lib/emailSettings";
 
 /* Data access for every table. Routes call these; nothing else touches SQL.
 
@@ -1688,6 +1694,48 @@ export async function setSetting(key: string, value: unknown): Promise<void> {
        ON DUPLICATE KEY UPDATE value = VALUES(value)`,
     [key, JSON.stringify(value)],
   );
+}
+
+const EMAIL_NOTIFICATIONS_SETTING_KEY = "emailNotifications";
+
+export async function getEmailNotificationSettings(): Promise<EmailNotificationSettings> {
+  const raw = await getSetting<Partial<Record<string, unknown>>>(
+    EMAIL_NOTIFICATIONS_SETTING_KEY,
+    {},
+  );
+  const merged: EmailNotificationSettings = { ...DEFAULT_EMAIL_NOTIFICATION_SETTINGS };
+  for (const key of EMAIL_NOTIFICATION_KEYS) {
+    if (typeof raw[key] === "boolean") {
+      merged[key] = raw[key];
+    }
+  }
+  return merged;
+}
+
+export async function setEmailNotificationSettings(
+  patch: Partial<EmailNotificationSettings>,
+): Promise<EmailNotificationSettings> {
+  const current = await getEmailNotificationSettings();
+  const next: EmailNotificationSettings = { ...current };
+  for (const key of EMAIL_NOTIFICATION_KEYS) {
+    if (typeof patch[key] === "boolean") {
+      next[key] = patch[key];
+    }
+  }
+  await setSetting(EMAIL_NOTIFICATIONS_SETTING_KEY, next);
+  return next;
+}
+
+export async function isEmailNotificationEnabled(
+  key: EmailNotificationKey,
+): Promise<boolean> {
+  try {
+    const settings = await getEmailNotificationSettings();
+    return settings[key];
+  } catch (err) {
+    console.error("[settings] failed to read email notification setting:", key, err);
+    return DEFAULT_EMAIL_NOTIFICATION_SETTINGS[key];
+  }
 }
 
 /* ---------------------------------------------------------------- admins */

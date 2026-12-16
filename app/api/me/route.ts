@@ -3,6 +3,7 @@ import {
   getUserProfile, createUserProfile, ensureUserProfile, updateUserProfile,
   claimAdminInvite, touchAdminActivity, ownsVideoFile,
   claimProfileCompletedNotification, clearProfileCompletedNotification,
+  isEmailNotificationEnabled,
 } from "@/lib/server/repo";
 import { requireUid, requireVerifiedUid, requireIdentity, isAdmin } from "@/lib/server/auth";
 import { notifyRecruiterProfileComplete } from "@/lib/server/notify";
@@ -150,7 +151,12 @@ export function PUT(req: Request) {
     /* Notify admins once when a recruiter first reaches 100% profile
        completion. Best-effort: a Brevo outage or unmigrated column must never
        fail the recruiter's profile save. */
-    if (updated && profileCompletion(updated).isComplete && !(await isAdmin(uid))) {
+    if (
+      updated &&
+      profileCompletion(updated).isComplete &&
+      !(await isAdmin(uid)) &&
+      (await isEmailNotificationEnabled("recruiterSignupComplete"))
+    ) {
       try {
         const claimed = await claimProfileCompletedNotification(uid);
         if (claimed) {
