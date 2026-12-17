@@ -1739,6 +1739,37 @@ export async function isEmailNotificationEnabled(
   }
 }
 
+const TOPECHELON_SYNC_SETTING_KEY = "topEchelonLastSync";
+
+/** Atomically claims a Top Echelon auto-sync slot if at least `intervalMs` has
+    passed since the last run. Uses a conditional UPDATE on the existing
+    `settings` row so concurrent requests can never start two syncs at once. */
+export async function claimTopEchelonAutoSync(intervalMs: number): Promise<boolean> {
+  const now = Date.now();
+  const cutoff = Math.max(0, now - intervalMs);
+
+  await execute(
+    `INSERT IGNORE INTO settings (setting_key, value)
+     VALUES (?, CAST(? AS JSON))`,
+    [TOPECHELON_SYNC_SETTING_KEY, JSON.stringify({ lastRunMs: 0 })],
+  );
+
+  const result = await execute(
+    `UPDATE settings
+        SET value = CAST(? AS JSON)
+      WHERE setting_key = ?
+        AND CAST(COALESCE(JSON_UNQUOTE(JSON_EXTRACT(value, '$.lastRunMs')), '0') AS UNSIGNED) <= ?`,
+    [JSON.stringify({ lastRunMs: now }), TOPECHELON_SYNC_SETTING_KEY, cutoff],
+  );
+  return result.affectedRows > 0;
+}
+
+/** Stamps the last Top Echelon sync time (called after a manual console sync
+    so an automatic background sync doesn't immediately re-run). */
+export async function touchTopEchelonLastSync(): Promise<void> {
+  await setSetting(TOPECHELON_SYNC_SETTING_KEY, { lastRunMs: Date.now() });
+}
+
 /* ---------------------------------------------------------------- admins */
 
 export async function countAdmins(): Promise<number> {

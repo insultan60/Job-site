@@ -1,6 +1,6 @@
 import { handle, ok } from "@/lib/server/respond";
 import { requireAdminIdentity } from "@/lib/server/auth";
-import { logAdminAction } from "@/lib/server/repo";
+import { logAdminAction, touchTopEchelonLastSync } from "@/lib/server/repo";
 import { runTopEchelonSync } from "@/lib/server/topechelon";
 
 export const runtime = "nodejs";
@@ -20,6 +20,7 @@ export function POST(req: Request) {
     const actor = await requireAdminIdentity(req);
 
     const result = await runTopEchelonSync({ publish: true });
+    await touchTopEchelonLastSync().catch(() => {});
 
     await logAdminAction({
       action: "jobs_synced",

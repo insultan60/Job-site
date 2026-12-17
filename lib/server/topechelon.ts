@@ -1,6 +1,10 @@
 import "server-only";
 import { query, execute } from "@/lib/db";
-import { createJob } from "@/lib/server/repo";
+import {
+  createJob,
+  claimTopEchelonAutoSync,
+  logAdminAction,
+} from "@/lib/server/repo";
 import { feeTierForSalary } from "@/lib/feeTiers";
 import { fetchJobsFromFeed } from "../../scripts/topechelon-scrape.mjs";
 
@@ -156,4 +160,45 @@ export async function runTopEchelonSync(
       ? []
       : gone.map((r) => ({ title: r.title, location: r.location })),
   };
+}
+
+const DEFAULT_AUTO_SYNC_MINUTES = 60;
+
+function autoSyncIntervalMs(): number {
+  const raw = Number(process.env.TOPECHELON_AUTO_SYNC_MINUTES);
+  const minutes = Number.isFinite(raw) && raw >= 5 ? raw : DEFAULT_AUTO_SYNC_MINUTES;
+  return minutes * 60_000;
+}
+
+/** Background auto-sync called via Next.js `after()` on public job-board loads.
+    At most one instance runs per cooldown window (default: 60 minutes). Errors
+    are caught and logged so background sync never surfaces to visitors. */
+export async function maybeRunTopEchelonAutoSync(): Promise<void> {
+  try {
+    const claimed = await claimTopEchelonAutoSync(autoSyncIntervalMs());
+    if (!claimed) return;
+
+    const result = await runTopEchelonSync({ publish: true });
+
+    /* Only write to the audit log when something actually changed (or a
+       close-out guard tripped), so hourly no-op checks don't flood the log. */
+    if (result.added > 0 || result.closed > 0 || result.closeSkipped > 0) {
+      await logAdminAction({
+        action: "jobs_synced",
+        actorUid: "system:auto-sync",
+        actorName: "Auto-sync",
+        actorEmail: "",
+        targetUid: null,
+        targetName: "Top Echelon",
+        targetEmail: "",
+        details:
+          `Auto-sync: ${result.added} added, ${result.closed} closed, ${result.skipped} unchanged (of ${result.found} found).` +
+          (result.closeSkipped > 0
+            ? ` Close-out skipped: ${result.closeSkipped} roles missing from feed.`
+            : ""),
+      });
+    }
+  } catch (err) {
+    console.error("[topechelon-auto-sync] failed:", err);
+  }
 }
