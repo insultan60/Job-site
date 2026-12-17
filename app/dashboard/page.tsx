@@ -10,12 +10,11 @@ import {
 import { listOpenJobs, type Job } from "@/lib/jobs";
 import { feeTierAmount } from "@/lib/feeTiers";
 import {
-  StatCard, ProfileMeter, money, HiringPipeline, RecentActivity, OpenRolesForYou,
+  StatCard, ProfileMeter, money, OpenRolesForYou,
 } from "@/components/dashboard/parts";
 import { profileCompletion } from "@/lib/profileCompletion";
 import { siteCompletion } from "@/lib/siteCompletion";
 import { getMySite, type RecruiterSite } from "@/lib/recruiterSite";
-import { OutcomesDonut } from "@/components/dashboard/Charts";
 import { Loader } from "@/components/Loader";
 
 export default function DashboardOverview() {
@@ -226,17 +225,8 @@ export default function DashboardOverview() {
             <StatCard label="Placements" value={hired.length} />
           </div>
 
-          {/* pipeline + outcomes */}
-          <div className="mt-6 grid gap-4 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              <HiringPipeline subs={subs} />
-            </div>
-            <OutcomesDonut subs={subs} />
-          </div>
-
-          {/* activity + open roles */}
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            <RecentActivity subs={subs} />
+          {/* open roles */}
+          <div className="mt-6">
             <OpenRolesForYou jobs={openJobs} />
           </div>
 

@@ -3,12 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { listJobs, type Job } from "@/lib/jobs";
-import {
-  listAllSubmissions, SUBMISSION_STATUS_LABEL, type Submission,
-} from "@/lib/submissions";
+import { listAllSubmissions, type Submission } from "@/lib/submissions";
 import { listAllUsers, type UserProfile } from "@/lib/users";
 import { adminRoutes } from "@/lib/routes";
-import { StatCard, SubmissionBadge } from "@/components/dashboard/parts";
+import { StatCard } from "@/components/dashboard/parts";
 import { Loader } from "@/components/Loader";
 import { LoadError, errorMessage } from "@/components/admin/LoadError";
 
@@ -40,7 +38,6 @@ export default function AdminDashboard() {
   const hired = subs.filter((s) => s.status === "hired").length;
 
   const jobCounts = countBy(jobs);
-  const subCounts = countBy(subs);
 
   return (
     <div>
@@ -80,23 +77,13 @@ export default function AdminDashboard() {
             <StatCard label="Hired" value={hired} />
           </div>
 
-          <div className="mt-4 grid gap-3 lg:grid-cols-2">
+          <div className="mt-4">
             <StatusBreakdown
               title="Jobs by status"
               counts={jobCounts}
               order={["open", "draft", "closed"]}
               labels={{ open: "Open", draft: "Draft", closed: "Closed" }}
               tones={{ open: "#1e9e63", draft: "#a8a29a", closed: "#ee5b3f" }}
-            />
-            <StatusBreakdown
-              title="Submissions by status"
-              counts={subCounts}
-              order={["submitted", "screening", "approved", "client_review", "hired", "rejected"]}
-              labels={SUBMISSION_STATUS_LABEL}
-              tones={{
-                submitted: "#a8a29a", screening: "#c2820a", approved: "#3fb27f",
-                client_review: "#1e9e63", hired: "#16814f", rejected: "#ee5b3f",
-              }}
             />
           </div>
 
@@ -122,28 +109,7 @@ export default function AdminDashboard() {
               )}
             </Panel>
 
-            {/* recent submissions */}
-            <Panel title="Recent submissions" href={adminRoutes.submissions} linkLabel="All submissions">
-              {subs.length === 0 ? (
-                <Empty text="No candidate submissions yet." />
-              ) : (
-                <ul className="divide-y divide-line">
-                  {subs.slice(0, 5).map((s) => (
-                    <li key={s.id} className="flex items-center justify-between py-2.5">
-                      <div className="min-w-0">
-                        <p className="truncate text-xs font-semibold text-ink">{s.candidateName}</p>
-                        <p className="truncate text-[11px] text-muted">{s.jobTitle}</p>
-                      </div>
-                      <SubmissionBadge status={s.status} />
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </Panel>
-          </div>
-
-          {/* recent recruiters */}
-          <div className="mt-3">
+            {/* recent recruiters */}
             <Panel title="Recent recruiters" href={adminRoutes.recruiters} linkLabel="All recruiters">
               {users.length === 0 ? (
                 <Empty text="No recruiters have signed up yet." />
