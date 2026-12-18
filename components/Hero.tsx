@@ -61,8 +61,15 @@ export function Hero() {
             <p className="mx-auto mt-6 max-w-2xl text-lg font-medium leading-relaxed text-blue-100 md:text-xl">
               JobFolder connects experienced recruiters with active positions
               from hiring companies across every engineering discipline. Sign up
-              for a free account — free to use and earn placement fees. Earn
-              thousands!
+              for a{" "}
+              <span className="animate-pulse font-bold text-amber-400">
+                free
+              </span>{" "}
+              account —{" "}
+              <span className="animate-pulse font-bold text-amber-400">
+                free
+              </span>{" "}
+              to use and earn placement fees. Earn thousands!
             </p>
 
             {/* CTAs */}
