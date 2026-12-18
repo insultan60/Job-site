@@ -30,6 +30,30 @@ export const stateGuides: Record<string, StateGuide> = {
       },
     ],
   },
+  /* Sources: azdot.gov (Five-Year Transportation Facilities Construction Program,
+     AZ UTRACS), btr.az.gov (Arizona State Board of Technical Registration). */
+  arizona: {
+    summary:
+      "Arizona transportation engineering is centered on the Arizona Department of Transportation (ADOT), which delivers highway, bridge and aviation projects under its rolling Five-Year Transportation Facilities Construction Program alongside regional and municipal agencies.",
+    sections: [
+      {
+        title: "Five-year construction program",
+        body: "Directed by the State Transportation Board, ADOT updates a Five-Year Transportation Facilities Construction Program covering pavement and bridge preservation, safety improvements and major highway corridors including I-10, I-17, US 93 and SR 260.",
+      },
+      {
+        title: "Consultant delivery",
+        body: "ADOT relies on both in-house engineers and private consulting firms to handle design, construction management and inspection, with consultant firms registering through AZ UTRACS.",
+      },
+      {
+        title: "Professional engineering licensure",
+        body: "The Arizona State Board of Technical Registration (AZBTR) licenses Professional Engineers and regulates engineering firms in the state. Licensure requires NCEES FE and PE exams, approved experience and an active Arizona PE license to seal plans.",
+      },
+      {
+        title: "Career context",
+        body: "ADOT hires state staff through its own career portal, while private engineering firms and contractors hire across Phoenix, Tucson and statewide corridors. Any current Arizona openings on JobFolder are listed above.",
+      },
+    ],
+  },
   /* Search Console (Sep–Dec 2026): "engineering jobs california",
      "engineering recruitment in california", "engineering jobs in
      california", "ca engineering jobs". Sources: dot.ca.gov and
@@ -452,6 +476,127 @@ export const stateGuides: Record<string, StateGuide> = {
       {
         title: "Professional engineering licensure",
         body: "Texas licensing guidance covers education, engineering experience, references and the Fundamentals of Engineering examination for PE applicants.",
+      },
+    ],
+  },
+  /* Sources: idot.illinois.gov (Rebuild Illinois / Multi-Year Program),
+     idfpr.illinois.gov (State Board of Professional Engineers, CORE portal). */
+  illinois: {
+    summary:
+      "Illinois infrastructure work is anchored by the Illinois Department of Transportation (IDOT) and its Multi-Year Improvement Program under Rebuild Illinois, spanning highways, bridges, transit, aviation and ports.",
+    sections: [
+      {
+        title: "Multi-year capital program",
+        body: "IDOT publishes a Multi-Year Program that schedules state and local investments across highways, bridges, public transit, rail and aviation, generating ongoing design, structural and construction engineering work.",
+      },
+      {
+        title: "Professional and structural licensure",
+        body: "The Illinois Department of Financial and Professional Regulation (IDFPR) oversees both the Professional Engineer (PE) and Structural Engineer (SE) licenses, using its CORE portal for applications, design-firm registrations and renewals.",
+      },
+      {
+        title: "Career context",
+        body: "Public-agency positions with IDOT and regional transit agencies follow state and local hiring processes, while consulting firms across Chicago and statewide hire for design and construction oversight. Current Illinois openings on JobFolder appear above.",
+      },
+    ],
+  },
+  /* Sources: in.gov/indot (Next Level Roads), in.gov/pla (State Board of
+     Registration for Professional Engineers). */
+  indiana: {
+    summary:
+      "Indiana transportation engineering centers on the Indiana Department of Transportation (INDOT), which manages interstates, U.S. routes and state highways alongside the long-term Next Level Roads infrastructure plan.",
+    sections: [
+      {
+        title: "Next Level Roads",
+        body: "Indiana's Next Level Roads initiative funds multi-year highway preservation, bridge replacement and corridor capacity improvements across state and local road networks.",
+      },
+      {
+        title: "Professional engineering licensure",
+        body: "The Indiana Professional Licensing Agency (PLA) administers the State Board of Registration for Professional Engineers, which oversees PE licensure and continuing education requirements including Indiana statutes and ethics.",
+      },
+      {
+        title: "Career context",
+        body: "Engineering consultants and construction firms supporting INDOT corridors and municipal projects recruit across Indianapolis and regional hubs. Current Indiana roles on JobFolder are listed above.",
+      },
+    ],
+  },
+  /* Sources: mass.gov/orgs/massachusetts-department-of-transportation-massdot
+     (Capital Investment Plan), mass.gov (Board of Registration of Professional
+     Engineers and Professional Land Surveyors). */
+  massachusetts: {
+    summary:
+      "Engineering work in Massachusetts is shaped by MassDOT's five-year Capital Investment Plan, which coordinates funding for highways, bridges, the MBTA and regional transit, rail and aeronautics.",
+    sections: [
+      {
+        title: "Capital Investment Plan",
+        body: "MassDOT updates a rolling five-year Capital Investment Plan each year, prioritizing asset reliability, bridge and roadway modernization, transit expansion and multimodal corridors.",
+      },
+      {
+        title: "Professional engineering licensure",
+        body: "The Board of Registration of Professional Engineers and Professional Land Surveyors, under the Division of Occupational Licensure, oversees EIT certification, PE licensure by exam or comity, and NCEES-based credential review.",
+      },
+      {
+        title: "Career context",
+        body: "MassDOT and the MBTA recruit directly through Commonwealth portals, while consulting firms across Greater Boston and central/western Massachusetts work on design and construction inspection. Current openings on JobFolder appear above.",
+      },
+    ],
+  },
+  /* Sources: nj.gov/transportation (Capital Program / STIP), njconsumeraffairs.gov
+     (State Board of Professional Engineers and Land Surveyors). */
+  "new-jersey": {
+    summary:
+      "New Jersey transportation engineering centers on the New Jersey Department of Transportation (NJDOT) Capital Program and Statewide Transportation Improvement Program (STIP), covering highways, bridges, transit interfaces and local aid.",
+    sections: [
+      {
+        title: "Capital project delivery",
+        body: "NJDOT delivers projects through structured phases—from Concept Development through Preliminary Engineering (PE), Final Design and Construction—with environmental, utility and design-exception reviews built into each stage.",
+      },
+      {
+        title: "Professional engineering licensure",
+        body: "The New Jersey State Board of Professional Engineers and Land Surveyors, within the Division of Consumer Affairs, issues PE licenses, oversees continuing professional competency requirements and issues Certificates of Authorization for engineering firms.",
+      },
+      {
+        title: "Career context",
+        body: "NJDOT and toll-road authorities post agency roles through state channels, while civil, structural and traffic consultants hire across northern, central and southern New Jersey. Current JobFolder openings appear above.",
+      },
+    ],
+  },
+  /* Sources: ncdot.gov (STIP / Strategic Prioritization), ncbels.org (North
+     Carolina Board of Examiners for Engineers and Surveyors). */
+  "north-carolina": {
+    summary:
+      "North Carolina transportation infrastructure is planned through NCDOT's 10-year State Transportation Improvement Program (STIP), spanning highways, bridges, rail, transit, aviation and ferries.",
+    sections: [
+      {
+        title: "STIP and prioritization",
+        body: "NCDOT updates the STIP on a regular cycle using data-driven Strategic Prioritization, relying on traffic modeling, cost estimation and preliminary engineering across state divisions and private prequalified consultants.",
+      },
+      {
+        title: "Professional engineering licensure",
+        body: "The North Carolina Board of Examiners for Engineers and Surveyors (NCBELS) regulates individual PE licensure, corporate engineering firm licensing and annual 15-PDH continuing education compliance.",
+      },
+      {
+        title: "Career context",
+        body: "NCDOT hires directly through the state employment system, while private consulting firms across Raleigh-Durham, Charlotte and the Piedmont support design and CEI delivery. Current North Carolina openings on JobFolder are listed above.",
+      },
+    ],
+  },
+  /* Sources: penndot.pa.gov (Twelve-Year Program), dos.pa.gov (State
+     Registration Board for Professional Engineers, Land Surveyors and Geologists). */
+  pennsylvania: {
+    summary:
+      "Pennsylvania transportation planning is governed by PennDOT's multimodal Twelve-Year Program (TYP), updated every two years alongside the State Transportation Commission for highways, bridges, transit, rail and aviation.",
+    sections: [
+      {
+        title: "Twelve-Year Program",
+        body: "Required under Act 120, the Twelve-Year Program guides capital allocation across Preliminary Engineering, final design and construction phases for state and regional transportation projects.",
+      },
+      {
+        title: "Professional engineering licensure",
+        body: "The State Registration Board for Professional Engineers, Land Surveyors and Geologists, under the Pennsylvania Department of State, oversees NCEES exam eligibility, licensure by exam or endorsement, and biennial 24-PDH renewal.",
+      },
+      {
+        title: "Career context",
+        body: "PennDOT and the Pennsylvania Turnpike recruit through Commonwealth systems, while consulting and inspection firms hire across Philadelphia, Pittsburgh, Harrisburg and regional districts. Current Pennsylvania openings on JobFolder appear above.",
       },
     ],
   },

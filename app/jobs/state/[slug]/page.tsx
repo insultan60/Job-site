@@ -21,13 +21,8 @@ export const dynamicParams = false;
 const loadJobs = cache(() => listOpenJobs());
 
 /* States whose Search Console queries are "engineering jobs in <state>": their
-   titles name the live cities, and their market guide is shown alongside the
-   roles rather than only when the state has none. */
+   titles name the live cities. */
 const JOBS_QUERY_STATES = ["new-york", "maine", "california", "washington-dc"];
-
-/* States whose guide is shown alongside live roles. Florida is here because
-   its queries are about infrastructure and FDOT context. */
-const GUIDE_WITH_ROLES_STATES = [...JOBS_QUERY_STATES, "florida"];
 
 /* "Engineering Jobs in <state> | <city>, <city>, <city>", dropping cities from
    the end until it fits the ~60 characters Google shows. The first city is
@@ -120,14 +115,9 @@ export default async function StateJobsPage({
   const name = state?.name || (matching[0] && stateOf(matching[0].location)) || titleFromSlug(slug);
   const guide = getStateGuide(slug);
   const isMarketInformationPage = Boolean(guide) && matching.length === 0;
-  /* New York is already gaining relevant search visibility. Its researched
-     market guide gives visitors useful local context alongside the current
-     roles, without claiming that an unavailable role is open. Florida's guide
-     is also shown because its Search Console queries are about infrastructure
-     and FDOT context, while its roles remain the primary page content. */
-  const showMarketGuide = Boolean(guide) && (matching.length === 0 || GUIDE_WITH_ROLES_STATES.includes(slug));
+  const showMarketGuide = Boolean(guide);
   const categories = categoryFacets(matching);
-  const showRoleFocus = GUIDE_WITH_ROLES_STATES.includes(slug) && matching.length > 0;
+  const showRoleFocus = matching.length > 0;
   const stateLocations = showRoleFocus
     ? [...matching.reduce((counts, job) => {
         const city = job.location.split(",")[0]?.trim();

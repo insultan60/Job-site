@@ -60,8 +60,9 @@ export function Hero() {
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg font-medium leading-relaxed text-blue-100 md:text-xl">
               JobFolder connects experienced recruiters with active positions
-              from hiring companies across every engineering discipline —
-              earn $1,000–$3,000 per successful hire.
+              from hiring companies across every engineering discipline. Sign up
+              for a free account — free to use and earn placement fees. Earn
+              thousands!
             </p>
 
             {/* CTAs */}
