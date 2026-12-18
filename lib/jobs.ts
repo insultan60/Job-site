@@ -151,6 +151,14 @@ export async function deleteJob(id: string): Promise<void> {
   });
 }
 
+export async function updateJobStatus(id: string, status: JobStatus): Promise<void> {
+  await apiFetch(`/api/admin/jobs/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    body: { status },
+    auth: true,
+  });
+}
+
 export type TopEchelonSyncResult = {
   found: number;
   added: number;

@@ -1,5 +1,6 @@
-import { handle, ok, jsonBody, NotFound } from "@/lib/server/respond";
-import { getJob, updateJob, deleteJob, logAdminAction } from "@/lib/server/repo";
+import { handle, ok, jsonBody, BadRequest, NotFound } from "@/lib/server/respond";
+import { getJob, updateJob, setJobStatus, deleteJob, logAdminAction } from "@/lib/server/repo";
+import type { JobStatus } from "@/lib/jobs";
 import { requireAdmin, requireAdminIdentity } from "@/lib/server/auth";
 import { readJobWrite } from "../../jobWrite";
 
@@ -30,6 +31,28 @@ export function PUT(
     const updated = await updateJob(id, await readJobWrite(await jsonBody(req)));
     if (!updated) throw new NotFound("Job not found.");
     return ok({ id });
+  });
+}
+
+const VALID_STATUSES: JobStatus[] = ["draft", "open", "closed"];
+
+/** Admin: quick status change (Draft / Open / Closed) right from the jobs list
+    without having to step through the full edit wizard. */
+export function PATCH(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  return handle(async () => {
+    await requireAdmin(req);
+    const { id } = await params;
+    const body = await jsonBody(req);
+    const status = body.status;
+    if (typeof status !== "string" || !VALID_STATUSES.includes(status as JobStatus)) {
+      throw new BadRequest("status must be draft, open, or closed.");
+    }
+    const updated = await setJobStatus(id, status as JobStatus);
+    if (!updated) throw new NotFound("Job not found.");
+    return ok({ id, status });
   });
 }
 

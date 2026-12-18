@@ -187,6 +187,14 @@ export async function updateJob(id: string, input: JobWrite): Promise<boolean> {
   return result.affectedRows > 0;
 }
 
+export async function setJobStatus(id: string, status: JobStatus): Promise<boolean> {
+  const result = await execute(
+    "UPDATE jobs SET status = ? WHERE id = ?",
+    [status, id],
+  );
+  return result.affectedRows > 0;
+}
+
 export async function deleteJob(id: string): Promise<boolean> {
   const result = await execute("DELETE FROM jobs WHERE id = ?", [id]);
   return result.affectedRows > 0;

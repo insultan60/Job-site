@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   listJobs,
   deleteJob,
+  updateJobStatus,
   syncTopEchelonJobs,
   type Job,
   type JobStatus,
@@ -76,6 +77,7 @@ function JobsList() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [updatingStatus, setUpdatingStatus] = useState<string | null>(null);
   const [syncing, setSyncing] = useState(false);
   const [syncResult, setSyncResult] = useState<TopEchelonSyncResult | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
@@ -121,6 +123,25 @@ function JobsList() {
       setSyncError(errorMessage(err, "Could not sync Top Echelon jobs."));
     } finally {
       setSyncing(false);
+    }
+  }
+
+  async function onStatusChange(job: Job, nextStatus: JobStatus) {
+    if (nextStatus === job.status) return;
+    const prevStatus = job.status;
+    setUpdatingStatus(job.id);
+    setJobs((list) =>
+      list.map((j) => (j.id === job.id ? { ...j, status: nextStatus } : j)),
+    );
+    try {
+      await updateJobStatus(job.id, nextStatus);
+    } catch {
+      setJobs((list) =>
+        list.map((j) => (j.id === job.id ? { ...j, status: prevStatus } : j)),
+      );
+      alert("Could not update job status. Please try again.");
+    } finally {
+      setUpdatingStatus(null);
     }
   }
 
@@ -381,11 +402,25 @@ function JobsList() {
                       )}
                     </td>
                     <td className="px-5 py-4">
-                      <span
-                        className={`inline-flex rounded-pill px-2.5 py-0.5 text-xs font-semibold capitalize ${statusStyle[job.status]}`}
+                      <select
+                        aria-label={`Status for ${job.title}`}
+                        value={job.status}
+                        disabled={updatingStatus === job.id}
+                        onChange={(e) =>
+                          onStatusChange(job, e.target.value as JobStatus)
+                        }
+                        className={`cursor-pointer rounded-pill border border-transparent px-2.5 py-1 text-xs font-semibold capitalize outline-none transition-colors focus:border-primary disabled:opacity-50 ${statusStyle[job.status]}`}
                       >
-                        {job.status}
-                      </span>
+                        <option value="open" className="bg-white text-ink">
+                          Open
+                        </option>
+                        <option value="draft" className="bg-white text-ink">
+                          Draft
+                        </option>
+                        <option value="closed" className="bg-white text-ink">
+                          Closed
+                        </option>
+                      </select>
                     </td>
                     <td className="px-5 py-4">
                       <div className="flex items-center justify-end gap-2">

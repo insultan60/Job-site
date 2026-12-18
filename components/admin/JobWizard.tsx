@@ -44,7 +44,7 @@ function emptyDraft(): JobInput {
     faqs: [],
     screeningQuestions: [],
     hiringStages: [...DEFAULT_HIRING_STAGES],
-    status: "draft",
+    status: "open",
   };
 }
 
