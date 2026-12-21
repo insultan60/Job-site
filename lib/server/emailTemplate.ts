@@ -41,14 +41,18 @@ function safeUrl(url: string): string {
 
 export type EmailField = { label: string; value: string };
 
+/** A small data table, e.g. the recruiter fee levels. The last column is
+    right-aligned and bold, since it's the figure people scan for. */
+export type EmailTable = { head: string[]; rows: string[][] };
+
 export type EmailContent = {
   /** The grey preview line inboxes show next to the subject. Without it,
       Gmail previews the first words of the body, which is usually "Hi ,". */
   preheader: string;
   /** e.g. "Hi Imran," — omitted for machine-to-machine notifications. */
   greeting?: string;
-  /** Body copy, one <p> each. */
-  paragraphs?: string[];
+  /** Body copy, in order: a string is one <p>; a table sits between them. */
+  paragraphs?: (string | EmailTable)[];
   /** Label/value rows — used by the contact-form notification. */
   fields?: EmailField[];
   /** Something a third party wrote, shown as a quoted block so it reads as
@@ -69,6 +73,27 @@ export function renderEmail(content: EmailContent): { html: string; text: string
 
   const p = (s: string) =>
     `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:${INK};">${escapeHtml(s)}</p>`;
+
+  /* Same table-and-inline-style rules as the rest of this file. The last
+     column is right-aligned and bold: it's the figure people scan for. */
+  const table = ({ head, rows }: EmailTable) => {
+    const cell = (s: string, i: number, n: number, th: boolean) => {
+      const last = i === n - 1 && n > 1;
+      const style =
+        `padding:12px 14px;font-size:${th ? 14 : 16}px;line-height:1.4;text-align:${last ? "right" : "left"};` +
+        (th
+          ? `font-weight:700;color:${INK};`
+          : `border-top:1px solid ${LINE};color:${INK};${last ? "font-weight:700;" : ""}`);
+      return th
+        ? `<th scope="col" style="${style}">${escapeHtml(s)}</th>`
+        : `<td style="${style}">${escapeHtml(s)}</td>`;
+    };
+    return `<table cellpadding="0" cellspacing="0" border="0" width="100%"
+              style="margin:0 0 20px;border:1px solid ${LINE};border-collapse:collapse;">
+         <tr style="background:${PAGE_BG};">${head.map((h, i) => cell(h, i, head.length, true)).join("")}</tr>
+         ${rows.map((r) => `<tr>${r.map((c, i) => cell(c, i, r.length, false)).join("")}</tr>`).join("")}
+       </table>`;
+  };
 
   const fieldRows = fields
     .map(
@@ -160,7 +185,7 @@ export function renderEmail(content: EmailContent): { html: string; text: string
           <tr>
             <td style="padding:12px 32px 8px;">
               ${greeting ? p(greeting) : ""}
-              ${paragraphs.map(p).join("")}
+              ${paragraphs.map((b) => (typeof b === "string" ? p(b) : table(b))).join("")}
               ${fieldsBlock}
               ${quoteBlock}
               ${bulletsBlock}
@@ -198,7 +223,11 @@ export function renderEmail(content: EmailContent): { html: string; text: string
      whether an HTML-only message is worth trusting. */
   const textParts: string[] = [];
   if (greeting) textParts.push(greeting);
-  for (const s of paragraphs) textParts.push(s);
+  for (const b of paragraphs) {
+    textParts.push(
+      typeof b === "string" ? b : [b.head, ...b.rows].map((r) => r.join(" — ")).join("\n"),
+    );
+  }
   if (fields.length) textParts.push(fields.map((f) => `${f.label}: ${f.value}`).join("\n"));
   if (quote) textParts.push(quote.split(/\r?\n/).map((l) => `> ${l}`).join("\n"));
   if (bullets.length) textParts.push(bullets.map((b) => `  - ${b}`).join("\n"));

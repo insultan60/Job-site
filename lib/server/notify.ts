@@ -197,16 +197,26 @@ export async function notifyAdminMessage(input: {
   /* Split on blank lines so the admin's paragraphs survive as paragraphs.
      Passing the whole thing as one string would collapse it into a wall of
      text in the rendered email. */
-  const paragraphs = input.body
+  const blocks = input.body
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
+
+  /* A block whose every line has a "|" is a table: the first line is the
+     header row, the rest are rows, e.g. "Search type | Fee per hire". */
+  const paragraphs = blocks.map((block) => {
+    const lines = block.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (lines.length < 2 || !lines.every((l) => l.includes("|"))) return block;
+    const [head, ...rows] = lines.map((l) => l.split("|").map((c) => c.trim()));
+    return { head, rows };
+  });
+  const firstText = paragraphs.find((p): p is string => typeof p === "string");
 
   await send({
     to: { email: input.toEmail, name: input.toName || input.toEmail },
     subject: input.subject,
     content: {
-      preheader: paragraphs[0]?.slice(0, 120) ?? input.subject,
+      preheader: firstText?.slice(0, 120) ?? input.subject,
       paragraphs,
       ...(input.button ? { button: input.button } : {}),
       footerNote: "You're receiving this because you have a recruiter account on JobFolder.",

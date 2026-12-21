@@ -89,16 +89,23 @@ export const ADMIN_EMAIL_TEMPLATES: AdminEmailTemplate[] = [
     id: "fee-increase",
     label: "Announce the new recruiter fees",
     hint: "One-time letter to approved recruiters about the raised fees. Send once, to Verified.",
-    subject: "JobFolder recruiter fees have increased",
+    subject: `Earn ${formatFeeAmount(FEE_TIERS[0].amount)} to ${formatFeeAmount(FEE_TIERS[FEE_TIERS.length - 1].amount)} per hire`,
+    /* Wording copied from the client's draft, line for line; only the fee
+       amounts use the site's "$3000.00 USD" format, and the draft's headline
+       is the subject. Blank lines separate paragraphs in the email; the fee
+       block is a table (see notifyAdminMessage). */
     body:
       "Hi {name},\n\n" +
-      "We've raised the recruiter fees on JobFolder. Every open role now pays one of four fees, depending on how hard the search is:\n\n" +
-      FEE_TIERS.map((t) => `• ${formatFeeAmount(t.amount)} — ${t.label}`).join("\n") +
+      "We've increased recruiter fees for every open role on JobFolder. The fee depends on how difficult the search is, and you'll see it on each listing before you start.\n\n" +
+      // A block of "a | b" lines becomes a table in the email (lib/server/notify.ts).
+      "Search type | Fee per hire\n" +
+      FEE_TIERS.map((t) => `${t.label} | ${formatFeeAmount(t.amount)}`).join("\n") +
       "\n\n" +
-      "The new fees already apply to every open role on the job board. Each listing shows its fee up front, and that's exactly what you earn when your candidate is hired — nothing to negotiate and no hidden split.\n\n" +
+      "When your candidate is hired, you earn the full fee shown. There's nothing to negotiate and no hidden split.\n\n" +
       "Take a look at the open roles and submit your strongest candidates.\n\n" +
-      "Thank you for working with us.",
-    cta: { label: "Browse open roles", path: "/dashboard/jobs" },
+      "Thank you for working with us.\n\n" +
+      "The JobFolder Team",
+    cta: { label: "Browse open roles", path: "/jobs" },
   },
 ];
 
