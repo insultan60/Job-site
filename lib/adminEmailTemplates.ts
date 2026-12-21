@@ -1,3 +1,5 @@
+import { FEE_TIERS, formatFeeAmount } from "./feeTiers";
+
 /* Starting points for an admin emailing one recruiter from the console.
  *
  * These are drafts, not locked templates: the compose box loads the subject
@@ -79,6 +81,24 @@ export const ADMIN_EMAIL_TEMPLATES: AdminEmailTemplate[] = [
       "Hi {name},\n\n" +
       "Just checking in — is there anything holding you up on JobFolder, or any kind of role you'd like to see more of?\n\n" +
       "Reply to this email and it comes straight back to our team.",
+  },
+  {
+    /* One-time announcement of the December 2026 fee increase, sent to the
+       Verified audience via Broadcast. The amounts are read from FEE_TIERS so
+       the letter can't disagree with what the job board shows. */
+    id: "fee-increase",
+    label: "Announce the new recruiter fees",
+    hint: "One-time letter to approved recruiters about the raised fees. Send once, to Verified.",
+    subject: "JobFolder recruiter fees have increased",
+    body:
+      "Hi {name},\n\n" +
+      "We've raised the recruiter fees on JobFolder. Every open role now pays one of four fees, depending on how hard the search is:\n\n" +
+      FEE_TIERS.map((t) => `• ${formatFeeAmount(t.amount)} — ${t.label}`).join("\n") +
+      "\n\n" +
+      "The new fees already apply to every open role on the job board. Each listing shows its fee up front, and that's exactly what you earn when your candidate is hired — nothing to negotiate and no hidden split.\n\n" +
+      "Take a look at the open roles and submit your strongest candidates.\n\n" +
+      "Thank you for working with us.",
+    cta: { label: "Browse open roles", path: "/dashboard/jobs" },
   },
 ];
 
