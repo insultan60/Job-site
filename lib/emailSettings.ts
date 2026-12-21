@@ -4,7 +4,8 @@ export type EmailNotificationKey =
   | "recruiterSignupComplete"
   | "candidateSubmission"
   | "contactMessage"
-  | "recruiterApproved";
+  | "recruiterApproved"
+  | "newJobsDigest";
 
 export type EmailNotificationSettings = Record<EmailNotificationKey, boolean>;
 
@@ -15,6 +16,7 @@ export const DEFAULT_EMAIL_NOTIFICATION_SETTINGS: EmailNotificationSettings = {
   candidateSubmission: true,
   contactMessage: true,
   recruiterApproved: true,
+  newJobsDigest: true,
 };
 
 export const EMAIL_NOTIFICATION_KEYS = Object.keys(
@@ -55,6 +57,13 @@ export const EMAIL_NOTIFICATION_ITEMS: EmailNotificationItem[] = [
     title: "Recruiter approval email",
     description:
       "Automatically email a recruiter when an admin approves their account, inviting them to browse open jobs.",
+    recipient: "Recruiter",
+  },
+  {
+    key: "newJobsDigest",
+    title: "Daily new jobs email",
+    description:
+      "Once each weekday morning (Mon–Fri, 8am US Eastern), email every approved recruiter a list of the jobs added since the last one. Nothing is sent on days with no new jobs.",
     recipient: "Recruiter",
   },
 ];

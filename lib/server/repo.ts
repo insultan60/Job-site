@@ -1778,6 +1778,67 @@ export async function touchTopEchelonLastSync(): Promise<void> {
   await setSetting(TOPECHELON_SYNC_SETTING_KEY, { lastRunMs: Date.now() });
 }
 
+/** Open roles created after `since`, newest first — the daily new-jobs email.
+    Compared in SQL: created_at is stored in UTC and the pool runs with
+    timezone "Z", so the Date parameter lines up without any shifting. */
+export async function listOpenJobsCreatedSince(since: Date): Promise<Job[]> {
+  const rows = await query<JobRow>(
+    `SELECT ${JOB_COLUMNS} FROM jobs
+      WHERE status = 'open' AND created_at > ?
+      ORDER BY created_at DESC`,
+    [since],
+  );
+  return rows.map(toJob);
+}
+
+const NEW_JOBS_DIGEST_SETTING_KEY = "newJobsDigestLastRun";
+
+export type NewJobsDigestRun = {
+  /** When the last run claimed its slot; the next email covers jobs since. */
+  lastRunMs: number;
+  /** The US Eastern calendar date of that run, e.g. "2026-12-21". */
+  day: string;
+};
+
+/** Atomically claims today's new-jobs email. Returns the previous run (so the
+    caller knows which jobs are new), or null if today was already claimed —
+    by an earlier cron call, a retry, or a second instance racing this one.
+    The UPDATE only matches if the row still holds exactly what we read, so
+    two concurrent callers can never both win. */
+export async function claimNewJobsDigest(
+  day: string,
+  nowMs: number,
+  firstRunLookbackMs: number,
+): Promise<NewJobsDigestRun | null> {
+  const seed: NewJobsDigestRun = { lastRunMs: nowMs - firstRunLookbackMs, day: "" };
+  await execute(
+    `INSERT IGNORE INTO settings (setting_key, value) VALUES (?, CAST(? AS JSON))`,
+    [NEW_JOBS_DIGEST_SETTING_KEY, JSON.stringify(seed)],
+  );
+  const previous = await getSetting<NewJobsDigestRun>(NEW_JOBS_DIGEST_SETTING_KEY, seed);
+  if (previous.day === day) return null;
+
+  const result = await execute(
+    `UPDATE settings SET value = CAST(? AS JSON)
+      WHERE setting_key = ?
+        AND JSON_UNQUOTE(JSON_EXTRACT(value, '$.day')) = ?
+        AND CAST(JSON_EXTRACT(value, '$.lastRunMs') AS UNSIGNED) = ?`,
+    [
+      JSON.stringify({ lastRunMs: nowMs, day } satisfies NewJobsDigestRun),
+      NEW_JOBS_DIGEST_SETTING_KEY,
+      previous.day,
+      previous.lastRunMs,
+    ],
+  );
+  return result.affectedRows > 0 ? previous : null;
+}
+
+/** Puts back the run a failed send claimed, so the same jobs go out next time
+    instead of silently being skipped. */
+export async function restoreNewJobsDigest(previous: NewJobsDigestRun): Promise<void> {
+  await setSetting(NEW_JOBS_DIGEST_SETTING_KEY, previous);
+}
+
 /* ---------------------------------------------------------------- admins */
 
 export async function countAdmins(): Promise<number> {

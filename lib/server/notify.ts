@@ -324,3 +324,34 @@ export async function notifyRecruiterApproved(input: {
     },
   });
 }
+
+/** The weekday new-jobs email → one approved recruiter. `lines` are already
+    formatted ("Title — Location — Recruiter Fee $3500.00 USD"); the caller
+    (lib/server/newJobsDigest.ts) builds them once for every recipient. */
+export async function notifyNewJobsDigest(input: {
+  name: string;
+  email: string;
+  jobCount: number;
+  lines: string[];
+  moreCount: number;
+  jobsUrl: string;
+}): Promise<void> {
+  const jobs = `${input.jobCount} new job${input.jobCount === 1 ? "" : "s"}`;
+  await send({
+    to: { email: input.email, name: input.name || input.email },
+    subject: `${jobs} added on JobFolder — please review`,
+    content: {
+      preheader: `${jobs} posted since our last update. Every role shows its recruiter fee.`,
+      greeting: `Hi ${input.name || "there"},`,
+      paragraphs: [
+        `${jobs} ${input.jobCount === 1 ? "has" : "have"} been added to JobFolder since our last update. Please review and submit any strong candidates you have.`,
+      ],
+      bullets: input.moreCount > 0
+        ? [...input.lines, `…and ${input.moreCount} more on the job board`]
+        : input.lines,
+      button: { label: "Review new jobs", url: input.jobsUrl },
+      footerNote:
+        "You're receiving this weekday update because you're an approved JobFolder recruiter. It's only sent on days when new jobs are added.",
+    },
+  });
+}
