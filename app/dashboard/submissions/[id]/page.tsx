@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { listSubmissionsByRecruiter, type Submission } from "@/lib/submissions";
-import { feeTierAmount } from "@/lib/feeTiers";
-import { SubmissionBadge, money } from "@/components/dashboard/parts";
+import { formatFee } from "@/lib/feeTiers";
+import { SubmissionBadge } from "@/components/dashboard/parts";
 import { CvPreview, canPreview } from "@/components/admin/CvPreview";
 import { MessageThread } from "@/components/dashboard/MessageThread";
 import { Loader } from "@/components/Loader";
@@ -126,7 +126,7 @@ export default function SubmissionDetailPage() {
           <section className="rounded-2xl border border-line bg-white p-6">
             <h2 className="text-sm font-bold uppercase tracking-wide text-muted">Recruiter fee</h2>
             <p className="mt-2 text-2xl font-extrabold text-ink">
-              {money(feeTierAmount(sub.feeTier))}
+              {formatFee(sub.feeTier) ?? "—"}
             </p>
             <p className="mt-1 text-xs text-muted">
               {sub.status === "hired"

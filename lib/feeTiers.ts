@@ -22,25 +22,25 @@ export interface FeeTierMeta {
 export const FEE_TIERS: FeeTierMeta[] = [
   {
     value: "standard",
-    amount: 1000,
+    amount: 3000,
     label: "Standard Search",
     blurb: "Good candidate availability, less specialized requirements, or higher-volume positions.",
   },
   {
     value: "general",
-    amount: 1500,
+    amount: 3500,
     label: "General Search",
     blurb: "Roles where the client hasn't published a salary range. Our default fee until the role is triaged.",
   },
   {
     value: "professional",
-    amount: 2000,
+    amount: 4000,
     label: "Professional Search",
     blurb: "Experienced professional positions requiring specific technical skills, licenses, industry experience, or geography.",
   },
   {
     value: "specialized",
-    amount: 3000,
+    amount: 4500,
     label: "Specialized Search",
     blurb: "Highly specialized, difficult-to-fill, leadership, licensed engineering, defense, clearance, or other priority positions.",
   },
@@ -53,7 +53,7 @@ export const FEE_TIERS: FeeTierMeta[] = [
  * 90k-160k posting is competing for the same people as a 150k one. And the
  * no-salary case is "general", not "standard": most roles here arrive with
  * no range at all, and defaulting them to the cheapest fee would advertise
- * $1,000 on work that is usually professional-level.
+ * $3000.00 USD on work that is usually professional-level.
  *
  * This is only a starting point. An admin can move any job to another tier
  * in the wizard, and that choice survives re-imports. */
@@ -77,7 +77,17 @@ export function feeTierAmount(tier: string | null | undefined): number | null {
   return feeTierMeta(tier)?.amount ?? null;
 }
 
+/** A fee amount in the client-requested display format: "$3000.00 USD".
+    No thousands separator, two decimals and the currency, so it stands out.
+    Every recruiter-facing fee goes through here; don't hand-format one. */
+export function formatFeeAmount(amount: number): string {
+  return `$${amount.toFixed(2)} USD`;
+}
+
 export function formatFee(tier: string | null | undefined): string | null {
   const amount = feeTierAmount(tier);
-  return amount === null ? null : `$${amount.toLocaleString()}`;
+  return amount === null ? null : formatFeeAmount(amount);
 }
+
+/** The highest fee any role can pay, for "up to …" copy. */
+export const MAX_FEE_AMOUNT = Math.max(...FEE_TIERS.map((t) => t.amount));

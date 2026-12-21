@@ -95,6 +95,40 @@ body {
   }
 }
 
+/* Recruiter-fee badges on /jobs pop on their own, client-requested so the
+   fee is the first thing the eye lands on. Each badge gets its own
+   animation-delay (set inline from the job id), so they pop at different
+   times rather than in unison. Motion-safe only. */
+@media (prefers-reduced-motion: no-preference) {
+  .fee-pop {
+    animation: fee-pop 3.2s ease-in-out infinite both;
+    transform-origin: left center;
+  }
+}
+/* A double gold blink — on, off, on, off — then rest, like the gold
+   on/off "free" in the hero. Rest state is the badge's own sage colour. */
+@keyframes fee-pop {
+  0%,
+  64%,
+  100% {
+    transform: scale(1);
+    background-color: var(--color-sage-soft);
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
+  }
+  70%,
+  84% {
+    transform: scale(1.08);
+    background-color: #fbbf24;
+    box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.35), 0 0 22px rgba(251, 191, 36, 0.7);
+  }
+  77%,
+  91% {
+    transform: scale(1);
+    background-color: var(--color-sage-soft);
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
+  }
+}
+
 /* Reusable eyebrow label used above section headings */
 .eyebrow {
   color: var(--color-coral);

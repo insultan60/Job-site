@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { SubmitCandidateForm } from "@/components/dashboard/SubmitCandidateForm";
 import { formatPay } from "@/components/jobFormat";
-import { feeTierMeta } from "@/lib/feeTiers";
+import { feeTierMeta, formatFeeAmount } from "@/lib/feeTiers";
 import { useSavedJobs } from "@/lib/savedJobs";
 import type { Job } from "@/lib/jobs";
 
@@ -109,7 +109,7 @@ export function JobDetailView({ job }: { job: Job }) {
                 Successful Placement Fee
               </p>
               <p className="mt-1 text-4xl font-extrabold tracking-tight text-ink">
-                ${tier.amount.toLocaleString()}
+                {formatFeeAmount(tier.amount)}
               </p>
               <p className="mt-2 text-sm leading-6 text-muted">
                 Paid when your submitted candidate is successfully hired and

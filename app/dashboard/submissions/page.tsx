@@ -13,8 +13,8 @@ import {
 import {
   listCandidates, deleteCandidate, type SavedCandidate,
 } from "@/lib/candidates";
-import { feeTierAmount } from "@/lib/feeTiers";
-import { SubmissionBadge, money } from "@/components/dashboard/parts";
+import { formatFee } from "@/lib/feeTiers";
+import { SubmissionBadge } from "@/components/dashboard/parts";
 import { AddCandidateModal } from "@/components/dashboard/AddCandidateModal";
 import { SavedCandidateModal } from "@/components/dashboard/SavedCandidateModal";
 import { Loader } from "@/components/Loader";
@@ -287,10 +287,10 @@ export default function CandidatesPage() {
                       <td className="px-4 py-3 text-muted">
                         {s.status === "hired" ? (
                           <span className="font-semibold text-primary">
-                            {money(feeTierAmount(s.feeTier))}
+                            {formatFee(s.feeTier) ?? "—"}
                           </span>
                         ) : (
-                          money(feeTierAmount(s.feeTier))
+                          (formatFee(s.feeTier) ?? "—")
                         )}
                       </td>
                       <td className="px-4 py-3">

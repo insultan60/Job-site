@@ -14,7 +14,7 @@ import {
 } from "@/lib/boardFilters";
 import { formatPay } from "@/components/jobFormat";
 import { timeAgo } from "@/lib/dates";
-import { FEE_TIERS, feeTierMeta, feeTierAmount } from "@/lib/feeTiers";
+import { FEE_TIERS, feeTierMeta, feeTierAmount, formatFeeAmount } from "@/lib/feeTiers";
 import { useSavedJobs } from "@/lib/savedJobs";
 import { jobsInState, slugify } from "@/lib/jobTaxonomy";
 
@@ -219,7 +219,7 @@ export default function JobsBoard() {
                 {FEE_TIERS.map((t) => (
                   <FilterCheck
                     key={t.value}
-                    label={`$${t.amount.toLocaleString()} — ${t.label}`}
+                    label={`${formatFeeAmount(t.amount)} — ${t.label}`}
                     count={countByFeeTier.get(t.value) ?? 0}
                     checked={feeTiers.has(t.value)}
                     onChange={() => toggleIn(feeTiers, t.value, setFeeTiers)}
@@ -387,11 +387,14 @@ function JobCard({ job, saved, onSave }: { job: Job; saved: boolean; onSave: () 
       {(() => {
         const tier = feeTierMeta(job.feeTier);
         return tier ? (
-          <div className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-pill bg-sage-soft px-3 py-1.5 text-sm font-bold text-ink">
-            <svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden>
-              <path d="M10 2v16M14.5 5.5H8.25a2.25 2.25 0 000 4.5h3.5a2.25 2.25 0 010 4.5H5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            Recruiter Fee: ${tier.amount.toLocaleString()}
+          <div
+            className="fee-pop mt-3 inline-flex w-fit items-baseline gap-1.5 whitespace-nowrap rounded-pill bg-sage-soft px-3.5 py-1.5 text-ink"
+            style={{ animationDelay: feePopDelay(job.id) }}
+          >
+            {/* Small label, big amount: the amount is what has to stand out,
+                and the full line has to fit a narrow board card. */}
+            <span className="text-xs font-semibold text-ink/70">Recruiter Fee</span>
+            <span className="text-[15px] font-extrabold tracking-tight">{formatFeeAmount(tier.amount)}</span>
           </div>
         ) : null;
       })()}
@@ -414,6 +417,15 @@ function JobCard({ job, saved, onSave }: { job: Job; saved: boolean; onSave: () 
       </div>
     </div>
   );
+}
+
+/* Each fee badge's start offset within the 3.2s .fee-pop cycle (globals.css),
+   derived from the job id so badges pop at scattered times rather than in a
+   wave. Deterministic, so server and client render the same value. */
+function feePopDelay(id: string): string {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) | 0;
+  return `${-((Math.abs(hash) % 320) / 100)}s`;
 }
 
 /* ---- compact list row — dense, scannable rows for recruiters skimming a
@@ -441,7 +453,12 @@ function JobListRow({ job, saved, onSave }: { job: Job; saved: boolean; onSave: 
 
       {tier && (
         <div className="hidden shrink-0 text-right sm:block">
-          <p className="text-lg font-extrabold text-primary">${tier.amount.toLocaleString()}</p>
+          <p
+            className="fee-pop inline-block whitespace-nowrap rounded-pill bg-sage-soft px-2.5 py-0.5 text-lg font-extrabold text-ink"
+            style={{ animationDelay: feePopDelay(job.id), transformOrigin: "right center" }}
+          >
+            {formatFeeAmount(tier.amount)}
+          </p>
           <p className="mt-0.5 text-xs text-muted">Posted {timeAgo(job.createdAt)}</p>
           <span className="mt-1 inline-block rounded-full bg-sage-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ink">
             Success fee

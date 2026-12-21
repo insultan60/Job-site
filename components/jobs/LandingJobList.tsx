@@ -33,7 +33,7 @@ export function LandingJobList({ jobs }: { jobs: Job[] }) {
                   </p>
                 </div>
                 {fee && (
-                  <span className="shrink-0 rounded-pill bg-primary-soft px-3 py-1 text-xs font-bold text-primary">
+                  <span className="shrink-0 whitespace-nowrap rounded-pill bg-primary-soft px-3 py-1 text-xs font-bold text-primary">
                     {fee} fee
                   </span>
                 )}

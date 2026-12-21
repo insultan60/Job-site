@@ -18,7 +18,7 @@ import {
   type SubmissionStatus,
 } from "@/lib/submissions";
 import { money } from "@/components/dashboard/parts";
-import { feeTierAmount } from "@/lib/feeTiers";
+import { feeTierAmount, formatFee } from "@/lib/feeTiers";
 import { Loader } from "@/components/Loader";
 import { useConfirm } from "@/components/admin/ConfirmDialog";
 import { LoadError, errorMessage } from "@/components/admin/LoadError";
@@ -586,7 +586,7 @@ export default function RecruiterDetailPage() {
                   </p>
                 </button>
                 <span className="shrink-0 text-sm text-muted">
-                  {money(feeTierAmount(s.feeTier))}
+                  {formatFee(s.feeTier) ?? "—"}
                 </span>
                 <select
                   value={s.status}

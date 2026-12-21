@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { adminRoutes } from "@/lib/routes";
 import { getCategories, DEFAULT_CATEGORIES } from "@/lib/categories";
 import { getBoardFilters, DEFAULT_FILTERS, type BoardFilters } from "@/lib/boardFilters";
-import { FEE_TIERS, feeTierMeta } from "@/lib/feeTiers";
+import { FEE_TIERS, feeTierMeta, formatFeeAmount } from "@/lib/feeTiers";
 import {
   DEFAULT_HIRING_STAGES,
   createJob,
@@ -250,7 +250,7 @@ function BasicInfo({ form, set, num }: StepProps & { num: (v: string) => number 
           <option value="">No tier set — hides the fee badge</option>
           {FEE_TIERS.map((t) => (
             <option key={t.value} value={t.value}>
-              ${t.amount.toLocaleString()} — {t.label}
+              {formatFeeAmount(t.amount)} — {t.label}
             </option>
           ))}
         </select>
@@ -375,7 +375,7 @@ function Confirm({ form }: { form: JobInput }) {
       <Row label="Location" value={`${form.location || "—"}${form.remote ? " · Remote" : ""}`} />
       <Row label="Type" value={form.employmentType} />
       <Row label="Salary" value={form.salaryMin || form.salaryMax ? `${form.salaryMin ?? "?"} – ${form.salaryMax ?? "?"}` : "—"} />
-      <Row label="Recruiter fee (public)" value={feeTierMeta(form.feeTier)?.label ? `$${feeTierMeta(form.feeTier)!.amount.toLocaleString()} — ${feeTierMeta(form.feeTier)!.label}` : "No tier set"} />
+      <Row label="Recruiter fee (public)" value={feeTierMeta(form.feeTier)?.label ? `${formatFeeAmount(feeTierMeta(form.feeTier)!.amount)} — ${feeTierMeta(form.feeTier)!.label}` : "No tier set"} />
       <Row label="Client fee (internal)" value={form.bounty != null ? `$${form.bounty.toLocaleString()}` : "—"} />
       <Row label="FAQs" value={`${form.faqs.length}`} />
       <Row label="Screening questions" value={`${form.screeningQuestions.length}`} />

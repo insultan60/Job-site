@@ -8,11 +8,11 @@ import { PageHero, PhotoBand } from "@/components/PageHero";
 import { photo } from "@/components/images";
 import { howSteps } from "@/lib/howItWorks";
 import { absoluteUrl } from "@/lib/seo";
-import { FEE_TIERS } from "@/lib/feeTiers";
+import { FEE_TIERS, formatFeeAmount } from "@/lib/feeTiers";
 
 // Derived from FEE_TIERS rather than typed as literal dollar amounts below,
 // so this copy can't silently drift out of sync with the real tiers.
-const feeAmounts = FEE_TIERS.map((t) => `$${t.amount.toLocaleString()}`);
+const feeAmounts = FEE_TIERS.map((t) => formatFeeAmount(t.amount));
 const feeAmountList = feeAmounts.join(" | ");
 
 const recruiterSteps = [
@@ -233,7 +233,7 @@ export default function HowItWorksPage() {
             <div className="mt-12 grid gap-6 md:grid-cols-3">
               {FEE_TIERS.map((t) => (
                 <div key={t.value} className="rounded-2xl border border-gray-100 bg-white p-6">
-                  <p className="text-2xl font-extrabold text-blue-brand">${t.amount.toLocaleString()}</p>
+                  <p className="text-2xl font-extrabold text-blue-brand">{formatFeeAmount(t.amount)}</p>
                   <p className="mt-1 text-sm font-bold text-ink">{t.label}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{t.blurb}</p>
                 </div>

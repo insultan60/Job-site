@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "./ui";
-import { FEE_TIERS } from "@/lib/feeTiers";
+import { FEE_TIERS, MAX_FEE_AMOUNT, formatFeeAmount } from "@/lib/feeTiers";
 import { photo } from "./images";
 
 /* Homepage-specific — deliberately not the shared <Recruiters> band (used
@@ -28,7 +28,7 @@ export function RecruiterFeeSection() {
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-wide text-lime">For recruiters</p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            One placement can pay up to $3,000
+            One placement can pay up to {formatFeeAmount(MAX_FEE_AMOUNT)}
           </h2>
           <p className="mt-5 leading-7 text-white/70">
             You already recruit. You already know candidates. JobFolder gives
@@ -42,7 +42,7 @@ export function RecruiterFeeSection() {
         <div className="mt-12 grid gap-6 sm:grid-cols-3">
           {FEE_TIERS.map((t) => (
             <div key={t.value} className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center">
-              <p className="text-3xl font-extrabold text-lime">${t.amount.toLocaleString()}</p>
+              <p className="text-3xl font-extrabold text-lime">{formatFeeAmount(t.amount)}</p>
               <p className="mt-2 text-sm font-semibold text-white">
                 {t.label.replace("Search", "Positions")}
               </p>

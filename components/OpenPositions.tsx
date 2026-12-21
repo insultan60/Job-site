@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Container } from "./ui";
 import { listOpenJobs, type Job } from "@/lib/jobs";
-import { feeTierMeta } from "@/lib/feeTiers";
+import { feeTierMeta, formatFeeAmount } from "@/lib/feeTiers";
 
 /* Real, live positions right under the hero — not a hardcoded marketing
    array. If nothing is open yet, the section quietly doesn't render rather
@@ -68,8 +68,9 @@ export function OpenPositions() {
                     {job.remote && job.location ? ` · ${job.location}` : ""}
                   </p>
                   {tier && (
-                    <div className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-pill bg-sage-soft px-3 py-1.5 text-sm font-bold text-ink">
-                      Recruiter Fee: ${tier.amount.toLocaleString()}
+                    <div className="mt-5 inline-flex w-fit items-baseline gap-1.5 whitespace-nowrap rounded-pill bg-sage-soft px-3.5 py-1.5 text-ink">
+                      <span className="text-xs font-semibold text-ink/70">Recruiter Fee</span>
+                      <span className="text-[15px] font-extrabold tracking-tight">{formatFeeAmount(tier.amount)}</span>
                     </div>
                   )}
                   <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-ink group-hover:text-primary">

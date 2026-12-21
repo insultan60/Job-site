@@ -10,24 +10,26 @@ export type StateGuide = {
    generic copy for a researched state resource. */
 export const stateGuides: Record<string, StateGuide> = {
   alaska: {
-    summary: "Alaska transportation work spans roads, aviation, ferries, ports and public facilities across a large and varied geography.",
+    summary: "Engineering work in Alaska centers on the Alaska Department of Transportation and Public Facilities (DOT&PF), which is responsible for more than 5,600 miles of paved and gravel highways, 839 bridges, a rural system of 235 airports, 16 harbors, over 800 public facilities and the Alaska Marine Highway System ferry network.",
     sections: [
-      { title: "Multimodal systems", body: "Alaska's transportation agency manages aviation, the Alaska Marine Highway System, highways, harbors, transit and statewide planning programs." },
-      { title: "Project delivery", body: "Transportation planning and delivery includes community programs, safety, resiliency, rural ports, docks and bridge investment." },
+      { title: "DOT&PF regions", body: "DOT&PF is organized into three regions: Northern, based in Fairbanks; Central, based in Anchorage; and Southcoast, based in Juneau. Highway, airport and facility projects are delivered through these regional offices, with statewide divisions for aviation, the marine highway, maintenance and operations, facilities and planning." },
+      { title: "Statewide Transportation Improvement Program", body: "The 2024–2027 Statewide Transportation Improvement Program (STIP) is DOT&PF's four-year program for preserving and developing the transportation system. Amendment #2, released in February 2025, highlighted $571 million for Alaska Marine Highway ferry and terminal construction, $135 million for Dalton Highway reconstruction and $130 million for the Sterling Highway Cooper Landing Bypass." },
+      { title: "Rural aviation system", body: "DOT&PF's Division of Statewide Aviation oversees the development, construction, operation and management of a rural system of 235 airports, and the department reports that 82% of Alaska communities depend on aviation for year-round access. Ted Stevens Anchorage International and Fairbanks International airports are also state-owned." },
+      { title: "Alaska Marine Highway System", body: "The Alaska Marine Highway System (AMHS) covers about 3,500 miles of coastline and serves more than 30 communities between Bellingham, Washington, and Dutch Harbor in the Aleutian Chain. DOT&PF lists a fleet of nine vessels, ranging from 181 to 418 feet." },
+      { title: "Engineering careers at DOT&PF", body: "DOT&PF engineering jobs are posted through Workplace Alaska, the state's online hiring system. The entry-level Engineering Assistant 1 requires an engineering, architecture or land surveying degree, plus an EIT or LSIT certificate or a passing FE or FS exam if the degree is not ABET-accredited. Engineer/Architect positions require professional registration, and engineers licensed elsewhere must register in Alaska within one year." },
+      { title: "Professional engineering licensure", body: "Engineers in Alaska are registered by the State Board of Registration for Architects, Engineers and Land Surveyors. Applicants by examination must pass the NCEES PE exam in their branch and an open-book state jurisprudence exam, and every applicant, including those applying by comity from another state, must complete a board-approved university-level course in cold regions design." },
+      { title: "Career context", body: "DOT&PF positions are filled through the State of Alaska's own application process, separately from JobFolder. Any JobFolder openings in Alaska appear on this page when they are available." },
     ],
   },
   alabama: {
-    summary:
-      "Alabama's transportation department lists traffic engineering, preliminary engineering and final design among its Design Bureau functions.",
+    summary: "Engineering work in Alabama centers on the Alabama Department of Transportation (ALDOT), headquartered in Montgomery, along with the largest transportation project in the state's history at Mobile, the Port of Mobile and two Amtrak routes.",
     sections: [
-      {
-        title: "Transportation engineering",
-        body: "Alabama's Design Bureau includes traffic engineering, preliminary engineering and final design divisions.",
-      },
-      {
-        title: "Professional engineering licensure",
-        body: "Alabama's engineering board provides the Professional Engineer application process and states that engineering firms must employ a currently licensed Alabama PE.",
-      },
+      { title: "Rebuild Alabama Act", body: "The Rebuild Alabama Act, signed in 2019, created new state gas tax revenue for roads and bridges and two local programs funded from it. ATRIP-II receives at least $30 million a year from ALDOT's share, and the Annual Grant Program at least $10 million a year from the state's share. The 2026 ATRIP-II round awarded just over $40 million to 25 projects, bringing the program's total to more than $260 million since 2019." },
+      { title: "Mobile River Bridge and Bayway", body: "With a construction cost of $3.2 billion, the I-10 Mobile River Bridge and Bayway project is the largest transportation infrastructure project in Alabama history. ALDOT, acting for the Alabama Toll Road, Bridge and Tunnel Authority, issued notice to proceed to the Kiewit Massman Traylor design-build team in September 2026, with groundbreaking set for October 2, 2026." },
+      { title: "Port of Mobile", body: "The Alabama Port Authority oversees the deep-water public port facilities at the Port of Mobile. In October 2025 the Mobile Ship Channel reached its authorized 50-foot depth through the $366 million Mobile Harbor Modernization Project, a state-federal partnership with the U.S. Army Corps of Engineers." },
+      { title: "Passenger rail", body: "Amtrak's Crescent, which runs between New York and New Orleans, stops at Anniston, Birmingham and Tuscaloosa. The Mardi Gras Service runs twice daily between Mobile and New Orleans along the Mississippi Gulf Coast." },
+      { title: "Professional engineering licensure", body: "Engineers in Alabama are licensed by the Alabama Board of Licensure for Professional Engineers and Land Surveyors. Licensure requires a degree, engineering experience verified by a PE, and passing the NCEES FE and PE exams, and state law has no provision to waive either exam. Engineers licensed elsewhere can apply by comity, and corporations, LLCs and LLPs that offer engineering services must hold a Certificate of Authorization." },
+      { title: "Career context", body: "ALDOT positions are filled through the state's own hiring process, separately from JobFolder. Any JobFolder openings in Alabama appear on this page when they are available." },
     ],
   },
   /* Sources: azdot.gov (Five-Year Transportation Facilities Construction Program,
@@ -126,10 +128,15 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   delaware: {
-    summary: "Delaware's transportation system brings together roads, bridges, public transit, freight, aviation, rail and active transportation.",
+    summary: "Engineering work in Delaware centers on the Delaware Department of Transportation (DelDOT), which maintains 14,402 lane miles of roadway and also runs the state's toll roads through the Delaware Transportation Authority and its statewide transit system through the Delaware Transit Corporation, alongside the state-owned Port of Wilmington.",
     sections: [
-      { title: "Transportation delivery", body: "Delaware's transportation department designs, constructs and maintains roads and bridges, administers highway operations and operates the statewide public-transit network." },
-      { title: "Multimodal planning", body: "State planning supports walking, biking, driving, rail, buses, freight and aviation across Delaware." },
+      { title: "DelDOT organization", body: "DelDOT's maintenance and operations work is split into four districts: North and Canal cover New Castle County, Central covers Kent County and South covers Sussex County. DelDOT also oversees bridge inspection and reporting under federal rules for bridges in the state, whoever owns them." },
+      { title: "Capital Transportation Program", body: "DelDOT's capital work is set out in a six-year Capital Transportation Program (CTP), presented by the Council on Transportation in cooperation with DelDOT. New projects for the FY2027–FY2032 CTP were chosen with the metropolitan planning organizations from their long-range plans." },
+      { title: "Toll roads", body: "The Delaware Transportation Authority owns the Delaware Turnpike, an 11.3-mile section of I-95, and the 41-mile Route 1 Toll Road from south of Wilmington to points south of Dover. DelDOT's current toll schedule covers the I-95 Newark toll plaza, Route 1 tolls and the US 301 toll road." },
+      { title: "Port of Wilmington", body: "The Port of Wilmington sits on the Delaware River 65 miles from the Atlantic Ocean. It is owned by the Diamond State Port Corporation, a public instrumentality of the state, and run by Enstructure under a long-term concession. A planned Delaware Container Terminal at Edgemoor, about three miles northeast, is expected to handle up to 1.2 million TEUs a year at full buildout." },
+      { title: "Transit and rail", body: "The Delaware Transit Corporation operates DART, which ran 54 fixed bus routes as of November 2025, along with paratransit service and the SEPTA Wilmington/Newark commuter rail line. Its fleet at that time was 535 revenue vehicles." },
+      { title: "Professional engineering licensure", body: "Professional engineers in Delaware are licensed by the Delaware Association of Professional Engineers (DAPE), a state instrumentality created under Title 24, Chapter 28 of the Delaware Code. Applicants apply by exam, as initial applicants who have already passed the required exams, or by comity if they are licensed in another jurisdiction, and all need at least three professional references who are licensed PEs." },
+      { title: "Career context", body: "DelDOT positions, including its civil engineering summer internships posted each spring on the Delaware Employment Link, are filled through the State of Delaware's own hiring process, separately from JobFolder. Any JobFolder openings in Delaware appear on this page when they are available." },
     ],
   },
   florida: {
@@ -160,38 +167,45 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   georgia: {
-    summary:
-      "Georgia's transportation work includes state and federal roadways, roads and bridges, rail, transit, aviation and active transportation programs.",
+    summary: "Engineering work in Georgia is shaped by the Georgia Department of Transportation (GDOT) and a set of state authorities, including the Georgia Ports Authority at Savannah and Brunswick and the State Road and Tollway Authority (SRTA), which runs tolling on metro Atlanta's express lanes and funds local projects through the Georgia Transportation Infrastructure Bank.",
     sections: [
-      {
-        title: "Engineering disciplines",
-        body: "Georgia's transportation engineering organization includes roadway design, bridge design and maintenance, environmental services, right of way and design policy support.",
-      },
-      {
-        title: "Multimodal programs",
-        body: "The state's transportation department supports planning and financial programs for rail, transit, general aviation, bicycle and pedestrian transportation.",
-      },
+      { title: "Georgia Ports Authority", body: "The Georgia Ports Authority (GPA) operates Garden City Terminal in Savannah, which covers more than 1,500 acres, and the 200-acre Ocean Terminal, which is being renovated. In Brunswick it runs Colonel's Island, an auto and machinery terminal, plus Mayor's Point Terminal, and it operates inland ports in Murray County, Hall County and Bainbridge. GPA describes a self-financed plan of nearly $5 billion over ten years, including five new container ship berths in Savannah and a fourth roll-on/roll-off berth in Brunswick." },
+      { title: "Georgia Express Lanes", body: "Georgia Express Lanes are optional, dynamically priced toll lanes alongside metro Atlanta interstates, paid with SRTA's Peach Pass. Corridors include the 12-mile reversible I-75 South Metro lanes in Henry and Clayton counties, 29.7 miles of Northwest Corridor lanes on I-75 and I-575, and the I-85 lanes in Gwinnett County, which a 10-mile extension added to." },
+      { title: "Georgia Transportation Infrastructure Bank", body: "SRTA administers the Georgia Transportation Infrastructure Bank (GTIB), which offers grants and low-interest loans for local transportation projects. In December 2026 it approved $44 million for 20 projects, 15 of them in rural communities, and since 2010 it has provided $316 million for 207 projects." },
+      { title: "Passenger rail", body: "Amtrak's Crescent, which runs between New York and New Orleans, serves Toccoa, Gainesville and Atlanta in Georgia." },
+      { title: "Professional engineering licensure", body: "Engineers in Georgia are licensed by the Georgia State Board of Registration for Professional Engineers and Land Surveyors. Applicants by examination must establish an NCEES Record, pass the FE and the PE exam in their discipline, have at least four years of experience with an ABET-accredited engineering degree, and provide five references, at least three of them licensed PEs. Engineers licensed in another state can apply by comity if they were licensed under requirements equal to or higher than Georgia's." },
+      { title: "Career context", body: "GDOT, Georgia Ports Authority and SRTA positions are filled through their own application processes, separately from JobFolder. Any JobFolder openings in Georgia appear on this page when they are available." },
     ],
   },
   hawaii: {
-    summary: "Hawaii transportation programs bring together highways, airports, harbors and public transit across the islands.",
+    summary: "Engineering work in Hawaii centers on the Hawaii Department of Transportation (HDOT), which plans, designs, constructs, operates and maintains state transportation facilities through its Highways, Airports and Harbors divisions. Its Highways Division manages about 2,433 miles of paved freeways, highways and roadways on six major islands.",
     sections: [
-      { title: "Multimodal delivery", body: "Hawaii's transportation department administers statewide multimodal programs and federal transit assistance for Neighbor Island bus agencies and related organizations." },
-      { title: "Public transportation", body: "State transit work includes support for rural transportation assistance, bus agencies, planning organizations and paratransit programs." },
+      { title: "Highways Division", body: "The HDOT Highways Division covers state roads on Oahu, Kauai, Maui, Molokai, Lanai and Hawaii Island, organized through Oahu, Kauai and Maui district offices and a Hawaii (Big Island) branch." },
+      { title: "Statewide Transportation Improvement Program", body: "HDOT's Statewide Transportation Improvement Program (STIP) identifies ground transportation projects and programs for federal highway or transit funding. The current FFY 2025–2028 STIP was approved on November 20, 2024. The Oahu and Maui portions are developed as regional Transportation Improvement Programs by their Metropolitan Planning Organizations and added to the STIP unchanged." },
+      { title: "Airports and harbors", body: "HDOT operates Hawaii's Statewide Airports System of fifteen airports as a single system for management and financial purposes. Its Harbors Division runs ten commercial harbors in four districts: Nawiliwili and Port Allen on Kauai, Honolulu and Kalaeloa Barbers Point on Oahu, Kahului, Kaunakakai, Kaumalapau and Hana in the Maui District, and Hilo and Kawaihae on Hawaii Island." },
+      { title: "Honolulu rail transit", body: "Honolulu's Skyline rail system is built by the Honolulu Authority for Rapid Transportation (HART), a semi-autonomous authority voters created in 2010, and is operated and maintained by the city's Department of Transportation Services rather than HDOT. Skyline runs 16 miles with 13 stations from East Kapolei to the Kalihi Transit Center, after segments opened in June 2023 and October 2025. A third segment adds 3 miles and 6 stations to Civic Center, with passenger service projected for 2031." },
+      { title: "Professional engineering licensure", body: "Engineers in Hawaii are licensed by the Board of Professional Engineers, Architects, Surveyors and Landscape Architects. Hawaii does not license by reciprocity: applicants without a license elsewhere apply by examination, and engineers licensed in another jurisdiction apply by endorsement. Hawaii licenses by discipline, including civil and structural, so experience and the PE exam must match the discipline applied for." },
+      { title: "Career context", body: "HDOT positions, including Engineer-in-Training (Civil) and Engineer (Civil) classes in the Highways Division, are recruited through the Hawaii Department of Human Resources Development, separately from JobFolder. Any JobFolder openings in Hawaii appear on this page when they are available." },
     ],
   },
   idaho: {
-    summary: "Idaho transportation work is organized through statewide programs and six regional transportation districts.",
+    summary: "Engineering work in Idaho centers on the Idaho Transportation Department (ITD), which operates and maintains a network of over 12,400 centerline miles of highways and roads and 1,850 bridges, along with 32 state backcountry airstrips through its Division of Aeronautics, 35 rest areas and 12 fixed ports of entry.",
     sections: [
-      { title: "Regional delivery", body: "Idaho's transportation department delivers development, construction and maintenance guidance through regional offices across the state." },
-      { title: "Public transportation", body: "The state's public transportation office provides grants and technical assistance to local transit programs." },
+      { title: "Idaho Transportation Board and ITD organization", body: "Under Idaho Code Title 40, Chapter 3, the Idaho Transportation Board is vested with authority over the department and sets state transportation policy. ITD's executive team oversees the Division of Highways, the Division of Motor Vehicles, the Division of Aeronautics and six transportation districts." },
+      { title: "Six transportation districts", body: "ITD delivers highway work through six districts, each led by a District Engineer: North Idaho (District 1), North-Central (2), Southwest (3), South-Central (4), Southeast (5) and East Idaho (6). District 3 in southwest Idaho covers about 22,000 square miles with more than 2,600 lane miles and nearly 400 bridges, and District 6 in eastern Idaho covers just over 19,000 square miles with 2,500 lane miles and nearly 350 bridges." },
+      { title: "Professional engineering licensure", body: "Engineers in Idaho are licensed by the Idaho Board of Professional Engineers and Professional Land Surveyors. Engineers already licensed in another jurisdiction can apply by comity, provided their education, experience and examinations meet Idaho's requirements." },
+      { title: "Career context", body: "ITD positions are filled through the state's own application process, separately from JobFolder. Any JobFolder openings in Idaho appear on this page when they are available." },
     ],
   },
   iowa: {
-    summary: "Iowa transportation work includes statewide project delivery, public transit, construction programs and support for local governments.",
+    summary: "Engineering work in Iowa centers on the Iowa Department of Transportation (Iowa DOT), which is responsible for the primary highway system of interstate, U.S. and Iowa-signed routes. That system totaled 9,631 miles on January 1, 2025, about 8.1% of the state's road network; most remaining roads are county secondary roads and city streets, making county engineering a large part of the state's road work.",
     sections: [
-      { title: "Transportation programs", body: "Iowa's transportation department administers state and federal grant programs for transportation projects involving local governments and other entities." },
-      { title: "Transit systems", body: "Public transportation service is delivered through city and regional transit systems across Iowa, with state and federal transit assistance." },
+      { title: "Iowa Transportation Improvement Program", body: "The Iowa Transportation Commission approves a rolling five-year Iowa Transportation Improvement Program each June. The FY 2026–2030 Program, approved in June 2025, forecast about $4.3 billion in state and federal funding, including about $3.8 billion for existing highways and bridges and nearly $1.6 billion in additional bridge investments. Poor-condition bridges on the state system fell from 256 in 2006 to 26 in 2025." },
+      { title: "County and city roads", body: "As of January 1, 2025, Iowa had 30,547 miles of farm-to-market roads, 59,018 miles of other secondary roads and 15,847 miles of municipal streets. Iowa Code 309.17 requires each county board of supervisors to employ one or more licensed civil engineers as county engineers." },
+      { title: "Road Use Tax Fund", body: "Road funding is collected mainly in the Road Use Tax Fund and distributed by the formula in Iowa Code 312.2: 47.5% to the Primary Road Fund, 24.5% to the Secondary Road Fund, 20.0% to the Cities Street Construction Fund and 8.0% to the Farm-to-Market Road Fund. A separate TIME-21 Fund collected $225.0 million in FY 2025." },
+      { title: "Mississippi River bridges", body: "Iowa and Illinois share equally the cost of replacing two Quad Cities river crossings. The I-80 Mississippi River Bridge replacement is programmed at $481 million, with work on a new eastbound span to begin in 2028 and last up to four construction seasons. The U.S. 67 Centennial Bridge, programmed at $300 million, is expected to start construction after the I-80 bridges are finished, likely around 2032." },
+      { title: "Professional engineering licensure", body: "Engineers in Iowa are licensed by the Engineering and Land Surveying Examining Board, created in 1919. New applicants qualify by examination, and engineers licensed in another jurisdiction can apply by comity, which requires the FE exam (waivable for graduates of a satisfactory program with ten or more years of experience) and the PE exam. Iowa also offers licensure by verification under Iowa Code 272C.12." },
+      { title: "Career context", body: "Iowa DOT positions are posted on the State of Iowa's job site, separately from JobFolder. The state's entry engineering class, Transportation Engineer Associate, covers introductory work toward the PE exam and may require EIT certification and PE licensure after hire. Any JobFolder openings in Iowa appear on this page when they are available." },
     ],
   },
   kansas: {
@@ -452,10 +466,14 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   wisconsin: {
-    summary: "Wisconsin transportation work includes highways, bridges, transit, rail, aviation, ports and harbors, and bicycle and pedestrian systems.",
+    summary: "Engineering work in Wisconsin centers on the Wisconsin Department of Transportation (WisDOT), which administers and maintains the 11,743-mile state highway system and its bridges through five regions. WisDOT also supports passenger rail and commercial harbors on the Great Lakes and Mississippi River.",
     sections: [
-      { title: "Highways and structures", body: "Wisconsin's transportation department plans, builds and maintains the state highway system and manages inspection information for bridges across the state and local road networks." },
-      { title: "Multimodal planning", body: "The state's long-range transportation plan covers roads, transit, walking, bicycling, rail, aviation and water transportation, with support for the full statewide network." },
+      { title: "Highways and structures", body: "WisDOT's 2025–2030 Six Year Highway Improvement Program describes a state highway system of 878 miles of Interstate freeways and 10,865 miles of state and US-marked highways, out of 115,930 miles of public roads statewide. WisDOT's 2023–2032 Transportation Asset Management Plan counts 5,315 bridges on the state trunk highway system. Highway work is delivered through five regions: North Central, Northeast, Northwest, Southeast and Southwest." },
+      { title: "Six Year Highway Improvement Program", body: "The State Highway Rehabilitation subprogram funds resurfacing, reconditioning and reconstruction of existing roads, replacement and major repair of non-Interstate bridges, and rehabilitation of the 1,588-mile Corridors 2030 Backbone System of freeways and expressways. The Major Highway Development subprogram covers WisDOT's largest projects, which the Transportation Projects Commission must approve for environmental study before recommending them to the Governor and Legislature." },
+      { title: "Passenger rail", body: "Wisconsin is served by Amtrak's Hiawatha corridor service between Chicago and Milwaukee, by the Borealis between the Twin Cities and Chicago via Milwaukee, and by the long-distance Empire Builder. Stations in the state include La Crosse, Tomah, Wisconsin Dells, Portage, Columbus, Milwaukee Intermodal Station, Milwaukee Airport Rail Station and Sturtevant." },
+      { title: "Harbor Assistance Program", body: "WisDOT administers the Harbor Assistance Program, which the Legislature created in 1979 to help harbor communities along the Great Lakes and Mississippi River maintain and improve waterborne commerce. WisDOT lists 29 ports in the state as potentially eligible for funding." },
+      { title: "Professional engineering licensure", body: "Professional engineers in Wisconsin are licensed through the state's Department of Safety and Professional Services (DSPS). New applicants qualify by examination, usually as an Engineer in Training and then as a PE, and engineers who hold a similar license in another state can apply by reciprocity, including through an NCEES Record." },
+      { title: "Career context", body: "WisDOT hires civil and structural engineers at entry, senior and advanced levels, offers internships and student co-ops, and posts openings on the State of Wisconsin employment site, wisc.jobs. That hiring is separate from JobFolder. Any JobFolder openings in Wisconsin appear on this page when they are available." },
     ],
   },
   wyoming: {
@@ -466,17 +484,14 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   texas: {
-    summary:
-      "The Texas Department of Transportation describes its work as designing, building, operating and maintaining the state's transportation system with safety as its first priority.",
+    summary: "Engineering work in Texas centers on the Texas Department of Transportation (TxDOT). Its 25 districts oversee the construction and maintenance of a state highway system of about 73,000 centerline miles, and its Maritime Division sponsors the Texas portion of the Gulf Intracoastal Waterway.",
     sections: [
-      {
-        title: "Transportation systems",
-        body: "TxDOT describes its role as designing, building, operating and maintaining the state's transportation system, with safety as its first priority.",
-      },
-      {
-        title: "Professional engineering licensure",
-        body: "Texas licensing guidance covers education, engineering experience, references and the Fundamentals of Engineering examination for PE applicants.",
-      },
+      { title: "TxDOT districts and highway system", body: "TxDOT's 25 districts, from Amarillo and El Paso to Houston and Pharr, oversee construction and maintenance of the state highways in their areas. TxDOT's 2025 Roadway Inventory Report counts about 73,080 centerline miles and 184,371 lane miles of on-system highway mainlanes, plus about 17,100 lane miles of on-system frontage roads." },
+      { title: "Unified Transportation Program", body: "TxDOT's 10-year Unified Transportation Program (UTP) guides project development statewide. The 2027 UTP, approved by the Texas Transportation Commission in August 2026, totals about $138 billion: $95 billion for projects and $43 billion for development and routine maintenance. The plan increases funding for Texas Clear Lanes congestion-relief projects and for rural corridors." },
+      { title: "Ports and the Gulf Intracoastal Waterway", body: "TxDOT's Maritime Division serves as the state's non-federal sponsor of the Texas portion of the Gulf Intracoastal Waterway (GIWW-T), working with the U.S. Army Corps of Engineers, including securing property for dredged-material placement areas. TxDOT describes the GIWW-T as a 379-mile barge channel along the Texas coast that links the state's 23 seaports." },
+      { title: "Engineering Assistant Career Development Program", body: "TxDOT's Engineering Assistant Career Development Program is a four-year program for early-career engineers that combines sponsored training, exam preparation and rotations through design, construction and maintenance. TxDOT reported in 2024 that all 25 districts and five divisions had participants, with 472 active engineering assistants statewide." },
+      { title: "Professional engineering licensure", body: "Engineers in Texas are licensed by the Texas Board of Professional Engineers and Land Surveyors (TBPELS). Applicants with an EAC/ABET-accredited engineering degree need at least four years of engineering experience (eight with a non-accredited degree). They must pass the open-book Texas Ethics of Engineering exam, pass or qualify for waivers of the FE and PE exams, and provide three references from licensed PEs, or five when requesting an exam waiver." },
+      { title: "Career context", body: "TxDOT posts its openings, including engineering positions and student internships, on its own careers portal, and fills them through its own process, separately from JobFolder. Any JobFolder openings in Texas appear on this page when they are available." },
     ],
   },
   /* Sources: idot.illinois.gov (Rebuild Illinois / Multi-Year Program),
@@ -598,6 +613,17 @@ export const stateGuides: Record<string, StateGuide> = {
         title: "Career context",
         body: "PennDOT and the Pennsylvania Turnpike recruit through Commonwealth systems, while consulting and inspection firms hire across Philadelphia, Pittsburgh, Harrisburg and regional districts. Current Pennsylvania openings on JobFolder appear above.",
       },
+    ],
+  },
+  arkansas: {
+    summary: "Engineering work in Arkansas centers on the Arkansas Department of Transportation (ARDOT), which maintains about 16,349 miles of state highways, the 12th-largest state highway system in the nation, and 7,359 bridges through ten districts. ARDOT also operates a lake ferry, and Amtrak's Texas Eagle crosses the state.",
+    sections: [
+      { title: "ARDOT and the state highway system", body: "ARDOT works under the five-member Arkansas State Highway Commission and divides the state into ten districts. Its 2025 fact sheet counts 16,349 miles of state highways out of 99,201 public road miles statewide, with state highways carrying 72 percent of vehicle miles traveled." },
+      { title: "Statewide Transportation Improvement Program", body: "ARDOT updates its four-year Statewide Transportation Improvement Program (STIP) every two years, with input from its ten districts, the state's eight metropolitan planning organizations and local governments. According to ARDOT, the 2025–2028 STIP includes 743 projects that will improve more than 4,500 miles of highway and 212 bridges, for a total of about $5 billion. A draft 2027–2030 STIP was released for public comment in June 2026." },
+      { title: "Highway funding", body: "ARDOT estimates it receives about $843 million a year in federal highway funds, averaged over federal fiscal years 2027–2028. State highway revenue of about $1.3 billion a year comes from motor fuel taxes, vehicle registration fees, a half-cent sales tax, natural gas tax and casino revenue, and about $375 million of it is allocated to cities, counties and other agencies." },
+      { title: "Passenger rail and the Peel Ferry", body: "Amtrak's Texas Eagle, which runs between Chicago and San Antonio, stops at six Arkansas stations: Walnut Ridge, Little Rock, Malvern, Arkadelphia, Hope and Texarkana. ARDOT also owns and operates the Peel Ferry, which carries Highway 125 across Bull Shoals Lake in its District 9." },
+      { title: "Professional engineering licensure", body: "Engineers in Arkansas are licensed by the State Board of Licensure for Professional Engineers and Professional Surveyors, part of the Arkansas Department of Labor and Licensing. Original PE licensure requires an EAC/ABET-accredited or equivalent engineering degree, passing the FE exam, admission to or passage of the PE exam, and four years of experience after graduation. Engineers licensed in another state can apply by comity if they met the Arkansas requirements in effect when they were first licensed." },
+      { title: "Career context", body: "ARDOT fills positions through its own online career portal and notes that entry-level civil engineering positions may be available to applicants with a BSCE. This hiring is separate from JobFolder. Any JobFolder openings in Arkansas appear on this page when they are available." },
     ],
   },
 };

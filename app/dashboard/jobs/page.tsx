@@ -8,7 +8,7 @@ import { getCategories, DEFAULT_CATEGORIES } from "@/lib/categories";
 import { getBoardFilters, DEFAULT_FILTERS, type BoardFilters } from "@/lib/boardFilters";
 import { formatPay } from "@/components/jobFormat";
 import { timeAgo } from "@/lib/dates";
-import { FEE_TIERS, feeTierMeta } from "@/lib/feeTiers";
+import { FEE_TIERS, feeTierMeta, formatFeeAmount } from "@/lib/feeTiers";
 import { useSavedJobs } from "@/lib/savedJobs";
 import { Loader } from "@/components/Loader";
 
@@ -200,7 +200,7 @@ export default function DashboardJobsPage() {
             {FEE_TIERS.map((t) => (
               <FilterCheck
                 key={t.value}
-                label={`$${t.amount.toLocaleString()} — ${t.label}`}
+                label={`${formatFeeAmount(t.amount)} — ${t.label}`}
                 count={feeCounts.get(t.value) ?? 0}
                 checked={feeTiers.has(t.value)}
                 onChange={() => toggleIn(feeTiers, t.value, setFeeTiers)}
@@ -409,7 +409,7 @@ function JobCard({
 
       <div className="mt-2 flex flex-wrap gap-1">
         <Tag>{job.category}</Tag>
-        {tier && <Tag tone="primary">${tier.amount.toLocaleString()} fee</Tag>}
+        {tier && <Tag tone="primary">{formatFeeAmount(tier.amount)} fee</Tag>}
         {job.remote && <Tag>Remote</Tag>}
       </div>
 

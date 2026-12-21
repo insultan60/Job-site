@@ -7,7 +7,7 @@ import { SubmitCandidateForm } from "@/components/dashboard/SubmitCandidateForm"
 import { formatPay } from "@/components/jobFormat";
 import { getJob, type Job } from "@/lib/jobs";
 import { Loader } from "@/components/Loader";
-import { feeTierMeta } from "@/lib/feeTiers";
+import { feeTierMeta, formatFeeAmount } from "@/lib/feeTiers";
 import { useSavedJobs } from "@/lib/savedJobs";
 
 /* The in-dashboard job detail + apply page — same content as app/jobs/[id],
@@ -155,7 +155,7 @@ export default function DashboardJobDetailPage() {
                     Successful Placement Fee
                   </p>
                   <p className="mt-1 text-4xl font-extrabold tracking-tight text-ink">
-                    ${tier.amount.toLocaleString()}
+                    {formatFeeAmount(tier.amount)}
                   </p>
                   <p className="mt-2 text-sm leading-6 text-muted">
                     Paid when your submitted candidate is successfully hired and

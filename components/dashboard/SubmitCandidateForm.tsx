@@ -11,7 +11,7 @@ import {
 } from "@/lib/submissions";
 import { listCandidates, quickApply, type SavedCandidate } from "@/lib/candidates";
 import { ACCEPTED_CV_TYPES, MAX_CV_BYTES } from "@/lib/cv";
-import { feeTierMeta } from "@/lib/feeTiers";
+import { feeTierMeta, formatFeeAmount } from "@/lib/feeTiers";
 import { formatDate } from "@/lib/dates";
 import type { Job } from "@/lib/jobs";
 
@@ -395,7 +395,7 @@ export function SubmitCandidateForm({ job }: { job: Job }) {
           <ConfirmRow label="Position" value={job.title} />
           <ConfirmRow
             label="Recruiter fee"
-            value={fee ? `$${fee.amount.toLocaleString()}` : "No fee tier set"}
+            value={fee ? formatFeeAmount(fee.amount) : "No fee tier set"}
           />
           <ConfirmRow label="Submitted" value={formatDate(submittedAt)} />
           <ConfirmRow label="Status" value={SUBMISSION_STATUS_LABEL.submitted} />

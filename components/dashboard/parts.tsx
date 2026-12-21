@@ -8,7 +8,7 @@ import {
   type SubmissionStatus,
 } from "@/lib/submissions";
 import type { Job } from "@/lib/jobs";
-import { feeTierMeta } from "@/lib/feeTiers";
+import { feeTierMeta, formatFeeAmount } from "@/lib/feeTiers";
 import { timeAgo, toMillis } from "@/lib/dates";
 
 /* Profile completeness bar. Exposed to assistive tech as a real progressbar
@@ -308,7 +308,7 @@ export function OpenRolesForYou({ jobs }: { jobs: Job[] }) {
                   </span>
                   {fee && (
                     <span className="shrink-0 rounded-pill bg-primary-soft px-2 py-0.5 text-[11px] font-bold text-primary">
-                      {money(fee.amount)}
+                      {formatFeeAmount(fee.amount)}
                     </span>
                   )}
                 </Link>
