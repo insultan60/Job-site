@@ -5,6 +5,7 @@ import { careerGuides } from "@/lib/careerGuides";
 import { jobMarkets } from "@/lib/jobMarkets";
 import { listOpenJobs } from "@/lib/server/repo";
 import { categoryFacets } from "@/lib/jobTaxonomy";
+import { INSIGHTS_ORIGIN, INSIGHTS_PATH, listArticles } from "@/lib/server/insights";
 
 /* Regenerate hourly so newly posted roles reach the sitemap without a redeploy. */
 export const revalidate = 3600;
@@ -68,6 +69,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.65,
     });
+  }
+
+  /* Insights articles from the Metro PC Poster Tool. The webhook revalidates
+     /sitemap.xml on every publish. Always on the www origin the site actually
+     serves (see lib/server/insights.ts). listArticles never throws, and the
+     listing only goes in once it has something on it — while empty it is
+     noindex. */
+  const articles = await listArticles();
+  if (articles.length > 0) {
+    entries.push({
+      url: `${INSIGHTS_ORIGIN}${INSIGHTS_PATH}`,
+      lastModified: new Date(articles[0].publishedAt),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    });
+    for (const a of articles) {
+      entries.push({
+        url: `${INSIGHTS_ORIGIN}${INSIGHTS_PATH}/${a.slug}`,
+        lastModified: new Date(a.updatedAt),
+        changeFrequency: "monthly",
+        priority: 0.6,
+      });
+    }
   }
 
   /* Open roles are the highest-churn URLs on the site, and the landing pages

@@ -194,3 +194,22 @@ body {
     background-size: 0.7rem;
   }
 }
+
+/* ---------------------------------------------------------- insights
+   Body copy of /insights/[slug]. Content is sanitised to <p> and <h2> in
+   lib/server/insights.ts, so those are the only tags that can appear. Type
+   scale matches the career-guide pages. */
+.article-copy {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--color-muted);
+}
+.article-copy > :first-child { margin-top: 0; }
+.article-copy p { margin: 0 0 1.25rem; }
+.article-copy h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-ink);
+}

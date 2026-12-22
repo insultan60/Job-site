@@ -13,6 +13,7 @@ const links = [
   { label: "Browse jobs", href: "/jobs" },
   { label: "How it works", href: "/how-it-works" },
   { label: "Refer & Earn", href: "/recruiters" },
+  { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ];
 

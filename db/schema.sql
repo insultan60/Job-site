@@ -556,3 +556,24 @@ INSERT INTO settings (setting_key, value) VALUES (
     'Executive','Other'
   )
 );
+
+-- ---------------------------------------------------------------- articles
+
+-- Insights articles pushed in by the Metro PC Poster Tool through
+-- /api/insights/webhook (see lib/server/insights.ts). Published once per
+-- slug: the webhook never updates a row, it returns 409 on changed content.
+-- Added by scripts/db-migrate-articles.mjs; the app also creates it on first
+-- use if missing.
+CREATE TABLE articles (
+  id         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  slug       VARCHAR(120) NOT NULL,
+  title      VARCHAR(255) NOT NULL,
+  category   VARCHAR(100) NOT NULL,
+  excerpt    TEXT NOT NULL,
+  content    MEDIUMTEXT NOT NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_articles_slug (slug),
+  KEY idx_articles_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
