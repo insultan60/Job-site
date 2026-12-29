@@ -264,7 +264,14 @@ export default function AdminMessagesPage() {
                       Asleep
                     </span>
                   )}
-                  {!m.handled && !m.sleeping && (
+                  {m.spam ? (
+                    <span
+                      title={m.spamReason ? `Flagged: ${m.spamReason}` : "Flagged as spam"}
+                      className="rounded-pill bg-coral-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-coral"
+                    >
+                      Spam
+                    </span>
+                  ) : !m.handled && !m.sleeping && (
                     <span className="rounded-pill bg-primary-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">
                       New
                     </span>
@@ -275,6 +282,11 @@ export default function AdminMessagesPage() {
                   >
                     Open
                   </Link>
+                  {/* Spam stays in the Spam tab whatever its other flags, so
+                      Reply, Mark handled and Sleep did nothing visible there —
+                      and replying to a bot address only risks a bounce. */}
+                  {!m.spam && (
+                  <>
                   <button
                     type="button"
                     onClick={() => setReplyingId(replyingId === m.id ? null : m.id)}
@@ -302,6 +314,8 @@ export default function AdminMessagesPage() {
                   >
                     {m.sleeping ? "Wake" : "Sleep"}
                   </button>
+                  </>
+                  )}
                 </div>
               </div>
 
