@@ -50,6 +50,16 @@ const PITCH_PHRASES = [
 
 const URL_RE = /\bhttps?:\/\/|www\.[a-z0-9-]+\.[a-z]{2,}/gi;
 
+/* A bot's random string standing in for a word: 12+ letters, no spaces, with
+   capitals scattered through it — "QbjNjKJBTQcFjsFNz", "nLWxeZbSTRPgWcIAiJEU".
+   Counting capitals after the first letter is what separates these from real
+   run-together words: "JavaScriptDeveloper" or "LinkedInRecruiter" have two. */
+function isRandomString(value: string): boolean {
+  const s = value.trim();
+  if (!/^[A-Za-z]{12,}$/.test(s)) return false;
+  return (s.slice(1).match(/[A-Z]/g) ?? []).length >= 3;
+}
+
 export function scoreMessage(input: {
   name: string;
   email: string;
@@ -113,6 +123,30 @@ export function scoreMessage(input: {
   if (URL_RE.test(input.name) || input.name.includes("@")) {
     score += 2;
     reasons.push("name field contains a link or address");
+  }
+
+  /* Random-string submissions: a bot filling every field with a jumble of
+     letters (seen Dec 2026 — name, subject and message all random). One odd
+     field is something a person could type; all of them is a script. */
+  const randomFields = (["name", "subject", "message"] as const).filter((f) =>
+    isRandomString(input[f]),
+  );
+  if (randomFields.length > 0) {
+    score += randomFields.length;
+    reasons.push(`random letters in ${randomFields.join(", ")}`);
+  }
+  if (randomFields.includes("message")) {
+    // The message is the one field a real sender always writes words in.
+    score += 1;
+  }
+
+  /* Gmail ignores dots in the address, so "p.o.w.el.lz.6j@gmail.com" reaches
+     the same inbox as "powellz6j@". Bots dot-pad one account to look like
+     many; people rarely use more than one or two dots. Weak alone (1). */
+  const [local = "", domain = ""] = input.email.toLowerCase().split("@");
+  if ((domain === "gmail.com" || domain === "googlemail.com") && (local.match(/\./g) ?? []).length >= 3) {
+    score += 1;
+    reasons.push("dot-padded Gmail address");
   }
 
   return { isSpam: score >= 3, score, reasons };
