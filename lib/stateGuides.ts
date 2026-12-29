@@ -217,17 +217,24 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   kentucky: {
-    summary: "Kentucky transportation work covers highways, aviation, local programs and a statewide network designed to move people and goods.",
+    summary: "Engineering work in Kentucky centers on the Kentucky Transportation Cabinet (KYTC), whose Department of Highways maintains more than 27,000 miles of state roads through 12 highway districts. KYTC says it owns and maintains the nation's 7th largest bridge network and 8th largest pavement network.",
     sections: [
-      { title: "Engineering disciplines", body: "Kentucky's highway organization includes construction, highway design, structural design, traffic operations, maintenance, planning and professional services." },
-      { title: "Local infrastructure", body: "State programs support local governments with transportation alternatives, air-quality, rural and municipal transportation projects." },
+      { title: "KYTC highway districts", body: "Kentucky is divided into 12 highway districts, each covering between 7 and 12 of the state's 120 counties. The Department of Highways handles planning, engineering, right-of-way, construction, traffic and maintenance, through divisions that include Highway Design, Structural Design, Construction, Materials, Traffic Operations and Program Management." },
+      { title: "2026 Enacted Highway Plan", body: "Kentucky's six-year highway plan is enacted by the General Assembly every two years. Funding estimates in the 2026 Enacted Highway Plan for FY 2027 through FY 2032 total nearly $9.5 billion, including $6.5 billion in federal funds, and the plan adds $230 million in state General Funds for a Construction Ready Projects program covering 36 projects across all 12 highway districts." },
+      { title: "Major river crossings and corridors", body: "The 2026 plan names the I-71/75 Brent Spence Bridge Corridor in Northern Kentucky, the I-69 Ohio River Crossing between Henderson and Evansville, and the four-lane Mountain Parkway Extension from Salyersville to Prestonsburg as major projects. Kentucky and Ohio received $1.6 billion in federal grants for the Brent Spence project in 2022, and Kentucky and Indiana plan to toll the I-69 crossing." },
+      { title: "KYTC Civil Engineering Scholarship", body: "Since 1948, KYTC has offered a four-year Civil Engineering Scholarship for students at the University of Kentucky, the University of Louisville and Western Kentucky University. Recipients may get summer work with the Cabinet and owe one year of full-time KYTC employment after graduation for each school year on the scholarship." },
+      { title: "Professional engineering licensure", body: "Practicing engineering in Kentucky requires a license from the Kentucky State Board of Licensure for Professional Engineers and Land Surveyors. New applicants qualify by examination, with an EAC/ABET-accredited degree, the NCEES FE and PE exams and four years of progressive experience, while engineers licensed in another jurisdiction can apply by endorsement with an NCEES Record that includes a license verification." },
+      { title: "Career context", body: "KYTC positions are filled through the Commonwealth's own application processes, separately from JobFolder. Any JobFolder openings in Kentucky appear on this page when they are available." },
     ],
   },
   louisiana: {
-    summary: "Louisiana transportation work includes surface transportation, public transit, ports and waterways, freight, rail and aviation.",
+    summary: "Engineering work in Louisiana spans the Louisiana Department of Transportation and Development (DOTD), the coastal protection and restoration program led by the Coastal Protection and Restoration Authority (CPRA), and the deep-draft ports along the lower Mississippi River.",
     sections: [
-      { title: "Project delivery", body: "Louisiana's transportation improvement program schedules highways, bridges, bicycle and pedestrian facilities, safety and congestion-mitigation projects." },
-      { title: "Public transportation", body: "State transit programs support rural transportation and mobility services for seniors and people with disabilities." },
+      { title: "CPRA coastal Annual Plan", body: "CPRA leads Louisiana's coastal protection and restoration effort, guided by the 2023 Coastal Master Plan, the fourth master plan the state has produced. The Legislature unanimously adopted CPRA's $1.54 billion Fiscal Year 2027 Annual Plan in 2026, which allocates $1.21 billion to construction and covers 143 active projects plus operation, maintenance and monitoring of 188 completed projects." },
+      { title: "Port of South Louisiana", body: "The Port of South Louisiana's jurisdiction covers 54 miles of the Mississippi River across St. Charles, St. John the Baptist and St. James parishes. The port reports 248.3 million short tons of total trade in 2025." },
+      { title: "Working at DOTD", body: "DOTD hires entry-level engineers as Engineer Intern positions through Louisiana State Civil Service. Postings require eligibility for a Louisiana Engineer Intern Certificate, which is issued by the state engineering licensing board." },
+      { title: "Professional engineering licensure", body: "Practicing engineering in Louisiana requires a license from the Louisiana Professional Engineering and Land Surveying Board (LAPELS). Applicants qualify by exam or by comity in a two-step process, an NCEES Record plus a separate LAPELS application, and both routes generally require the FE and PE exams and four years of verified experience for EAC/ABET graduates. Engineering technology degrees alone do not qualify for PE licensure." },
+      { title: "Career context", body: "DOTD and CPRA positions are filled through their own application processes, separately from JobFolder. Any JobFolder openings in Louisiana appear on this page when they are available." },
     ],
   },
   /* Search Console (Sep–Dec 2026): "engineer maine jobs", "engineering jobs
@@ -247,10 +254,13 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   michigan: {
-    summary: "Michigan's transportation network includes nearly 10,000 miles of state highways, regional project delivery and growing mobility programs.",
+    summary: "Engineering work in Michigan involves the Michigan Department of Transportation (MDOT), which sponsors three Amtrak passenger routes and owns most of the Kalamazoo–Dearborn rail corridor. Other major structures include the Mackinac Bridge, operated by the Mackinac Bridge Authority.",
     sections: [
-      { title: "Statewide delivery", body: "Michigan transportation operations use seven regional offices and local service centers for construction and maintenance programs." },
-      { title: "Mobility systems", body: "State transportation work includes highway, rail, transit, aeronautics, connected-vehicle and other mobility initiatives." },
+      { title: "State-supported passenger rail", body: "MDOT partners with Amtrak on three state-supported routes to Chicago: the Wolverine from Pontiac and Detroit (three round trips daily), the Blue Water from Port Huron, and the Pere Marquette from Grand Rapids. In FY 2025, MDOT paid $20.2 million in operating payments for these routes, which carried a combined 713,343 riders." },
+      { title: "Michigan Line corridor", body: "The Michigan Line is a 231-mile rail corridor between Dearborn and Porter, Indiana. Amtrak owns the 96-mile Porter–Kalamazoo segment and operates and maintains the 135-mile Kalamazoo–Dearborn segment, nearly all of which MDOT owns, and track from Porter to Albion now supports top speeds of up to 110 mph." },
+      { title: "Mackinac Bridge", body: "The Mackinac Bridge links Michigan's Upper and Lower peninsulas across the Straits of Mackinac and has a total length of 26,372 feet. It opened to traffic on November 1, 1957, and is operated by the Mackinac Bridge Authority." },
+      { title: "Professional engineering licensure", body: "Practicing engineering in Michigan requires a license from the Michigan State Board of Professional Engineers, administered by the Department of Licensing and Regulatory Affairs (LARA)." },
+      { title: "Career context", body: "MDOT positions are filled through the state's own application processes, separately from JobFolder. Any JobFolder openings in Michigan appear on this page when they are available." },
     ],
   },
   minnesota: {
@@ -261,10 +271,14 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   mississippi: {
-    summary: "Mississippi transportation planning includes statewide road programs and regional public-transit services that support work, education and community access.",
+    summary: "Engineering work in Mississippi centers on the Mississippi Department of Transportation (MDOT), which is responsible for about 11,000 centerline miles (30,000 lane miles) of highway and more than 5,800 bridges, and which also oversees aeronautics, rail, ports and waterways, and public transit.",
     sections: [
-      { title: "Public transportation", body: "Mississippi public-transit systems provide regional services for employment trips, education, medical appointments and community travel." },
-      { title: "Engineering pathways", body: "State transportation education programs introduce students to transportation and civil-engineering problems through practical STEM activities." },
+      { title: "MDOT districts", body: "MDOT reports to the Mississippi Transportation Commission and runs its highway work through six district offices: District 1 (Tupelo), District 2 (Batesville), District 3 (Yazoo City), District 5 (Newton), District 6 (Hattiesburg) and District 7 (McComb)." },
+      { title: "Three-Year Plan", body: "State law requires MDOT to prepare a three-year plan for maintaining and building the State Highway System, organized into maintenance and pavement, bridge, safety, capacity and operational programs; the draft plan covers October 2025 through September 2028. The Legislature also set aside $450 million in 2023 to advance capacity projects, plus $250 million in 2024 for MS 7 in Lafayette County and I-55 in DeSoto County." },
+      { title: "Bridges and new revenue", body: "Of the 5,844 bridges MDOT maintains, 2,565 were rated fair and 175 poor as of July 2026, and 387 are posted for reduced weights. MDOT expects to spend about $180 million a year on bridge replacement and repair, against a replacement backlog of nearly $2.5 billion. A 9-cent-per-gallon fuel tax increase passed in 2025 is expected to give MDOT about $164 million a year in added revenue once fully phased in by fiscal 2028." },
+      { title: "Port of Gulfport", body: "The Mississippi State Port Authority, an enterprise agency of the state, runs the Port of Gulfport, with a 300-acre deep-water port and a 116-acre inland port facility handling refrigerated, container, bulk and project cargo." },
+      { title: "Professional engineering licensure", body: "Practicing engineering in Mississippi requires a license from the Mississippi Board of Licensure for Professional Engineers and Surveyors. Initial licensure by examination is open to Mississippi residents and requires the FE and PE exams plus four years of qualifying experience, while engineers licensed elsewhere can apply by comity but must still have passed both exams." },
+      { title: "Career context", body: "MDOT and Mississippi State Port Authority positions are filled through their own application processes, separately from JobFolder. Any JobFolder openings in Mississippi appear on this page when they are available." },
     ],
   },
   /* Search Console (Sep–Dec 2026): "infrastructure jobs" (7 impressions),
@@ -282,38 +296,56 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   montana: {
-    summary: "Montana transportation work includes statewide planning, highway safety, transit, rail, local-project delivery and resilient infrastructure programs.",
+    summary: "Engineering work in Montana centers on the Montana Department of Transportation (MDT), which plans, designs, builds and maintains the statewide highway and bridge network. Its Maintenance Program is responsible for more than 25,000 lane miles of roadway, and the department also handles aviation, rail planning, highway traffic safety, transit assistance, and vehicle weight and dimension permitting and enforcement.",
     sections: [
-      { title: "Project delivery", body: "Montana transportation programs support design consulting, digital delivery, local project administration, bridge programs and transportation alternatives." },
-      { title: "Statewide planning", body: "Montana's statewide transportation planning coordinates projects with state, federal, local and tribal partners." },
+      { title: "Commission and districts", body: "A five-member Transportation Commission appointed by the Governor sets MDT's priorities and divides funding among Montana's five financial districts according to statutory guidelines, department recommendations and community input. A separate nine-member Board of Aeronautics, also appointed by the Governor, sets priorities for the department's aeronautics grants." },
+      { title: "Aeronautics", body: "MDT's Aeronautics Program runs a loan and grant program that funds airport improvement projects by airport sponsors, and it coordinates aerial search and rescue. The program also operates the commercial service Yellowstone Airport just north of West Yellowstone, which has an 8,400-foot runway and is typically open six months a year, along with 13 other state-owned or state-operated airports." },
+      { title: "Passenger rail", body: "Amtrak's Empire Builder, which runs from Chicago to Seattle and Portland, serves 12 Montana stations across the northern part of the state, from Wolf Point and Havre in the east, through East Glacier Park and West Glacier, to Whitefish and Libby in the northwest." },
+      { title: "MDT/MSU Design Unit", body: "MDT and Montana State University have run the MDT/MSU Design Unit since 1992. In this cooperative program, MDT engineers supervise student employees from an office on the Bozeman campus, and the students earn academic credit while working on MDT projects with MDT standards and design tools. According to MDT, 65 participants have joined the department after graduating." },
+      { title: "Professional engineering licensure", body: "Practicing engineering in Montana requires a license from the Montana Board of Professional Engineers and Professional Land Surveyors. Applicants by examination take the NCEES PE exam, and most must also have passed the FE exam. Engineers licensed in another state can apply by comity, and those who lacked Montana's required experience when first licensed need two years of post-licensure experience for each year short." },
+      { title: "Career context", body: "MDT positions are filled through the department's own application process, separately from JobFolder. Any JobFolder openings in Montana appear on this page when they are available." },
     ],
   },
   nebraska: {
-    summary: "Nebraska transportation work includes engineering, aviation, planning, maintenance, construction, public transit and local project assistance.",
+    summary: "Engineering work in Nebraska centers on the Nebraska Department of Transportation (NDOT), which publishes an annual Surface Transportation Program Book of highway projects planned for the next six years. Much of its recent expansion work is on the Nebraska Expressway System, using bond financing approved by the Nebraska State Highway Commission.",
     sections: [
-      { title: "Local infrastructure", body: "Nebraska transportation funding programs support local public agencies with bridge, road, safety and transportation-alternative projects." },
-      { title: "Transportation systems", body: "State work includes construction programs, consultant services, safety programs, aeronautics and statewide public-transit options." },
+      { title: "Surface Transportation Program", body: "NDOT's FY 2026 Surface Transportation Program Book is valued at $722 million and covers more than 560 miles of the state highway system through 92 individual projects. Examples include improvements to more than 40 miles of Interstate between Lincoln and Kimball, expansion of I-680 in the Omaha metro, and cable median guardrail in Hamilton County." },
+      { title: "US-275 and highway bonds", body: "In 2023 the Nebraska State Highway Commission was authorized to bond-finance projects under the Build Nebraska Act, including the Nebraska Expressway System. In December 2024 it approved the state's first highway bond issuance, of up to $200 million, to finish the US-275 expressway. Construction on the last segment, Wisner to West Point, was set to begin in spring 2026, with the full corridor expected to open by the end of 2028." },
+      { title: "Passenger rail", body: "Amtrak's California Zephyr, which runs between Chicago and Emeryville, California, crosses Nebraska with stops in Omaha, Lincoln, Hastings, Holdrege and McCook." },
+      { title: "Professional engineering licensure", body: "Practicing engineering in Nebraska requires a license from the State of Nebraska Board of Engineers and Architects. New applicants need an accredited engineering degree, passing scores on the NCEES FE and PE exams, at least four years of progressive engineering experience, and a pass on the Board's exam on the Nebraska Engineers and Architects Regulation Act. Engineers licensed elsewhere apply by comity, and those with an NCEES Record carrying the Model Law Engineer designation may receive a conditional license from Board staff." },
+      { title: "Career context", body: "NDOT positions are filled through the department's own application process, separately from JobFolder. Any JobFolder openings in Nebraska appear on this page when they are available." },
     ],
   },
   nevada: {
-    summary: "Nevada transportation work includes freight, rail, aviation, public transit, bicycle and pedestrian programs across the state.",
+    summary: "Engineering work in Nevada centers on the Nevada Department of Transportation (NDOT), headquartered in Carson City, which manages a state highway network of 5,406 centerline miles (13,810 lane miles) and 1,377 bridges. It is organized into three districts with main offices in Las Vegas, Reno and Elko, each led by a district engineer.",
     sections: [
-      { title: "Mobility systems", body: "Nevada transportation programs include fixed-route transit, paratransit, intercity bus, freight, rail and aviation services." },
-      { title: "Planning and safety", body: "State programs include transportation reliability, complete streets, traffic-safety engineering, stormwater management and statewide corridor studies." },
+      { title: "Board and performance reporting", body: "The Governor chairs NDOT's Transportation Board of Directors, which also includes the Lieutenant Governor and the State Controller. NDOT reports yearly to the Board and the Legislature in its Performance Management Report; the 2026 report found that in FY 2026, 97% of completed contracts came in within budget and 92% were finished on schedule." },
+      { title: "Major projects", body: "Under Assembly Bill 595 (2007), NDOT reports quarterly on every project with preliminary costs over $100 million. Southern Nevada projects include an environmental study of I-15 from Flamingo Road to Sahara Avenue, scheduled for 2023–2028. In the north, Reno Spaghetti Bowl Phase 2 would rebuild I-80 east of the I-80/I-580/US-395 interchange to East McCarran Boulevard, including replacing the I-80 bridge over the Nugget Casino and building a new interchange at Kietzke Lane." },
+      { title: "Bridges", body: "More than 40% of the 1,377 bridges in NDOT's asset management inventory are over 50 years old, and NDOT is using an age-and-condition analysis to scope bridge replacements across the state. Its asset management targets are more than 35% of bridges in good condition and less than 7% in poor condition, and the 2026 report found all four bridge condition targets were met." },
+      { title: "Passenger rail", body: "Amtrak's California Zephyr, which runs between Chicago and Emeryville, California, serves Nevada with stops in Reno, Winnemucca and Elko." },
+      { title: "Professional engineering licensure", body: "Practicing engineering in Nevada requires a license from the Nevada Board of Professional Engineers and Land Surveyors. New applicants generally need the NCEES FE exam, the PE exam in their discipline, and at least four years of progressive experience, two of them under a PE in the same discipline, while engineers licensed in another US state or territory can apply by comity by sending their NCEES Record to Nevada and completing a short state application." },
+      { title: "Career context", body: "NDOT positions are filled through the department's own application process, separately from JobFolder. Any JobFolder openings in Nevada appear on this page when they are available." },
     ],
   },
   "new-hampshire": {
-    summary: "New Hampshire transportation work includes statewide road, bridge and public-transit programs focused on transportation quality of life.",
+    summary: "Engineering work in New Hampshire centers on the New Hampshire Department of Transportation (NHDOT), which manages about 4,600 centerline miles of roadway and 2,160 state bridges, alongside the state's turnpike system, 194 miles of active state-owned rail line, 25 publicly accessible airports and 11 local public transit systems.",
     sections: [
-      { title: "Public transportation", body: "New Hampshire's transportation department is the state agency responsible for administering federal public-transportation programs." },
-      { title: "Project delivery", body: "State transportation programs bring together highway, bridge, transit and local transportation planning work." },
+      { title: "NHDOT organization", body: "NHDOT is led by a commissioner, with an assistant commissioner who also serves as chief engineer. Its divisions cover project development, operations, finance, aeronautics, rail and transit, and policy and administration, and its engineering bureaus include Bridge Design, Highway Design, Bridge Maintenance, Construction, Materials and Research, Traffic, Turnpikes and Highway Maintenance." },
+      { title: "Ten Year Plan", body: "NHDOT programs its capital work through a Ten Year Transportation Improvement Plan, updated every two years. The draft 2027–2036 plan, as presented in December 2025, assumed level federal revenue of about $235 million a year and kept core programs such as paving, bridges, guardrail, culverts and safety at $150 million a year. NHDOT reported that rising costs left the plan overprogrammed by about $400 million, so 49 of 88 individual projects were removed or delayed." },
+      { title: "New Hampshire Turnpike System", body: "NHDOT's Bureau of Turnpikes runs a three-segment toll system that is 89 miles long, with 172 bridges and seven toll plazas. It is an enterprise fund, so all turnpike revenue must be spent on the system, and in fiscal year 2024 it handled 118 million transactions and $161 million in revenue." },
+      { title: "Bridges", body: "Based on its 2023 Bridge Report, NHDOT counts 2,160 state bridges and 1,698 municipal bridges, of which 112 state and 212 municipal bridges are on the Red List of bridges in poor condition. All bridges are inspected every two years, and Red List bridges more often." },
+      { title: "Career context", body: "NHDOT positions are filled through the state's own application process, separately from JobFolder. Any JobFolder openings in New Hampshire appear on this page when they are available." },
     ],
   },
   "north-dakota": {
-    summary: "North Dakota transportation work includes highway, bridge, safety, transit, freight, rail and local funding programs across the state.",
+    summary: "Engineering work in North Dakota centers on the North Dakota Department of Transportation (NDDOT), which is responsible for building, maintaining and controlling the 7,415-mile state highway system, while counties, cities and townships are responsible for their own roads.",
     sections: [
-      { title: "Project delivery", body: "State transportation programs cover design, construction, maintenance, operations and snow removal for the highway system." },
-      { title: "Statewide planning", body: "The state's transportation improvement program includes highway, bridge, safety, pedestrian and transit projects." },
+      { title: "NDDOT districts", body: "NDDOT runs eight district offices, in Bismarck, Devils Lake, Dickinson, Fargo, Grand Forks, Minot, Valley City and Williston, each with a district engineer responsible for construction and maintenance. In fiscal year 2024 the state highway system made up 7,415 of North Dakota's 88,447 road miles, alongside 15,619 miles of county roads and 4,361 miles of city streets." },
+      { title: "2025–27 transportation funding", body: "The 2025 Legislative Assembly gave NDDOT $1.7 billion for transportation projects in the 2025–27 biennium: $1.2 billion in federal funds and $500 million in state and local matching funds. It also provided $230 million for the flexible transportation fund, which makes grants and allocations for state and local road projects, and $242.3 million for counties, cities and townships through the highway tax distribution fund." },
+      { title: "2026 construction season", body: "NDDOT's 2026 construction season included about $700 million in projects statewide. Major work included the 42nd and DeMers underpass in Grand Forks, U.S. Highway 85 reconstruction south of Watford City, Memorial Highway in Mandan and I-94 reconstruction east of Bismarck." },
+      { title: "Passenger rail", body: "Amtrak's Empire Builder, which runs from Chicago to Portland and Seattle, crosses North Dakota with stops at Fargo, Grand Forks, Devils Lake, Rugby, Minot, Stanley and Williston." },
+      { title: "Professional engineering licensure", body: "Practicing engineering in North Dakota requires registration with the North Dakota State Board of Registration for Professional Engineers and Land Surveyors (NDPELS). First-time applicants who hold no license elsewhere apply by examination, and engineers licensed in another jurisdiction apply by endorsement, with applications that can be supported by an NCEES Record." },
+      { title: "Career context", body: "NDDOT positions are filled through the state's own application process, separately from JobFolder. Any JobFolder openings in North Dakota appear on this page when they are available." },
     ],
   },
   ohio: {
@@ -410,17 +442,14 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   "new-mexico": {
-    summary:
-      "Water management and the state's federal presence shape much of New Mexico's engineering work.",
+    summary: "Engineering work in New Mexico centers on the New Mexico Department of Transportation (NMDOT), whose six district offices construct and maintain about 12,272 centerline miles of highway, alongside transit, aviation and the New Mexico Rail Runner Express commuter rail line.",
     sections: [
-      {
-        title: "Water and drainage",
-        body: "Water supply, reuse, aquifer recharge, conservation, arroyos and flood-control design are central parts of the state's infrastructure work.",
-      },
-      {
-        title: "Professional engineering licensure",
-        body: "New Mexico licenses engineers through a statewide board; water-related work can also involve the Office of the State Engineer.",
-      },
+      { title: "NMDOT districts", body: "NMDOT's six districts oversee a contracted construction program run through 34 construction crews and 28 construction offices, and 82 maintenance patrol units carry out routine maintenance. The Bridge Bureau, headed by the State Bridge Engineer, designs, manages and inspects all NMDOT-owned bridges through its Bridge Design and Bridge Management sections, and supports a district bridge engineer in each of the six districts." },
+      { title: "Statewide Transportation Improvement Program", body: "NMDOT's Statewide Transportation Improvement Program (STIP) is a six-year program of federally funded and regionally significant projects, including roads, bridges, bicycle and pedestrian facilities, and transit. The first four years hold projects with secured funding, and the last two focus on developing larger, long-term projects. In 2026 NMDOT took public comment on amendments to the federal fiscal year 2024–2029 STIP." },
+      { title: "$1.5 billion highway bond program", body: "Legislation signed during the 2026 session authorized a $1.5 billion transportation bonding program for state highway projects. The June 2026 Series A sale provided about $220 million, including $125 million for the Border Connector in Doña Ana County, $74.8 million for the Nogal Canyon Bridge replacement in Socorro County and $19.6 million for an I-40 bridge replacement in McKinley County. A Series B sale of $130 million was slated for December 2026 for reconstruction of NM 434, US 64 and NM 14." },
+      { title: "Rail Runner commuter rail", body: "The New Mexico Rail Runner Express, managed by the Rio Metro Regional Transit District, serves 15 stations along a 96.5-mile corridor between Belen and Santa Fe, through Valencia, Bernalillo, Sandoval and Santa Fe counties. Service began in 2006 and reached Santa Fe in December 2008." },
+      { title: "Professional engineering licensure", body: "Practicing engineering in New Mexico requires a license from the New Mexico Board of Licensure for Professional Engineers & Professional Surveyors. Applicants by examination need an approved four-year degree, at least four years of internship experience, and passing scores on the fundamentals and principles and practice exams, while engineers licensed in another jurisdiction can apply by comity/endorsement, including an expedited path for applications supported by an NCEES Record." },
+      { title: "Career context", body: "NMDOT posts openings by district on its Careers page, and applications go through the New Mexico State Personnel website, separately from JobFolder. Any JobFolder openings in New Mexico appear on this page when they are available." },
     ],
   },
   "new-york": {
