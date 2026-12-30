@@ -349,10 +349,14 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   ohio: {
-    summary: "Ohio transportation work combines statewide project planning, local delivery programs, construction inspection, traffic and active-transportation initiatives.",
+    summary: "Engineering work in Ohio centers on the Ohio Department of Transportation (ODOT), which maintains more than 43,000 lane miles of the state's roadway system, alongside the 241-mile Ohio Turnpike. Ohio has the fifth-largest Interstate system in the country, and ODOT maintains the third-highest number of bridges of any state DOT.",
     sections: [
-      { title: "Transportation delivery", body: "Ohio's transportation improvement program coordinates managed programs and funding with regional, county, city and transportation-planning partners." },
-      { title: "Engineering practice", body: "State training covers access management, bridge scour, construction inspection, CADD, traffic control and roadway-safety subjects." },
+      { title: "ODOT districts and delivery model", body: "ODOT has nearly 5,000 employees, 12 district offices and full-service highway maintenance facilities in every county. The districts handle planning, engineering, construction and maintenance in their regions under Central Office oversight in Columbus. Private consultants and contractors do nearly all design and construction work, with ODOT overseeing quality." },
+      { title: "Construction program", body: "In state fiscal year 2025, ODOT began about 590 statewide projects worth about $2.5 billion and 274 local projects totaling $496 million, the largest single-season investment in its history at the time. ODOT called its 2026 construction season a record at $3.4 billion, covering 977 new projects, about 4,562 miles of roadway and 739 bridges." },
+      { title: "Major Northeast Ohio projects", body: "Projects underway in the 2026 season include a $328 million rebuild of I-90 between East 9th Street and Carnegie Avenue in Cleveland (pavement and five bridges), a $157.6 million replacement of the SR 8 hi-level bridge in Summit County, and a $115.8 million reconstruction of I-90 in Lorain County that adds a lane in each direction." },
+      { title: "Ohio Turnpike", body: "The Ohio Turnpike and Infrastructure Commission, which is separate from ODOT, operates and maintains the 241-mile toll road. The turnpike crosses northern Ohio between the Indiana and Pennsylvania state lines and carries parts of I-76, I-80 and I-90." },
+      { title: "Professional engineering licensure", body: "Practicing engineering in Ohio requires registration with the Ohio State Board of Registration for Professional Engineers and Surveyors. The examination route requires passing the NCEES FE exam, completing four years of progressive engineering experience under a professional engineer (eight years for ETAC/ABET engineering technology graduates) and passing the NCEES PE exam. Engineers licensed in another state can apply by comity if their original license met standards equal to Ohio's." },
+      { title: "Career context", body: "ODOT and Ohio Turnpike and Infrastructure Commission positions are filled through their own application processes, separately from JobFolder. Any JobFolder openings in Ohio appear on this page when they are available." },
     ],
   },
   /* Search Console (Sep–Dec 2026): "infrastructure jobs", "railroad oklahoma
@@ -371,10 +375,14 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   oregon: {
-    summary: "Oregon transportation work spans highway engineering, rail, public transit, safety, active transportation and local project support.",
+    summary: "Engineering work in Oregon centers on the Oregon Department of Transportation (ODOT), which organizes the state into five geographic regions and owns 2,786 bridges on the state highway system. Its work also includes seismic resilience, the I-5 Interstate Bridge Replacement with Washington, and the Oregon portion of Amtrak Cascades passenger rail.",
     sections: [
-      { title: "Engineering disciplines", body: "Oregon highway programs include bridge, construction, environmental, hydraulic, geotechnical and maintenance engineering." },
-      { title: "Public transportation", body: "State public-transportation programs provide grants, policy leadership, training and technical assistance to transportation providers." },
+      { title: "2027–2030 STIP", body: "The Oregon Transportation Commission adopted the 2027–2030 Statewide Transportation Improvement Program (STIP) in June 2026. The Federal Highway Administration and Federal Transit Administration approved it in October 2026, and it took effect on October 14, 2026. The commission divides STIP funding among system enhancement, preservation, safety, non-highway and local road programs." },
+      { title: "Bridges and seismic resilience", body: "According to ODOT's 2025 Bridge Condition Report, about 40% of the state highway bridge inventory was built between 1951 and 1970, and the agency replaces an average of only three bridges a year. ODOT's seismic program has completed retrofits on the southern portion of U.S. 97, a designated north–south lifeline route after a major earthquake. Construction is underway on the I-205 Abernethy Bridge and on the final bridge project to make Oregon 58 seismically resilient." },
+      { title: "Interstate Bridge Replacement", body: "The Interstate Bridge Replacement Program, a joint effort with the Washington State Department of Transportation, is planning an earthquake-resilient I-5 bridge across the Columbia River. The bridge will include a shared-use path and space for future light rail. The program issued a request for proposals for the Columbia River Bridge Replacement project on November 23, 2026." },
+      { title: "Amtrak Cascades", body: "ODOT runs Amtrak Cascades service in partnership with WSDOT and Amtrak. The Oregon portion offers two daily round trips between Eugene and Seattle, with Oregon stops at Eugene, Albany, Salem, Oregon City and Portland. The full corridor serves 18 cities on 467 track miles." },
+      { title: "Professional engineering licensure", body: "Engineers in Oregon are licensed by the Oregon State Board of Examiners for Engineering and Land Surveying (OSBEELS). Applicants must show proof of passing approved exams, beginning with an NCEES fundamentals exam for engineer intern registration. Applications, including those for Oregon-specific examinations, are submitted through the MyOSBEELS portal." },
+      { title: "Career context", body: "ODOT positions are filled through its own application process, separately from JobFolder. Any JobFolder openings in Oregon appear on this page when they are available." },
     ],
   },
   "rhode-island": {
@@ -385,17 +393,25 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   "south-carolina": {
-    summary: "South Carolina transportation work includes state and local road improvements, safety, active transportation and community infrastructure programs.",
+    summary: "Engineering work in South Carolina centers on the South Carolina Department of Transportation (SCDOT), which plans, builds, maintains and operates the fourth-largest state-maintained highway system in the nation. The system covers about 41,000 miles of road and 8,400 bridges, including 800 miles of Interstate.",
     sections: [
-      { title: "Local infrastructure", body: "South Carolina's C Program partners with counties to fund projects on state and county roads and city streets." },
-      { title: "Active transportation", body: "State programs support pedestrian facilities, bicycle facilities, streetscaping and safer walking and cycling accommodations." },
+      { title: "10-Year Plan", body: "SCDOT's current 10-year plan, funded through the 2017 roads bill (Act 40), runs through the end of 2027 and focuses on rural road safety, paving, bridges and Interstates. As of September 2026, 489 of the 550 targeted bridges had advanced to construction or been completed, and 1,265 miles of rural road safety improvements were underway or finished. Nearly a quarter of the state highway network had been put under contract for repaving since 2017." },
+      { title: "Interstate corridor projects", body: "SCDOT is pursuing three major Interstate corridor projects: I-26 between Columbia and Charleston (estimated at $3.03 billion in 2026), I-95 between Georgia and Point South ($2.27 billion), and Carolina Crossroads at the I-20/I-26/I-126 interchange in Columbia ($2.751 billion). SCDOT has also broken ground on replacing the four 1968 I-95 bridges over Lake Marion, backed by $175 million in discretionary grant funding." },
+      { title: "Bridge needs", body: "More than 2,400 of the state's 8,400 bridges are over 60 years old. At the time of SCDOT's 2026 accountability report, about 78 bridges were closed and 674 were load-restricted. A $23.5 million federal BUILD grant will replace 18 bridges across nine counties, with design and construction expected to begin in 2027." },
+      { title: "Agency modernization", body: "Under new legislation, SCDOT becomes a cabinet agency on January 1, 2027. The Transportation Commission is abolished, and the Secretary of Transportation reports directly to the Governor. The legislation also adds procurement authorities, supports the state's pursuit of NEPA assignment, and opens the way for a public-private partnership office to manage potential toll-optional \"choice lane\" projects." },
+      { title: "Professional engineering licensure", body: "Engineers in South Carolina are licensed by the South Carolina State Board of Registration for Professional Engineers and Surveyors. The examination route includes the NCEES FE and PE exams. Engineers licensed in another jurisdiction under comparable requirements can be considered for licensure by comity without further written examination, and Model Law Engineers can apply using their NCEES Record." },
+      { title: "Career context", body: "SCDOT positions are filled through its own application process, separately from JobFolder, and are posted by district on the State of South Carolina's job site. Any JobFolder openings in South Carolina appear on this page when they are available." },
     ],
   },
   "south-dakota": {
-    summary: "South Dakota transportation work includes highways, bridges, rail, airports, public transit and local transportation improvements.",
+    summary: "Engineering work in South Dakota centers on the South Dakota Department of Transportation (SDDOT), which maintains about 7,794 miles of state highway, roughly 9.4% of the state's 82,501 road miles but about 68% of all vehicle miles traveled, alongside state rail, aviation and public transit programs.",
     sections: [
-      { title: "Statewide delivery", body: "The state transportation department constructs, operates and maintains the state highway system while assisting local governments with transportation improvements." },
-      { title: "Multimodal programs", body: "State programs administer assistance for rail-line rehabilitation, airport improvements and public transportation, alongside highway investment." },
+      { title: "SDDOT regions", body: "SDDOT is organized into four regions, with region and area offices in Aberdeen, Mitchell, Pierre and Rapid City and its central office in Pierre. The department's responsibilities include building, operating and maintaining the state highway system, aiding local governments with transportation improvements, administering rail line rehabilitation assistance and running airport improvement and public transportation programs." },
+      { title: "2027–2030 STIP", body: "SDDOT's 2027–2030 Statewide Transportation Improvement Program (STIP) received final approval from the South Dakota Transportation Commission on August 27, 2026, and has also been approved by FHWA and FTA. It projects federal highway funding of $704.2 million in federal fiscal year 2027, rising to $742.5 million in 2030. A separate Developmental STIP lets the department start surveys, scoping and design for projects planned for years five through eight." },
+      { title: "State-owned rail", body: "After the Milwaukee Road's 1980 embargo threatened more than half of South Dakota's operating rail mileage, the state bought essential lines for which no private solution could be found. It sold its 373.6-mile Core System to BNSF Railway in 2005. Rail line rehabilitation is now funded through South Dakota Railroad Board loans, federal grants and operator funding; for example, a 2021 federal RAISE grant is funding an 87.7-mile mainline rehabilitation on the Rapid City, Pierre & Eastern Railroad between Fort Pierre and Rapid City." },
+      { title: "Working at SDDOT", body: "SDDOT openings are posted on the State of South Dakota job site, linked from the department's careers page, and job seekers can join a jobs email list for new postings. The department also offers internships at locations including Pierre, Rapid City, Sioux Falls, Mitchell and Aberdeen." },
+      { title: "Professional engineering licensure", body: "Professional engineers in South Dakota are licensed by the Board of Technical Professions. Applicants by examination must pass the NCEES Fundamentals of Engineering (FE) and Principles and Practice of Engineering (PE) exams. Engineers licensed in another state can apply by comity, and the board may require any examinations it considers necessary." },
+      { title: "Career context", body: "SDDOT positions are filled through the State of South Dakota's own application process, separately from JobFolder. Any JobFolder openings in South Dakota appear on this page when they are available." },
     ],
   },
   /* Search Console (Sep–Dec 2026): "infrastructure jobs" (12 impressions),
@@ -414,17 +430,25 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   utah: {
-    summary: "Utah transportation work combines roadway project delivery with transit, aviation and active-transportation planning for a growing statewide network.",
+    summary: "Engineering work in Utah centers on the Utah Department of Transportation (UDOT), which oversees state roads, highways and freeways through four regional offices and plans highway, transit and airport projects through a six-year Statewide Transportation Improvement Program (STIP).",
     sections: [
-      { title: "Mobility and infrastructure", body: "Utah transportation programs prioritize safe mobility, infrastructure preservation, innovative design and traffic-management strategies." },
-      { title: "Transit and aviation", body: "The state's transit division manages fixed-guideway transit projects, while its aeronautics division leads statewide airport, aircraft and air-route planning." },
+      { title: "UDOT regions", body: "Region One, based in Ogden, covers Box Elder, Cache, Davis, Morgan, Rich and Weber counties. Region Two, based in Salt Lake City, covers Salt Lake, Summit and Tooele counties, and Region Three, based in Orem, covers Utah, Daggett, Duchesne, Juab, Uintah and Wasatch counties. Region Four, based in Richfield, covers the remaining 14 counties of central and southern Utah. Staff in each region oversee administration, construction and maintenance of the state routes in their area." },
+      { title: "2026 construction program", body: "In March 2026, UDOT announced that 176 new construction projects worth $2.8 billion would start during the year, with another 57 projects continuing. The largest is a $621 million, 2.8-mile freeway-to-freeway connection at 2100 North in Utah County with 14 new bridges. Others include a $385 million project at 1800 North and I-15 in Davis County, a $361 million 5600 South project in Weber County and a $225 million extension of SR-177 (West Davis Highway)." },
+      { title: "FrontRunner 2X", body: "UDOT and the Utah Transit Authority (UTA) are planning FrontRunner 2X, which adds 11 double-track sections and 10 new trains to the 83-mile FrontRunner commuter rail corridor through Weber, Davis, Salt Lake and Utah counties so trains can run every 15 minutes at peak times. The project team says construction could begin in late 2026, with substantial completion expected in 2029, depending on federal grants." },
+      { title: "Rotational Engineer Program", body: "UDOT runs a four-year Rotational Engineer Program for newly graduated engineers, with rotations through areas such as construction, roadway design, structures, maintenance and materials. Positions open periodically and are posted on the State of Utah jobs site at governmentjobs.com/careers/utah." },
+      { title: "Professional engineering licensure", body: "Professional engineers in Utah are licensed by the Division of Professional Licensing (DOPL) under the Professional Engineers and Professional Land Surveyors Licensing Act. Applicants generally must pass the NCEES FE and PE exams and complete four years of qualifying experience supervised by a licensed professional engineer. Engineers licensed in another jurisdiction can apply by endorsement, and certain exams may be waived for applicants who meet experience requirements." },
+      { title: "Career context", body: "UDOT positions are filled through the State of Utah's own application process, separately from JobFolder. Any JobFolder openings in Utah appear on this page when they are available." },
     ],
   },
   vermont: {
-    summary: "Vermont transportation work includes roads, bridges, state-owned railroads, airports, park-and-ride facilities, bicycle and pedestrian paths, and public transit.",
+    summary: "Engineering work in Vermont centers on the Vermont Agency of Transportation (VTrans), which is responsible for about 2,708 miles of state highway across nine transportation districts, as well as state-owned rail lines, public transit and aviation programs.",
     sections: [
-      { title: "Highway project delivery", body: "Vermont's highway organization provides investment planning, engineering design, construction oversight, materials quality, municipal technical support and bridge and culvert maintenance." },
-      { title: "Intermodal systems", body: "The state's intermodal organization oversees state-owned rail lines, airports, public transit providers and state-owned rail trails." },
+      { title: "Highway network", body: "VTrans's 2026 highway mileage summary, with figures as of February 10, 2026, lists 2,708 miles of state highway and about 14,180 miles of state highway and Class 1–3 town highway combined, divided among nine transportation districts. Besides state highways and bridges, the annual Transportation Program funds town highway aid and town bridge and structures programs." },
+      { title: "FY2027 Transportation Program", body: "The fiscal year 2027 Transportation Program was adopted through Act 168 (H.944), which the Governor signed on June 18, 2026. It authorizes about $149.8 million for paving and $84.9 million for state highway bridges. The Legislature's findings in the act note that federal funds make up more than half of Vermont's annual transportation budget." },
+      { title: "Rail and Amtrak", body: "According to the December 2025 Vermont Rail Plan, Vermont has nearly 580 miles of active rail lines, just under 300 of them owned by the state, and is served by Amtrak's Vermonter and Ethan Allen Express. The Ethan Allen Express was extended from Rutland to Burlington in 2022 after a state program that included 67 miles of track improvements, 26 crossing projects and nine bridge projects. Act 168 provides about $60.3 million for the rail program in fiscal year 2027." },
+      { title: "Working at VTrans", body: "VTrans positions are posted on the State of Vermont careers site at careers.vermont.gov. The agency's engineering recruiting page lists work areas including bridge engineering, roadway and pavement design, geotechnical engineering, materials, construction, railroad engineering, aviation and hydraulics." },
+      { title: "Professional engineering licensure", body: "Professional engineers in Vermont are licensed by the Board of Professional Engineering. The standard route requires an ABET-accredited engineering degree, a passing FE exam, at least four years of progressive engineering experience and a passing exam on the principles and practice of engineering in the chosen discipline. Vermont law also sets a uniform endorsement process for professionals already licensed in another US jurisdiction." },
+      { title: "Career context", body: "VTrans positions are filled through the State of Vermont's own application process, separately from JobFolder. Any JobFolder openings in Vermont appear on this page when they are available." },
     ],
   },
   maryland: {
@@ -467,17 +491,14 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   washington: {
-    summary:
-      "Washington manages a multimodal transportation system focused on moving people and goods safely and efficiently across the state.",
+    summary: "Engineering work in Washington centers on the Washington State Department of Transportation (WSDOT), which operates and maintains 18,600 lane miles of state highways and nearly 3,300 bridge structures, runs the largest ferry system in the nation, operates several toll facilities and co-sponsors Amtrak Cascades passenger rail.",
     sections: [
-      {
-        title: "Transportation programs",
-        body: "Washington's transportation organization includes regional operations, urban mobility programs, rail, freight, ports, public transportation, aviation and active transportation.",
-      },
-      {
-        title: "Engineering delivery",
-        body: "Engineering support covers design documentation, constructability review and regional engineering assistance for transportation project delivery.",
-      },
+      { title: "WSDOT regions", body: "WSDOT manages the state highway system through six regions: Eastern (Spokane), North Central (Wenatchee), Northwest (Shoreline), Olympic (Lacey), South Central (Union Gap) and Southwest (Vancouver). Most highway design, construction and maintenance work is organized through these regional offices." },
+      { title: "Statewide Transportation Improvement Program", body: "Washington's 2026–2029 Statewide Transportation Improvement Program (STIP), approved in January 2026, includes approximately 1,100 state, local, tribal and public transportation projects using $5.3 billion in federal funds. The STIP covers highways, bridges, transit, rail and bicycle and pedestrian facilities." },
+      { title: "Washington State Ferries", body: "WSDOT's ferry system moves 24.2 million passengers and 10 million vehicles a year. Its System Electrification Plan calls for up to 16 new hybrid-electric vessels and shore charging at up to 16 terminals by 2040; Eastern Shipbuilding Group began building the first of three new vessels in August 2026, and terminal electrification at Seattle and Bainbridge Island is anticipated to start construction in 2027." },
+      { title: "Toll facilities and passenger rail", body: "WSDOT tolls the SR 520 bridge, the SR 99 tunnel, the Tacoma Narrows Bridge, the SR 509 Expressway and express toll lanes on I-405 and SR 167. Its Rail, Freight, and Ports Division sponsors Amtrak Cascades, a 467-mile corridor (300 miles in Washington) linking 18 cities between Vancouver, BC, Seattle, Portland and Eugene." },
+      { title: "Professional engineering licensure", body: "Engineers in Washington are licensed by the Board of Registration for Professional Engineers and Land Surveyors. Licensure by examination requires passing the NCEES FE and PE exams and eight years of progressive engineering experience under a licensed PE, with board-approved education counting toward that total." },
+      { title: "Career context", body: "WSDOT accepts job applications electronically through its careers webpage, where applicants can also sign up for job alerts. These positions are filled through WSDOT's own application process, separately from JobFolder. Any JobFolder openings in Washington appear on this page when they are available." },
     ],
   },
   virginia: {
@@ -488,10 +509,14 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   "west-virginia": {
-    summary: "West Virginia transportation work combines highway construction and maintenance with public transit, rail, airports, river ports and other multimodal facilities.",
+    summary: "Engineering work in West Virginia centers on the West Virginia Department of Transportation (WVDOT) and its Division of Highways (DOH), which plans, engineers, builds and maintains a state-owned system of 34,959 miles of roads and serves all 55 counties through 10 highway districts.",
     sections: [
-      { title: "Highway infrastructure", body: "West Virginia's highway organization manages statewide highway policies, projects, bridge information, engineering services and transportation planning across a mountain transportation system." },
-      { title: "Multimodal connections", body: "The state supports aeronautics, intermodal ports, public-transit programs and essential rail service through an integrated transportation-facilities organization." },
+      { title: "Division of Highways", body: "The Division of Highways has more than 5,000 employees. As of December 31, 2025, WVDOT reported 34,959 miles of state-owned roads out of 39,129 miles of public roads statewide, including 555 miles of state-owned interstate, along with 7,276 bridges statewide." },
+      { title: "Statewide Transportation Improvement Program", body: "WVDOT prepares a six-year Statewide Transportation Improvement Program (STIP) listing planned highway and multimodal investments funded with the revenue estimated to be available. The Draft 2027–2032 STIP was released for public comment in July 2026, with comments accepted through August 21, 2026." },
+      { title: "Corridor H", body: "Corridor H is a four-lane highway across the state's eastern mountains, with about 112 miles open and a little less than 20 miles remaining. An 11-mile section from Kerens to Parsons opened on June 22, 2026, and in July 2026 the DOH awarded an $85.4 million contract for the first of four projects extending the corridor 6.8 miles from Wardensville to the Virginia state line, which is expected to open by late 2032; completion of the entire corridor is targeted for late 2034." },
+      { title: "West Virginia Turnpike", body: "The West Virginia Parkways Authority operates the West Virginia Turnpike, an 88-mile toll road between Charleston and Princeton that carries I-77 and I-64 and crosses more than 100 bridges. WVDOT's Division of Multimodal Transportation Facilities separately oversees the state's aeronautics, port, public transit and rail sections." },
+      { title: "Professional engineering licensure", body: "Engineers in West Virginia are licensed by the West Virginia State Board of Registration for Professional Engineers. Examination candidates must pass the NCEES FE and PE exams and obtain the required qualifying experience before applying, while engineers with an active PE license in another state apply by comity, typically supported by an NCEES Record." },
+      { title: "Career context", body: "WVDOT lists its openings on its careers page on the state's governmentjobs.com site, and these positions are filled through WVDOT's own application process, separately from JobFolder. Any JobFolder openings in West Virginia appear on this page when they are available." },
     ],
   },
   wisconsin: {
@@ -506,10 +531,14 @@ export const stateGuides: Record<string, StateGuide> = {
     ],
   },
   wyoming: {
-    summary: "Wyoming transportation work serves a large multimodal system of roads, bridges, air travel, transit, pathways and freight rail.",
+    summary: "Engineering work in Wyoming centers on the Wyoming Department of Transportation (WYDOT), which reported an inventory of about 6,700 centerline miles and 16,584 lane miles of highway and 1,977 bridges and tunnels in 2025, and also inspects about 850 local bridges.",
     sections: [
-      { title: "Engineering and infrastructure", body: "Engineers and technicians at Wyoming's transportation department develop plans and specifications for highway, bridge and related infrastructure improvement projects." },
-      { title: "Statewide coordination", body: "The state supports airport improvement, public transit and local planning alongside its highway system, with transit programs administered through the transportation department." },
+      { title: "WYDOT organization", body: "WYDOT delivers highway work through five field districts, supported by headquarters programs including bridge, materials, geology, planning, right-of-way, highway development and traffic design and operations. Its inventory also includes about 42,200 culverts, 800 miles of guardrail and 12,000 miles of fence." },
+      { title: "State Transportation Improvement Program", body: "WYDOT's State Transportation Improvement Program (STIP) is a six-year, fiscally constrained program approved by the Wyoming Transportation Commission. As reported to the Legislature in May 2025, the 2025–2030 STIP contained approximately 500 projects at a cost of nearly $2.8 billion, including highway, bridge, planning, research, aeronautics and transit projects." },
+      { title: "FY2025 construction program", body: "For FY2025, WYDOT planned to let 101 road construction projects with an estimated value of $401.6 million, covering about 480 miles of pavement work, 21 on-system bridge replacements and 50 on-system bridge rehabilitations. Larger projects included I-80 work between Rock Springs and Rawlins ($30 million) and between Cheyenne and Pine Bluffs ($26.6 million), I-90 from Ranchester to the Montana state line ($34 million) and a US 189 wildlife crossing south of Kemmerer (estimated $31 million)." },
+      { title: "Aeronautics", body: "WYDOT's program also covers airports: it planned 30 airport improvement projects totaling nearly $59 million in FY2025." },
+      { title: "Professional engineering licensure", body: "Engineers in Wyoming are licensed by the Wyoming Board of Professional Engineers and Professional Land Surveyors. Licensure by examination requires passing the NCEES FE and PE exams and an ABET-EAC accredited degree or equivalent education, while engineers licensed elsewhere can apply by comity, which also requires passing a written exam on professional ethics and Wyoming licensing laws." },
+      { title: "Career context", body: "WYDOT positions are filled through the state's own application process, separately from JobFolder. Any JobFolder openings in Wyoming appear on this page when they are available." },
     ],
   },
   texas: {
